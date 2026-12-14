@@ -5,11 +5,11 @@ Bundle-SymbolicName: fr.n7.evaluation.notation.edit;singleton:=true
 Automatic-Module-Name: fr.n7.evaluation.notation.edit
 Bundle-Version: 1.0.0.qualifier
 Bundle-ClassPath: .
-Bundle-Activator: notation.provider.NotationEditPlugin$Implementation
+Bundle-Activator: fr.n7.evaluation.notation.provider.NotationEditPlugin$Implementation
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: notation.provider
+Export-Package: fr.n7.evaluation.notation.provider
 Require-Bundle: org.eclipse.core.runtime,
  fr.n7.evaluation.notation;visibility:=reexport,
  org.eclipse.emf.edit;visibility:=reexport,

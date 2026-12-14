@@ -6,7 +6,8 @@
     usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere"
     operationReflection="true" importOrganizing="true">
   <foreignModel>Notation.ecore</foreignModel>
-  <genPackages prefix="Notation" disposableProviderFactory="true" ecorePackage="Notation.ecore#/">
+  <genPackages prefix="Notation" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
+      ecorePackage="Notation.ecore#/">
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="Notation.ecore#//Origine">
       <genEnumLiterals ecoreEnumLiteral="Notation.ecore#//Origine/manuelle"/>
       <genEnumLiterals ecoreEnumLiteral="Notation.ecore#//Origine/automatique"/>

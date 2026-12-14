@@ -12,9 +12,9 @@
             id="org.eclipse.emf.ecore.Wizard.category.ID"
             name="%_UI_Wizard_category"/>
       <wizard
-            id="notation.presentation.NotationModelWizardID"
+            id="fr.n7.evaluation.notation.presentation.NotationModelWizardID"
             name="%_UI_NotationModelWizard_label"
-            class="notation.presentation.NotationModelWizard"
+            class="fr.n7.evaluation.notation.presentation.NotationModelWizard"
             category="org.eclipse.emf.ecore.Wizard.category.ID"
             icon="icons/full/obj16/NotationModelFile.gif">
          <description>%_UI_NotationModelWizard_description</description>
@@ -25,12 +25,12 @@
    <extension point="org.eclipse.ui.editors">
       <!-- @generated Notation -->
       <editor
-            id="notation.presentation.NotationEditorID"
+            id="fr.n7.evaluation.notation.presentation.NotationEditorID"
             name="%_UI_NotationEditor_label"
             icon="icons/full/obj16/NotationModelFile.gif"
             extensions="notation"
-            class="notation.presentation.NotationEditor"
-            contributorClass="notation.presentation.NotationActionBarContributor">
+            class="fr.n7.evaluation.notation.presentation.NotationEditor"
+            contributorClass="fr.n7.evaluation.notation.presentation.NotationActionBarContributor">
       </editor>
    </extension>
 
