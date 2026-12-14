@@ -5,7 +5,8 @@
     importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
     operationReflection="true" importOrganizing="true">
   <foreignModel>Matiere.ecore</foreignModel>
-  <genPackages prefix="Matiere" disposableProviderFactory="true" ecorePackage="Matiere.ecore#/">
+  <genPackages prefix="Matiere" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
+      ecorePackage="Matiere.ecore#/">
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="Matiere.ecore#//TypeEpreuve">
       <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/partiel"/>
       <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/projet"/>
