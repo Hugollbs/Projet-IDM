@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewpoint:DAnalysis xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description" uid="_y3Lv4PfYEfGbMI55rWW_og" selectedViews="_y_5nAPfYEfGbMI55rWW_og _zAA7wPfYEfGbMI55rWW_og _zABi0PfYEfGbMI55rWW_og _zADYAPfYEfGbMI55rWW_og" version="15.4.3.202406261640">
+  <semanticResources>Notation.ecore</semanticResources>
+  <semanticResources>platform:/resource/fr.n7.evaluation.matiere/model/Matiere.ecore</semanticResources>
+  <semanticResources>Notation.genmodel</semanticResources>
+  <semanticResources>platform:/resource/fr.n7.evaluation.matiere/model/Matiere.genmodel</semanticResources>
+  <ownedViews xmi:type="viewpoint:DView" uid="_y_5nAPfYEfGbMI55rWW_og">
+    <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
+  </ownedViews>
+  <ownedViews xmi:type="viewpoint:DView" uid="_zAA7wPfYEfGbMI55rWW_og">
+    <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Review']"/>
+  </ownedViews>
+  <ownedViews xmi:type="viewpoint:DView" uid="_zABi0PfYEfGbMI55rWW_og">
+    <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Archetype']"/>
+  </ownedViews>
+  <ownedViews xmi:type="viewpoint:DView" uid="_zADYAPfYEfGbMI55rWW_og">
+    <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Generation']"/>
+  </ownedViews>
+</viewpoint:DAnalysis>
