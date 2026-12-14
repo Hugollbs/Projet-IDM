@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated Notation -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="notation.presentation.NotationModelWizardID"
+            name="%_UI_NotationModelWizard_label"
+            class="notation.presentation.NotationModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/NotationModelFile.gif">
+         <description>%_UI_NotationModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated Notation -->
+      <editor
+            id="notation.presentation.NotationEditorID"
+            name="%_UI_NotationEditor_label"
+            icon="icons/full/obj16/NotationModelFile.gif"
+            extensions="notation"
+            class="notation.presentation.NotationEditor"
+            contributorClass="notation.presentation.NotationActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>
