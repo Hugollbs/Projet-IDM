@@ -14,9 +14,6 @@ Require-Bundle: org.eclipse.swt,
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: fr.n7.evaluation.notation
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: notation,
- notation.impl,
- notation.util,
- fr.n7.evaluation.notation,
+Export-Package: fr.n7.evaluation.notation,
  fr.n7.evaluation.notation.impl,
  fr.n7.evaluation.notation.util
