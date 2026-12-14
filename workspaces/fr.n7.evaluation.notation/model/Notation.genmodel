@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/fr.n7.evaluation.notation/src" modelPluginID="fr.n7.evaluation.notation"
+    modelName="Notation" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>Notation.ecore</foreignModel>
+  <genPackages prefix="Notation" disposableProviderFactory="true" ecorePackage="Notation.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Notation.ecore#//Origine">
+      <genEnumLiterals ecoreEnumLiteral="Notation.ecore#//Origine/manuelle"/>
+      <genEnumLiterals ecoreEnumLiteral="Notation.ecore#//Origine/automatique"/>
+    </genEnums>
+    <genClasses ecoreClass="Notation.ecore#//Notation">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/correcteur"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/cible"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/evaluations"/>
+    </genClasses>
+    <genClasses ecoreClass="Notation.ecore#//EvaluationCritere">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/valeur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/notApplicable"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/commentaire"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/origine"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
