@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated Matiere -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="fr.n7.evaluation.matiere.presentation.MatiereModelWizardID"
+            name="%_UI_MatiereModelWizard_label"
+            class="fr.n7.evaluation.matiere.presentation.MatiereModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/MatiereModelFile.gif">
+         <description>%_UI_MatiereModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated Matiere -->
+      <editor
+            id="fr.n7.evaluation.matiere.presentation.MatiereEditorID"
+            name="%_UI_MatiereEditor_label"
+            icon="icons/full/obj16/MatiereModelFile.gif"
+            extensions="matiere"
+            class="fr.n7.evaluation.matiere.presentation.MatiereEditor"
+            contributorClass="fr.n7.evaluation.matiere.presentation.MatiereActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>
