@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/fr.n7.evaluation.matiere/src" modelPluginID="fr.n7.evaluation.matiere"
+    modelName="Matiere" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>Matiere.ecore</foreignModel>
+  <genPackages prefix="Matiere" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
+      ecorePackage="Matiere.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="Matiere.ecore#//TypeEpreuve">
+      <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/partiel"/>
+      <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/projet"/>
+      <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/tp"/>
+      <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/oral"/>
+      <genEnumLiterals ecoreEnumLiteral="Matiere.ecore#//TypeEpreuve/autre"/>
+    </genEnums>
+    <genClasses ecoreClass="Matiere.ecore#//MetaDonnee">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//MetaDonnee/cle"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//MetaDonnee/valeur"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="Matiere.ecore#//Elements">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Matiere.ecore#//Elements/metaDonnees"/>
+    </genClasses>
+    <genClasses ecoreClass="Matiere.ecore#//Matiere">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Matiere/nom"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Matiere.ecore#//Matiere/etudiants"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Matiere.ecore#//Matiere/intervenants"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Matiere.ecore#//Matiere/groupes"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Matiere.ecore#//Matiere/epreuves"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="Matiere.ecore#//Personne">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Personne/nom"/>
+    </genClasses>
+    <genClasses ecoreClass="Matiere.ecore#//Etudiant">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Etudiant/prenom"/>
+    </genClasses>
+    <genClasses ecoreClass="Matiere.ecore#//Intervenant"/>
+    <genClasses ecoreClass="Matiere.ecore#//Groupe">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Groupe/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Groupe/categorie"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Matiere.ecore#//Groupe/sousGroupes"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Matiere.ecore#//Groupe/etudiants"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Matiere.ecore#//Groupe/intervenants"/>
+    </genClasses>
+    <genClasses ecoreClass="Matiere.ecore#//Epreuve">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Epreuve/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Epreuve/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Matiere.ecore#//Epreuve/coefficient"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
