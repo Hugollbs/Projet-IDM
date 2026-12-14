@@ -10,7 +10,7 @@
       <!-- @generated Notation -->
       <package
             uri="http://fr.n7.evaluation/notation"
-            class="notation.NotationPackage"
+            class="fr.n7.evaluation.notation.NotationPackage"
             genModel="model/Notation.genmodel"/>
    </extension>
 
