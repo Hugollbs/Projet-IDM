@@ -1,0 +1,20 @@
+import 'Notation.ecore'
+import matiere : '../../fr.n7.evaluation.matiere/model/Matiere.ecore'
+
+package notation
+
+context Notation
+-- La cible d'une notation est un étudiant ou un groupe
+inv cibleValide:
+    self.cible.oclIsKindOf(matiere::Etudiant) or self.cible.oclIsKindOf(matiere::Groupe)
+
+context EvaluationCritere
+-- Un critère « non applicable » n'a pas de valeur
+inv naSansValeur:
+    self.notApplicable implies (self.valeur = null or self.valeur.size() = 0)
+
+-- Un critère applicable doit avoir une valeur
+inv valeurPresenteSiApplicable:
+    not self.notApplicable implies (self.valeur <> null and self.valeur.size() > 0)
+
+endpackage
