@@ -15,9 +15,11 @@
     <genClasses ecoreClass="Notation.ecore#//Notation">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/correcteur"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/cible"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/grille"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/evaluations"/>
     </genClasses>
     <genClasses ecoreClass="Notation.ecore#//EvaluationCritere">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//EvaluationCritere/critere"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/valeur"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/notApplicable"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/commentaire"/>
