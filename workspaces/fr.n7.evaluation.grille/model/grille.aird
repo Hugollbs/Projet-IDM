@@ -5,6 +5,7 @@
     <semanticResources>platform:/resource/fr.n7.evaluation.matiere/model/Matiere.ecore</semanticResources>
     <semanticResources>grille.genmodel</semanticResources>
     <semanticResources>platform:/resource/fr.n7.evaluation.matiere/model/Matiere.genmodel</semanticResources>
+    <semanticResources>../plugin.xml</semanticResources>
     <ownedViews xmi:type="viewpoint:DView" uid="_E4bw0PfDEfG5X-xsU_VHLg">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.sirius.sample.ecore.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
       <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_E-O20PfDEfG5X-xsU_VHLg" name="grille package entities" repPath="#_E9vuoPfDEfG5X-xsU_VHLg" changeId="1797258957447">

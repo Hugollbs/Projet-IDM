@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated grille -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="fr.n7.evalutaion.grille.presentation.GrilleModelWizardID"
+            name="%_UI_GrilleModelWizard_label"
+            class="fr.n7.evalutaion.grille.presentation.GrilleModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/GrilleModelFile.gif">
+         <description>%_UI_GrilleModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated grille -->
+      <editor
+            id="fr.n7.evalutaion.grille.presentation.GrilleEditorID"
+            name="%_UI_GrilleEditor_label"
+            icon="icons/full/obj16/GrilleModelFile.gif"
+            extensions="grille"
+            class="fr.n7.evalutaion.grille.presentation.GrilleEditor"
+            contributorClass="fr.n7.evalutaion.grille.presentation.GrilleActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>
