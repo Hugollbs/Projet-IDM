@@ -9,7 +9,8 @@ Bundle-Activator: fr.n7.evaluation.notation.presentation.NotationEditorPlugin$Im
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: fr.n7.evaluation.notation.presentation
+Export-Package: fr.n7.evaluation.notation.presentation,
+ grille.presentation
 Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.core.resources;visibility:=reexport,
  fr.n7.evaluation.notation.edit;visibility:=reexport,

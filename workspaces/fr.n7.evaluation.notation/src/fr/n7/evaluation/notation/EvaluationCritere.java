@@ -2,6 +2,7 @@
  */
 package fr.n7.evaluation.notation;
 
+import grille.Critere;
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -13,6 +14,7 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link fr.n7.evaluation.notation.EvaluationCritere#getCritere <em>Critere</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.EvaluationCritere#getValeur <em>Valeur</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.EvaluationCritere#isNotApplicable <em>Not Applicable</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.EvaluationCritere#getCommentaire <em>Commentaire</em>}</li>
@@ -24,6 +26,28 @@ import org.eclipse.emf.ecore.EObject;
  * @generated
  */
 public interface EvaluationCritere extends EObject {
+	/**
+	 * Returns the value of the '<em><b>Critere</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Critere</em>' reference.
+	 * @see #setCritere(Critere)
+	 * @see fr.n7.evaluation.notation.NotationPackage#getEvaluationCritere_Critere()
+	 * @model required="true"
+	 * @generated
+	 */
+	Critere getCritere();
+
+	/**
+	 * Sets the value of the '{@link fr.n7.evaluation.notation.EvaluationCritere#getCritere <em>Critere</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Critere</em>' reference.
+	 * @see #getCritere()
+	 * @generated
+	 */
+	void setCritere(Critere value);
+
 	/**
 	 * Returns the value of the '<em><b>Valeur</b></em>' attribute.
 	 * <!-- begin-user-doc -->
