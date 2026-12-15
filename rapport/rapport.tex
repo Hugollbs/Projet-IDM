@@ -39,30 +39,63 @@
 
 \tableofcontents
 \clearpage
-\listoffigures
-\clearpage
 
 %--------------------------------------------------------------
 \section{Introduction}
 %--------------------------------------------------------------
-\consigne{Contexte : la gestion des évaluations d'une matière (feuilles Excel, perte de traçabilité des notes). Objectif du projet : une suite d'outils basée sur l'IDM, Eclipse et EMF. Démarche générale : on écrit les métamodèles (Ecore) et les contraintes (OCL) et on génère le reste (code EMF, éditeurs) au lieu de le programmer. Indiquer ce qui est écrit à la main et ce qui est généré. Annoncer le plan du rapport.}
+Ce projet à pour but de proposer une interface complète et ergonomique aux professeur pour pouvoir relever des devoirs et les noter. 
 
 \subsection{Répartition du travail dans le groupe}
-\consigne{Qui a fait quoi : F1 (matière), F2 (grille), F3 (notation). Organisation Git (branches, fusions).}
-
-\subsection{Usage d'outils d'IA}
-\consigne{Dire honnêtement que des outils d'IA ont été utilisés, pour quoi précisément (guidage dans Eclipse, relecture, aide à la structure de ce rapport...) et ce qui a été rédigé à la main. Mentionner l'autorisation de l'enseignant (date, forme de l'accord), le sujet interdisant par défaut l'IA générative.}
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+Fonctionnalité & Projet Eclipse & Auteur \\
+\midrule
+F1 -- Matière & \texttt{fr.n7.evaluation.matiere} & Hugo \\
+F2 -- Grille & \texttt{fr.n7.evaluation.grille} & \textit{Antoine} \\
+F3 -- Notation & \texttt{fr.n7.evaluation.notation} & Hugo \\
+Rapport & -- & \textit{à préciser} \\
+\bottomrule
+\end{tabular}
+\caption{Répartition du travail dans le groupe}
+\end{table}
 
 %--------------------------------------------------------------
-\section{Couverture fonctionnelle}
+\section{Foncitonalités}
 %--------------------------------------------------------------
-\consigne{Tableau récapitulatif des fonctionnalités réalisées (F1, F2, F3) avec pour chacune : état (fait / partiel), où c'est dans le rendu, remarque. Rester factuel : F2 vient du collègue.}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lp{5.2cm}lp{5cm}}
+\toprule
+Réf. & Exigence & État & Où / remarque \\
+\midrule
+F1.1 & Matière : nom et méta-données libres & Fait & \texttt{Matiere}, \texttt{MetaDonnee} (via \texttt{Elements}) \\
+F1.2 & Étudiant·es : prénom, nom, méta-données & Fait & \texttt{Etudiant} \\
+F1.3 & Intervenant·es : nom, méta-données & Fait & \texttt{Intervenant} \\
+F1.4 & Groupes hiérarchiques & Fait & \texttt{Groupe} (\texttt{sousGroupes}) \\
+F1.5 & Épreuves : nom, type, coefficient, méta-données & Fait & \texttt{Epreuve}, \texttt{TypeEpreuve} \\
+F2.1 & Grille : méta-données libres & Fait & \texttt{Grille} (via \texttt{Elements}) \\
+F2.2 & Critères : nom, coefficient, méta-données & Fait & \texttt{Critere} \\
+F2.3 & Critères organisés en rubriques hiérarchiques & Fait & \texttt{Rubrique} (\texttt{sousRubriques}) \\
+F2.4 & Échelles de notation et N/A & Fait & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
+F2.5 & Évaluation automatique des critères & Partiel & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
+F2.6 & Calcul de la note à partir des évaluations & Partiel & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
+F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & Fait & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
+F3.2 & Évaluation de chaque critère selon son échelle & Partiel & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
+F3.3 & Commentaire par évaluation & Fait & \texttt{commentaire} \\
+F3.4 & Prise en compte de l'évaluation automatique & Partiel & Attribut \texttt{origine} uniquement \\
+\bottomrule
+\end{tabular}
+\caption{Fonctionnalités}
+\end{table}
 
 %--------------------------------------------------------------
 \section{Métamodèle Matière (F1)}
 %--------------------------------------------------------------
 \subsection{Choix de conception}
-\consigne{Pourquoi une classe abstraite \texttt{Elements} portant les méta-données libres (F1.1 à F1.5) ; pourquoi \texttt{Personne} abstraite avec \texttt{Etudiant} et \texttt{Intervenant} ; groupes hiérarchiques par composition (\texttt{sousGroupes}, F1.4) et références non conteneurs vers étudiants et intervenants ; énumération \texttt{TypeEpreuve} ; coefficient d'épreuve avec valeur par défaut.}
+Nous avons choisi, pour le métamodèle Matière, de factoriser Matiere, Personne, Groupe et Epreuve dans une classe abstraite Elements, pour que tous puissent être porteurs de MetaDonnee. De plus nous avons fait le choix que Matiere contienne tous les objets d'une instance. De même, nous avons factorisé Intervenant et Etudiant dans la classe Personne, car ils ont en commun l'attribut nom. La classe MetaDonnee permet d'ajouter librement n'importe quelle information avec une clé obligatoire pour spécifier le type d'information (ex : un mail) à un Elements. De plus, nous avons fait le choix de rendre possibles les sous-groupes. Nous avons créé un type énuméré pour les épreuves.
 
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
@@ -70,13 +103,35 @@
 \includegraphics[width=\textwidth]{f1-01-diagramme-matiere.png}
 \caption{Diagramme de classes Ecore du métamodèle Matière}
 \end{figure}
-\consigne{Commenter le diagramme : lire les classes, héritages, compositions (losanges) et références, multiplicités importantes.}
+
 
 \subsection{Contraintes OCL}
-\consigne{Lister et justifier les invariants de \texttt{Matiere.ocl} : clés de méta-données uniques, noms non vides, noms d'épreuves et de groupes uniques, sous-groupes disjoints, coefficient strictement positif. Pour chacun : quelle erreur de saisie il empêche. Peu de code, éventuellement un invariant représentatif.}
+Nous avons ensuite écris sous forme d'invariant OCL les règles pour qui imposent que les modèles soient cohérents. Ces règles sont détaillées ci-dessous : 
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Classe & Invariant & Utilité \\
+\midrule
+\texttt{Elements} & \texttt{clesMetaDonneesUniques} & Pour un élément pas de doublon de clé de métadonnée \\
+\texttt{MetaDonnee} & \texttt{cleValide} & Une métadonnée doit toujours avoir une clé \\
+\texttt{Matiere} & \texttt{nomValide} & Une matière ne peut pas avoir de nom vide \\
+\texttt{Matiere} & \texttt{nomsEpreuvesUniques} & Pas de doublons de nom de d'épreuve pour une même matière  \\
+\texttt{Matiere} & \texttt{nomsGroupesRacinesUniques} & Pas de doublons de nom pour des groupes de même niveau \\
+\texttt{Personne} & \texttt{nomValide} & Une personne a forcément un nom\\
+\texttt{Etudiant} & \texttt{prenomValide} & Un étudiant a forcément un nom \\
+\texttt{Groupe} & \texttt{nomValide} & Un groupe a forcément un nom \\
+\texttt{Groupe} & \texttt{nomsSousGroupesUniques} & Deux sous-groupes d'un même groupe ne peuvent pas porter le même nom \\
+\texttt{Groupe} & \texttt{sousGroupesDisjoints} & Les etudiant ne peuvent pas être présent dans deux sous-groupes \\
+\texttt{Epreuve} & \texttt{nomValide} & Une épreuve doit avoir un nom \\
+\texttt{Epreuve} & \texttt{coefficientPositif} & Une épreuve a forcément un coefficient positif \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes OCL du métamodèle Matière}
+\label{tab:ocl-matiere}
+\end{table}
 
-\subsection{Éditeur généré et validation}
-\consigne{Expliquer la chaîne : genmodel, Generate All, plug-ins \texttt{.edit}, \texttt{.editor}, \texttt{.tests}. Montrer l'éditeur arborescent, puis la validation.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{f1-02-editeur-matiere.png}
@@ -92,70 +147,15 @@
 \includegraphics[width=0.7\textwidth]{f1-04-validate-ocl-ok.png}
 \caption{Validation réussie avec les contraintes OCL}
 \end{figure}
-\consigne{Commenter chaque capture : ce qu'on voit et ce que cela démontre.}
+
 
 %--------------------------------------------------------------
 \section{Métamodèle Grille (F2)}
 %--------------------------------------------------------------
-\consigne{Section à rédiger avec le collègue qui a fait F2. Contenu attendu : choix de conception (rubriques hiérarchiques, critères, échelles de notation, évaluation automatique, calcul de la note finale, F2.1 à F2.6), diagramme Ecore commenté, contraintes OCL, éditeur et validation.}
+
 
 %--------------------------------------------------------------
 \section{Métamodèle Notation (F3)}
 %--------------------------------------------------------------
-\subsection{Choix de conception}
-\consigne{Une notation hérite de \texttt{Elements} (méta-données libres, F3.1) ; référence \texttt{cible} vers un élément (étudiant ou groupe/équipe), \texttt{correcteur} vers un intervenant ; \texttt{EvaluationCritere} avec valeur, \texttt{notApplicable}, commentaire (F3.3) et \texttt{origine} manuelle ou automatique (F3.4). Expliquer le lien avec Matière (référence inter-métamodèles).}
-
-\subsection{Diagramme Ecore}
-\consigne{Commenter le diagramme.}
-
-\subsection{Contraintes OCL}
-\consigne{Expliquer \texttt{cibleValide} (la cible est un étudiant ou un groupe), \texttt{naSansValeur} et \texttt{valeurPresenteSiApplicable}. Faire le lien avec le sujet : les notations non conformes ne doivent pas pouvoir exister.}
-
-\subsection{Création, éditeur et validation}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth]{f3-01-assistant-notation-model.png}
-\caption{Assistant de création d'un modèle Notation}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{f3-02-editeur-notation.png}
-\caption{Modèle Notation dans l'éditeur généré}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{f3-03-validate-erreurs.png}
-\caption{Validation d'une notation incomplète : \texttt{correcteur} et \texttt{cible} obligatoires}
-\end{figure}
-\consigne{Commenter chaque capture.}
-
-%--------------------------------------------------------------
-\section{Exemples originaux}
-%--------------------------------------------------------------
-\subsection{Matière « Langage C »}
-\consigne{Présenter \texttt{LangageC.matiere} : 4 étudiants, 3 intervenants, 4 groupes de TD (AB, CD, EF, GH), 2 épreuves (partiel et projet) et leurs coefficients. Lien avec le scénario du sujet (section 3). Dire ce que l'exemple permet de démontrer.}
-
-\subsection{Rendus d'étudiants et notation}
-\consigne{Présenter les deux rendus de binômes (\texttt{binome-ok}, \texttt{binome-ko}) : un programme C qui compile et un qui ne compile pas (point-virgule manquant), avec le script \texttt{compiler.sh}. Expliquer leur rôle et celui de \texttt{Notation-exemple.notation}.}
-
-%--------------------------------------------------------------
-\section{Contenu du rendu}
-%--------------------------------------------------------------
-\consigne{Décrire de façon succincte chaque projet Eclipse et chaque fichier important du dépôt : \texttt{workspaces/fr.n7.evaluation.matiere} (+ \texttt{.edit}, \texttt{.editor}, \texttt{.tests}), \texttt{fr.n7.evaluation.notation} (+ les trois autres), le projet de F2, les métamodèles \texttt{.ecore}, \texttt{.genmodel}, \texttt{.ocl}, les diagrammes \texttt{.aird}, le dossier \texttt{exemples}, le dossier \texttt{rapport}. Un tableau ou une liste, avec pour chaque élément son rôle et s'il est écrit à la main ou généré. Expliquer la convention de nommage \texttt{fr.n7.evaluation.*}.}
-
-%--------------------------------------------------------------
-\section{Regard critique}
-%--------------------------------------------------------------
-\subsection{Ergonomie}
-\consigne{Éditeur arborescent EMF généré : adapté à des non-informaticiens ? Limites de cet éditeur.}
-\subsection{Passage à l'échelle}
-\consigne{Que se passe-t-il avec 120 étudiants ? Saisie manuelle, performances de l'éditeur, validation OCL.}
-\subsection{Manquements et améliorations possibles}
-\consigne{Limites de ce qui a été réalisé et pistes d'amélioration.}
-
-%--------------------------------------------------------------
-\section{Conclusion}
-%--------------------------------------------------------------
-\consigne{Synthèse de ce qui a été fait. Bilan personnel et/ou de groupe : ce que le projet a appris sur l'IDM, difficultés rencontrées, organisation, ce qui serait fait différemment.}
 
 \end{document}
