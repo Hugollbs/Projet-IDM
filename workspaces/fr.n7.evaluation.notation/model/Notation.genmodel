@@ -3,7 +3,7 @@
     xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/fr.n7.evaluation.notation/src" modelPluginID="fr.n7.evaluation.notation"
     modelName="Notation" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
-    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere"
+    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere ../../fr.n7.evaluation.grille/model/grille.genmodel#//grille"
     operationReflection="true" importOrganizing="true">
   <foreignModel>Notation.ecore</foreignModel>
   <genPackages prefix="Notation" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
