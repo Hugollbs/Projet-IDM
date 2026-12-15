@@ -53,6 +53,7 @@ public class NotationItemProvider extends ElementsItemProvider {
 
 			addCorrecteurPropertyDescriptor(object);
 			addCiblePropertyDescriptor(object);
+			addGrillePropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
 	}
@@ -93,6 +94,28 @@ public class NotationItemProvider extends ElementsItemProvider {
 				 getString("_UI_Notation_cible_feature"),
 				 getString("_UI_PropertyDescriptor_description", "_UI_Notation_cible_feature", "_UI_Notation_type"),
 				 NotationPackage.Literals.NOTATION__CIBLE,
+				 true,
+				 false,
+				 true,
+				 null,
+				 null,
+				 null));
+	}
+
+	/**
+	 * This adds a property descriptor for the Grille feature.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void addGrillePropertyDescriptor(Object object) {
+		itemPropertyDescriptors.add
+			(createItemPropertyDescriptor
+				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
+				 getResourceLocator(),
+				 getString("_UI_Notation_grille_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_Notation_grille_feature", "_UI_Notation_type"),
+				 NotationPackage.Literals.NOTATION__GRILLE,
 				 true,
 				 false,
 				 true,

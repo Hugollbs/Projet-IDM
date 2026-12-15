@@ -6,10 +6,12 @@ import fr.n7.evaluation.notation.EvaluationCritere;
 import fr.n7.evaluation.notation.NotationPackage;
 import fr.n7.evaluation.notation.Origine;
 
+import fr.n7.evalutaion.grille.Critere;
 import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EClass;
 
+import org.eclipse.emf.ecore.InternalEObject;
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
@@ -21,6 +23,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link fr.n7.evaluation.notation.impl.EvaluationCritereImpl#getCritere <em>Critere</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.impl.EvaluationCritereImpl#getValeur <em>Valeur</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.impl.EvaluationCritereImpl#isNotApplicable <em>Not Applicable</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.impl.EvaluationCritereImpl#getCommentaire <em>Commentaire</em>}</li>
@@ -30,6 +33,16 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * @generated
  */
 public class EvaluationCritereImpl extends MinimalEObjectImpl.Container implements EvaluationCritere {
+	/**
+	 * The cached value of the '{@link #getCritere() <em>Critere</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getCritere()
+	 * @generated
+	 * @ordered
+	 */
+	protected Critere critere;
+
 	/**
 	 * The default value of the '{@link #getValeur() <em>Valeur</em>}' attribute.
 	 * <!-- begin-user-doc -->
@@ -135,6 +148,46 @@ public class EvaluationCritereImpl extends MinimalEObjectImpl.Container implemen
 	 * @generated
 	 */
 	@Override
+	public Critere getCritere() {
+		if (critere != null && critere.eIsProxy()) {
+			InternalEObject oldCritere = (InternalEObject)critere;
+			critere = (Critere)eResolveProxy(oldCritere);
+			if (critere != oldCritere) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, NotationPackage.EVALUATION_CRITERE__CRITERE, oldCritere, critere));
+			}
+		}
+		return critere;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Critere basicGetCritere() {
+		return critere;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setCritere(Critere newCritere) {
+		Critere oldCritere = critere;
+		critere = newCritere;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, NotationPackage.EVALUATION_CRITERE__CRITERE, oldCritere, critere));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public String getValeur() {
 		return valeur;
 	}
@@ -229,6 +282,9 @@ public class EvaluationCritereImpl extends MinimalEObjectImpl.Container implemen
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
+			case NotationPackage.EVALUATION_CRITERE__CRITERE:
+				if (resolve) return getCritere();
+				return basicGetCritere();
 			case NotationPackage.EVALUATION_CRITERE__VALEUR:
 				return getValeur();
 			case NotationPackage.EVALUATION_CRITERE__NOT_APPLICABLE:
@@ -249,6 +305,9 @@ public class EvaluationCritereImpl extends MinimalEObjectImpl.Container implemen
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
+			case NotationPackage.EVALUATION_CRITERE__CRITERE:
+				setCritere((Critere)newValue);
+				return;
 			case NotationPackage.EVALUATION_CRITERE__VALEUR:
 				setValeur((String)newValue);
 				return;
@@ -273,6 +332,9 @@ public class EvaluationCritereImpl extends MinimalEObjectImpl.Container implemen
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
+			case NotationPackage.EVALUATION_CRITERE__CRITERE:
+				setCritere((Critere)null);
+				return;
 			case NotationPackage.EVALUATION_CRITERE__VALEUR:
 				setValeur(VALEUR_EDEFAULT);
 				return;
@@ -297,6 +359,8 @@ public class EvaluationCritereImpl extends MinimalEObjectImpl.Container implemen
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
+			case NotationPackage.EVALUATION_CRITERE__CRITERE:
+				return critere != null;
 			case NotationPackage.EVALUATION_CRITERE__VALEUR:
 				return VALEUR_EDEFAULT == null ? valeur != null : !VALEUR_EDEFAULT.equals(valeur);
 			case NotationPackage.EVALUATION_CRITERE__NOT_APPLICABLE:

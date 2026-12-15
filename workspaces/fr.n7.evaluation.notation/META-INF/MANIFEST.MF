@@ -10,7 +10,8 @@ Require-Bundle: org.eclipse.swt,
  org.eclipse.jface,
  org.eclipse.core.runtime,
  org.eclipse.emf.ecore;visibility:=reexport,
- fr.n7.evaluation.matiere;visibility:=reexport
+ fr.n7.evaluation.matiere;visibility:=reexport,
+ fr.n7.evaluation.grille;visibility:=reexport
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: fr.n7.evaluation.notation
 Bundle-RequiredExecutionEnvironment: JavaSE-21
