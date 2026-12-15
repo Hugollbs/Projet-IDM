@@ -9,10 +9,13 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="correcteur" lowerBound="1"
         eType="ecore:EClass ../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Intervenant"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="cible" lowerBound="1" eType="ecore:EClass ../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Elements"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="grille" lowerBound="1" eType="ecore:EClass ../../fr.n7.evaluation.grille/model/grille.ecore#//Grille"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="evaluations" upperBound="-1"
         eType="#//EvaluationCritere" containment="true"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="EvaluationCritere">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="critere" lowerBound="1"
+        eType="ecore:EClass ../../fr.n7.evaluation.grille/model/grille.ecore#//Critere"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="valeur" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="notApplicable" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" defaultValueLiteral="false"/>
