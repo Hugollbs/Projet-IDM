@@ -1,0 +1,85 @@
+/**
+ */
+package notation;
+
+import matiere.Elements;
+import matiere.Intervenant;
+
+import org.eclipse.emf.common.util.EList;
+
+/**
+ * <!-- begin-user-doc -->
+ * A representation of the model object '<em><b>Notation</b></em>'.
+ * <!-- end-user-doc -->
+ *
+ * <p>
+ * The following features are supported:
+ * </p>
+ * <ul>
+ *   <li>{@link notation.Notation#getCorrecteur <em>Correcteur</em>}</li>
+ *   <li>{@link notation.Notation#getCible <em>Cible</em>}</li>
+ *   <li>{@link notation.Notation#getEvaluations <em>Evaluations</em>}</li>
+ * </ul>
+ *
+ * @see notation.NotationPackage#getNotation()
+ * @model
+ * @generated
+ */
+public interface Notation extends Elements {
+	/**
+	 * Returns the value of the '<em><b>Correcteur</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Correcteur</em>' reference.
+	 * @see #setCorrecteur(Intervenant)
+	 * @see notation.NotationPackage#getNotation_Correcteur()
+	 * @model required="true"
+	 * @generated
+	 */
+	Intervenant getCorrecteur();
+
+	/**
+	 * Sets the value of the '{@link notation.Notation#getCorrecteur <em>Correcteur</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Correcteur</em>' reference.
+	 * @see #getCorrecteur()
+	 * @generated
+	 */
+	void setCorrecteur(Intervenant value);
+
+	/**
+	 * Returns the value of the '<em><b>Cible</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Cible</em>' reference.
+	 * @see #setCible(Elements)
+	 * @see notation.NotationPackage#getNotation_Cible()
+	 * @model required="true"
+	 * @generated
+	 */
+	Elements getCible();
+
+	/**
+	 * Sets the value of the '{@link notation.Notation#getCible <em>Cible</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Cible</em>' reference.
+	 * @see #getCible()
+	 * @generated
+	 */
+	void setCible(Elements value);
+
+	/**
+	 * Returns the value of the '<em><b>Evaluations</b></em>' containment reference list.
+	 * The list contents are of type {@link notation.EvaluationCritere}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the value of the '<em>Evaluations</em>' containment reference list.
+	 * @see notation.NotationPackage#getNotation_Evaluations()
+	 * @model containment="true"
+	 * @generated
+	 */
+	EList<EvaluationCritere> getEvaluations();
+
+} // Notation

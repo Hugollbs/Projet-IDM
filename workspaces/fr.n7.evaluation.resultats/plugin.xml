@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated resultats -->
+      <package
+            uri="http://fr.n7.evaluation/resultats"
+            class="resultats.ResultatsPackage"
+            genModel="model/resultats.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated resultats -->
+      <package
+            uri="http://fr.n7.evaluation/matiere"
+            class="matiere.MatierePackage"
+            genModel="model/resultats.genmodel"/>
+   </extension>
+
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated resultats -->
+      <package
+            uri="http://fr.n7.evaluation/notation"
+            class="notation.NotationPackage"
+            genModel="model/resultats.genmodel"/>
+   </extension>
+
+</plugin>
