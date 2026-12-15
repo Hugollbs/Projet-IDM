@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<matiere:Matiere xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:matiere="http://fr.n7.evaluation/matiere" nom="LangageC">
+  <etudiants nom="Lesueur" prenom="Antoine"/>
+  <etudiants nom="Coulombel" prenom="Timothée"/>
+  <etudiants nom="Le Neindre " prenom="Adèle"/>
+  <etudiants nom="Lardess" prenom="Ilies "/>
+  <intervenants nom="Hugo"/>
+  <intervenants nom="Antoine"/>
+  <intervenants nom="Marion"/>
+  <groupes nom="AB" categorie="TD" etudiants="//@etudiants.1 //@etudiants.3" intervenants="//@intervenants.0"/>
+  <groupes nom="CD" categorie="TD" etudiants="//@etudiants.2 //@etudiants.0" intervenants="//@intervenants.1"/>
+  <groupes nom="EF" categorie="TD" intervenants="//@intervenants.0"/>
+  <groupes nom="GH" categorie="TD" intervenants="//@intervenants.2"/>
+  <epreuves nom="Partiel" coefficient="0.4"/>
+  <epreuves nom="Projet" type="projet" coefficient="0.6"/>
+</matiere:Matiere>
