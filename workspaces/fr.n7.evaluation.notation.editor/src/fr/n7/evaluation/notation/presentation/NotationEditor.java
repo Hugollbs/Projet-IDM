@@ -159,6 +159,7 @@ import fr.n7.evaluation.notation.provider.NotationItemProviderAdapterFactory;
 
 import fr.n7.evaluation.matiere.provider.MatiereItemProviderAdapterFactory;
 
+import fr.n7.evalutaion.grille.provider.GrilleItemProviderAdapterFactory;
 import org.eclipse.ui.actions.WorkspaceModifyOperation;
 
 
@@ -714,6 +715,7 @@ public class NotationEditor
 		adapterFactory.addAdapterFactory(new ResourceItemProviderAdapterFactory());
 		adapterFactory.addAdapterFactory(new NotationItemProviderAdapterFactory());
 		adapterFactory.addAdapterFactory(new MatiereItemProviderAdapterFactory());
+		adapterFactory.addAdapterFactory(new GrilleItemProviderAdapterFactory());
 		adapterFactory.addAdapterFactory(new ReflectiveItemProviderAdapterFactory());
 
 		// Create the command stack that will notify this editor as commands are executed.
