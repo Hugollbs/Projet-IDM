@@ -10,8 +10,7 @@ import fr.n7.evaluation.notation.NotationFactory;
 import fr.n7.evaluation.notation.NotationPackage;
 import fr.n7.evaluation.notation.Origine;
 
-import grille.GrillePackage;
-import grille.impl.GrillePackageImpl;
+import fr.n7.evalutaion.grille.GrillePackage;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
@@ -96,18 +95,13 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 
 		// Initialize simple dependencies
 		MatierePackage.eINSTANCE.eClass();
-
-		// Obtain or create and register interdependencies
-		Object registeredPackage = EPackage.Registry.INSTANCE.getEPackage(GrillePackage.eNS_URI);
-		GrillePackageImpl theGrillePackage = (GrillePackageImpl)(registeredPackage instanceof GrillePackageImpl ? registeredPackage : GrillePackage.eINSTANCE);
+		GrillePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theNotationPackage.createPackageContents();
-		theGrillePackage.createPackageContents();
 
 		// Initialize created meta-data
 		theNotationPackage.initializePackageContents();
-		theGrillePackage.initializePackageContents();
 
 		// Mark meta-data to indicate it can't be changed
 		theNotationPackage.freeze();

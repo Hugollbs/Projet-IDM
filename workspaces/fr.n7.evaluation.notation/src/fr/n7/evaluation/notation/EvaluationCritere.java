@@ -2,7 +2,7 @@
  */
 package fr.n7.evaluation.notation;
 
-import grille.Critere;
+import fr.n7.evalutaion.grille.Critere;
 import org.eclipse.emf.ecore.EObject;
 
 /**

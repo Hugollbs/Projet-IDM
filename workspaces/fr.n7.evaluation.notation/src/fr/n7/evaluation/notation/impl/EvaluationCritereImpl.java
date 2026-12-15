@@ -6,7 +6,7 @@ import fr.n7.evaluation.notation.EvaluationCritere;
 import fr.n7.evaluation.notation.NotationPackage;
 import fr.n7.evaluation.notation.Origine;
 
-import grille.Critere;
+import fr.n7.evalutaion.grille.Critere;
 import org.eclipse.emf.common.notify.Notification;
 
 import org.eclipse.emf.ecore.EClass;
