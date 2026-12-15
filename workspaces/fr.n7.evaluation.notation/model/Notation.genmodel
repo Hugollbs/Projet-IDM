@@ -15,61 +15,13 @@
     <genClasses ecoreClass="Notation.ecore#//Notation">
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/correcteur"/>
       <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/cible"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/grille"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Notation.ecore#//Notation/evaluations"/>
     </genClasses>
     <genClasses ecoreClass="Notation.ecore#//EvaluationCritere">
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference Notation.ecore#//EvaluationCritere/critere"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/valeur"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/notApplicable"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/commentaire"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Notation.ecore#//EvaluationCritere/origine"/>
-    </genClasses>
-  </genPackages>
-  <genPackages prefix="Grille" ecorePackage="grille.ecore#/">
-    <genClasses ecoreClass="grille.ecore#//Rubrique">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Rubrique/nom"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Rubrique/coefficient"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference grille.ecore#//Rubrique/sousRubriques"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference grille.ecore#//Rubrique/criteres"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//Grille">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Grille/nom"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Grille/noteMax"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference grille.ecore#//Grille/epreuve"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference grille.ecore#//Grille/rubriques"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference grille.ecore#//Grille/echelles"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//Critere">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Critere/nom"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Critere/coefficient"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Critere/automatique"/>
-      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference grille.ecore#//Critere/echelle"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference grille.ecore#//Critere/evaluationAutomatique"/>
-    </genClasses>
-    <genClasses image="false" ecoreClass="grille.ecore#//Echelle">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Echelle/nom"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Echelle/naAutorise"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//EchelleBooleenne">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EchelleBooleenne/vrai"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EchelleBooleenne/faux"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//EchelleEnumeree">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference grille.ecore#//EchelleEnumeree/niveaux"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//EchelleIntervalle">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EchelleIntervalle/min"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EchelleIntervalle/max"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//Niveau">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Niveau/label"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//Niveau/valeur"/>
-    </genClasses>
-    <genClasses ecoreClass="grille.ecore#//EvaluationAutomatique">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EvaluationAutomatique/script"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EvaluationAutomatique/traceFichier"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute grille.ecore#//EvaluationAutomatique/regleExtraction"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

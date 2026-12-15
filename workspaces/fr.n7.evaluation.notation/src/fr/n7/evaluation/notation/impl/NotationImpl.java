@@ -11,7 +11,7 @@ import fr.n7.evaluation.notation.EvaluationCritere;
 import fr.n7.evaluation.notation.Notation;
 import fr.n7.evaluation.notation.NotationPackage;
 
-import grille.Grille;
+import fr.n7.evalutaion.grille.Grille;
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
