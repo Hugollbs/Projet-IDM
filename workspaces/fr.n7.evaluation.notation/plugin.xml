@@ -14,4 +14,12 @@
             genModel="model/Notation.genmodel"/>
    </extension>
 
+   <extension point="org.eclipse.emf.ecore.generated_package">
+      <!-- @generated Notation -->
+      <package
+            uri="http://fr.n7.evaluation/grille"
+            class="grille.GrillePackage"
+            genModel="model/Notation.genmodel"/>
+   </extension>
+
 </plugin>

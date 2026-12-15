@@ -17,4 +17,7 @@ Automatic-Module-Name: fr.n7.evaluation.notation
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: fr.n7.evaluation.notation,
  fr.n7.evaluation.notation.impl,
- fr.n7.evaluation.notation.util
+ fr.n7.evaluation.notation.util,
+ grille,
+ grille.impl,
+ grille.util
