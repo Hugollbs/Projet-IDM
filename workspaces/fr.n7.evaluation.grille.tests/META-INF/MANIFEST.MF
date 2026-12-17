@@ -8,7 +8,7 @@ Bundle-ClassPath: .
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: fr.n7.evalutaion.grille.tests
+Export-Package: fr.n7.evaluation.grille.tests
 Require-Bundle: org.eclipse.core.runtime,
  fr.n7.evaluation.grille;visibility:=reexport,
  fr.n7.evaluation.matiere;visibility:=reexport,

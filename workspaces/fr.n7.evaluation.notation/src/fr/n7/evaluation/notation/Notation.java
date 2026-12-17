@@ -5,7 +5,7 @@ package fr.n7.evaluation.notation;
 import fr.n7.evaluation.matiere.Elements;
 import fr.n7.evaluation.matiere.Intervenant;
 
-import fr.n7.evalutaion.grille.Grille;
+import fr.n7.evaluation.grille.Grille;
 import org.eclipse.emf.common.util.EList;
 
 /**

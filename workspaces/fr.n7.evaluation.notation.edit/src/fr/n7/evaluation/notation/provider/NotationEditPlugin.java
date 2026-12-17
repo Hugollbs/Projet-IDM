@@ -4,7 +4,7 @@ package fr.n7.evaluation.notation.provider;
 
 import fr.n7.evaluation.matiere.provider.MatiereEditPlugin;
 
-import fr.n7.evalutaion.grille.provider.GrilleEditPlugin;
+import fr.n7.evaluation.grille.provider.GrilleEditPlugin;
 import org.eclipse.emf.common.EMFPlugin;
 
 import org.eclipse.emf.common.util.ResourceLocator;

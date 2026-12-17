@@ -10,7 +10,7 @@
       <!-- @generated grille -->
       <package
             uri="http://fr.n7.evaluation/grille"
-            class="fr.n7.evalutaion.grille.GrillePackage"
+            class="fr.n7.evaluation.grille.GrillePackage"
             genModel="model/grille.genmodel"/>
    </extension>
 

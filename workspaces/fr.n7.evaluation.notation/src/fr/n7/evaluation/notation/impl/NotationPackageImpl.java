@@ -10,7 +10,7 @@ import fr.n7.evaluation.notation.NotationFactory;
 import fr.n7.evaluation.notation.NotationPackage;
 import fr.n7.evaluation.notation.Origine;
 
-import fr.n7.evalutaion.grille.GrillePackage;
+import fr.n7.evaluation.grille.GrillePackage;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;

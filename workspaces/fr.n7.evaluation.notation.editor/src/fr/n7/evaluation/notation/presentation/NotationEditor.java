@@ -159,7 +159,7 @@ import fr.n7.evaluation.notation.provider.NotationItemProviderAdapterFactory;
 
 import fr.n7.evaluation.matiere.provider.MatiereItemProviderAdapterFactory;
 
-import fr.n7.evalutaion.grille.provider.GrilleItemProviderAdapterFactory;
+import fr.n7.evaluation.grille.provider.GrilleItemProviderAdapterFactory;
 import org.eclipse.ui.actions.WorkspaceModifyOperation;
 
 
