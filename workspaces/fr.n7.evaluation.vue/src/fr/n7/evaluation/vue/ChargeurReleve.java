@@ -1,0 +1,35 @@
+package fr.n7.evaluation.vue;
+
+import java.io.File;
+
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
+
+import fr.n7.evaluation.matiere.MatierePackage;
+import fr.n7.evaluation.notation.NotationPackage;
+import fr.n7.evaluation.resultats.Releve;
+import fr.n7.evaluation.resultats.ResultatsPackage;
+
+public final class ChargeurReleve {
+
+    public ChargeurReleve() { }
+
+    public static Releve charger(String fichier) {
+        MatierePackage.eINSTANCE.eClass;
+        NotationPackage.eINSTANCE.eClass()
+        MatierePackage.eINSTANCE.eClass();
+
+        ResourceSet resSet = new ResourceSetImpl();
+        resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
+        Resource res = resSet.getResource(URI.createFileURI(fichier.getAbsolutePath()));
+        EcoreUtil.resolveAll(resSet);
+        for (EObject o : res.getContent()) {
+            if (o instanceof Releve) return o;
+        }
+        return;
+    }
+}
