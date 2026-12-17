@@ -1,0 +1,161 @@
+% Rapport du projet IDM
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}               
+\usepackage[french]{babel}
+\usepackage[a4paper,top=3cm,bottom=3cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{./}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
+
+\newcommand{\consigne}[1]{\par\textit{#1}\par}
+
+\begin{document}
+
+%--------------------------------------------------------------
+% Page de garde
+%--------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large 2A-SN -- Ingénierie Dirigée par les Modèles\par}
+\vspace{1cm}
+{\Huge\bfseries Aide à la gestion d'évaluations\par}
+\vspace{0.5cm}
+{\large Rapport de projet\par}
+\vspace{2cm}
+\consigne{ \\ Membres : GUIEU Antoine - LE LABOUSSE Hugo}
+\vfill
+{\large Année 2026--2027}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+%--------------------------------------------------------------
+\section{Introduction}
+%--------------------------------------------------------------
+Ce projet à pour but de proposer une interface complète et ergonomique aux professeur pour pouvoir relever des devoirs et les noter. 
+
+\subsection{Répartition du travail dans le groupe}
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\toprule
+Fonctionnalité & Projet Eclipse & Auteur \\
+\midrule
+F1 -- Matière & \texttt{fr.n7.evaluation.matiere} & Hugo \\
+F2 -- Grille & \texttt{fr.n7.evaluation.grille} & \textit{Antoine} \\
+F3 -- Notation & \texttt{fr.n7.evaluation.notation} & Hugo \\
+Rapport & -- & \textit{à préciser} \\
+\bottomrule
+\end{tabular}
+\caption{Répartition du travail dans le groupe}
+\end{table}
+
+%--------------------------------------------------------------
+\section{Foncitonalités}
+%--------------------------------------------------------------
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lp{5.2cm}lp{5cm}}
+\toprule
+Réf. & Exigence & État & Où / remarque \\
+\midrule
+F1.1 & Matière : nom et méta-données libres & Fait & \texttt{Matiere}, \texttt{MetaDonnee} (via \texttt{Elements}) \\
+F1.2 & Étudiant·es : prénom, nom, méta-données & Fait & \texttt{Etudiant} \\
+F1.3 & Intervenant·es : nom, méta-données & Fait & \texttt{Intervenant} \\
+F1.4 & Groupes hiérarchiques & Fait & \texttt{Groupe} (\texttt{sousGroupes}) \\
+F1.5 & Épreuves : nom, type, coefficient, méta-données & Fait & \texttt{Epreuve}, \texttt{TypeEpreuve} \\
+F2.1 & Grille : méta-données libres & Fait & \texttt{Grille} (via \texttt{Elements}) \\
+F2.2 & Critères : nom, coefficient, méta-données & Fait & \texttt{Critere} \\
+F2.3 & Critères organisés en rubriques hiérarchiques & Fait & \texttt{Rubrique} (\texttt{sousRubriques}) \\
+F2.4 & Échelles de notation et N/A & Fait & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
+F2.5 & Évaluation automatique des critères & Partiel & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
+F2.6 & Calcul de la note à partir des évaluations & Partiel & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
+F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & Fait & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
+F3.2 & Évaluation de chaque critère selon son échelle & Partiel & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
+F3.3 & Commentaire par évaluation & Fait & \texttt{commentaire} \\
+F3.4 & Prise en compte de l'évaluation automatique & Partiel & Attribut \texttt{origine} uniquement \\
+\bottomrule
+\end{tabular}
+\caption{Fonctionnalités}
+\end{table}
+
+%--------------------------------------------------------------
+\section{Métamodèle Matière (F1)}
+%--------------------------------------------------------------
+\subsection{Choix de conception}
+Nous avons choisi, pour le métamodèle Matière, de factoriser Matiere, Personne, Groupe et Epreuve dans une classe abstraite Elements, pour que tous puissent être porteurs de MetaDonnee. De plus nous avons fait le choix que Matiere contienne tous les objets d'une instance. De même, nous avons factorisé Intervenant et Etudiant dans la classe Personne, car ils ont en commun l'attribut nom. La classe MetaDonnee permet d'ajouter librement n'importe quelle information avec une clé obligatoire pour spécifier le type d'information (ex : un mail) à un Elements. De plus, nous avons fait le choix de rendre possibles les sous-groupes. Nous avons créé un type énuméré pour les épreuves.
+
+\subsection{Diagramme Ecore}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f1-01-diagramme-matiere.png}
+\caption{Diagramme de classes Ecore du métamodèle Matière}
+\end{figure}
+
+
+\subsection{Contraintes OCL}
+Nous avons ensuite écris sous forme d'invariant OCL les règles pour qui imposent que les modèles soient cohérents. Ces règles sont détaillées ci-dessous : 
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Classe & Invariant & Utilité \\
+\midrule
+\texttt{Elements} & \texttt{clesMetaDonneesUniques} & Pour un élément pas de doublon de clé de métadonnée \\
+\texttt{MetaDonnee} & \texttt{cleValide} & Une métadonnée doit toujours avoir une clé \\
+\texttt{Matiere} & \texttt{nomValide} & Une matière ne peut pas avoir de nom vide \\
+\texttt{Matiere} & \texttt{nomsEpreuvesUniques} & Pas de doublons de nom de d'épreuve pour une même matière  \\
+\texttt{Matiere} & \texttt{nomsGroupesRacinesUniques} & Pas de doublons de nom pour des groupes de même niveau \\
+\texttt{Personne} & \texttt{nomValide} & Une personne a forcément un nom\\
+\texttt{Etudiant} & \texttt{prenomValide} & Un étudiant a forcément un nom \\
+\texttt{Groupe} & \texttt{nomValide} & Un groupe a forcément un nom \\
+\texttt{Groupe} & \texttt{nomsSousGroupesUniques} & Deux sous-groupes d'un même groupe ne peuvent pas porter le même nom \\
+\texttt{Groupe} & \texttt{sousGroupesDisjoints} & Les etudiant ne peuvent pas être présent dans deux sous-groupes \\
+\texttt{Epreuve} & \texttt{nomValide} & Une épreuve doit avoir un nom \\
+\texttt{Epreuve} & \texttt{coefficientPositif} & Une épreuve a forcément un coefficient positif \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes OCL du métamodèle Matière}
+\label{tab:ocl-matiere}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f1-02-editeur-matiere.png}
+\caption{Éditeur arborescent généré pour les modèles Matière}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{f1-03-validate-matiere.png}
+\caption{Validation du modèle Matière (contraintes Ecore)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{f1-04-validate-ocl-ok.png}
+\caption{Validation réussie avec les contraintes OCL}
+\end{figure}
+
+
+%--------------------------------------------------------------
+\section{Métamodèle Grille (F2)}
+%--------------------------------------------------------------
+
+
+%--------------------------------------------------------------
+\section{Métamodèle Notation (F3)}
+%--------------------------------------------------------------
+
+\end{document}
