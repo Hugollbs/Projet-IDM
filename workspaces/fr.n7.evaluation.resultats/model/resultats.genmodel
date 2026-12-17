@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/fr.n7.evaluation.resultats/src" modelPluginID="fr.n7.evaluation.resultats"
+    modelName="Resultats" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere ../../fr.n7.evaluation.notation/model/Notation.genmodel#//notation ../../fr.n7.evaluation.grille/model/grille.genmodel#//grille"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>resultats.ecore</foreignModel>
+  <genPackages prefix="Resultats" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
+      ecorePackage="resultats.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="resultats.ecore#//OrigineNote">
+      <genEnumLiterals ecoreEnumLiteral="resultats.ecore#//OrigineNote/initiale"/>
+      <genEnumLiterals ecoreEnumLiteral="resultats.ecore#//OrigineNote/ajustementManuel"/>
+      <genEnumLiterals ecoreEnumLiteral="resultats.ecore#//OrigineNote/traitement"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="resultats.ecore#//Absence">
+      <genEnumLiterals ecoreEnumLiteral="resultats.ecore#//Absence/aucune"/>
+      <genEnumLiterals ecoreEnumLiteral="resultats.ecore#//Absence/justifiee"/>
+      <genEnumLiterals ecoreEnumLiteral="resultats.ecore#//Absence/injustifiee"/>
+    </genEnums>
+    <genClasses ecoreClass="resultats.ecore#//Releve">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference resultats.ecore#//Releve/epreuve"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference resultats.ecore#//Releve/resultats"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference resultats.ecore#//Releve/traitements"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference resultats.ecore#//Releve/statistiques"/>
+    </genClasses>
+    <genClasses ecoreClass="resultats.ecore#//ResultatEtudiant">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference resultats.ecore#//ResultatEtudiant/etudiant"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//ResultatEtudiant/absence"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//ResultatEtudiant/commentaire"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference resultats.ecore#//ResultatEtudiant/notes"/>
+    </genClasses>
+    <genClasses ecoreClass="resultats.ecore#//Note">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Note/valeur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Note/origine"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference resultats.ecore#//Note/precedente"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference resultats.ecore#//Note/notation"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference resultats.ecore#//Note/traitement"/>
+    </genClasses>
+    <genClasses ecoreClass="resultats.ecore#//Traitement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Traitement/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Traitement/formule"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Traitement/condition"/>
+    </genClasses>
+    <genClasses ecoreClass="resultats.ecore#//Statistiques">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/condition"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/minimum"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/maximum"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/moyenne"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/mediane"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/ecartType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/quartile1"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute resultats.ecore#//Statistiques/quartile3"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

@@ -60,12 +60,35 @@ public class EvaluationCritereItemProvider
 		if (itemPropertyDescriptors == null) {
 			super.getPropertyDescriptors(object);
 
+			addCriterePropertyDescriptor(object);
 			addValeurPropertyDescriptor(object);
 			addNotApplicablePropertyDescriptor(object);
 			addCommentairePropertyDescriptor(object);
 			addOriginePropertyDescriptor(object);
 		}
 		return itemPropertyDescriptors;
+	}
+
+	/**
+	 * This adds a property descriptor for the Critere feature.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected void addCriterePropertyDescriptor(Object object) {
+		itemPropertyDescriptors.add
+			(createItemPropertyDescriptor
+				(((ComposeableAdapterFactory)adapterFactory).getRootAdapterFactory(),
+				 getResourceLocator(),
+				 getString("_UI_EvaluationCritere_critere_feature"),
+				 getString("_UI_PropertyDescriptor_description", "_UI_EvaluationCritere_critere_feature", "_UI_EvaluationCritere_type"),
+				 NotationPackage.Literals.EVALUATION_CRITERE__CRITERE,
+				 true,
+				 false,
+				 true,
+				 null,
+				 null,
+				 null));
 	}
 
 	/**

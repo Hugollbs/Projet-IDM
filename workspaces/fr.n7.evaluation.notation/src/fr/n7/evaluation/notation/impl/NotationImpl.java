@@ -11,6 +11,7 @@ import fr.n7.evaluation.notation.EvaluationCritere;
 import fr.n7.evaluation.notation.Notation;
 import fr.n7.evaluation.notation.NotationPackage;
 
+import fr.n7.evaluation.grille.Grille;
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -36,6 +37,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * <ul>
  *   <li>{@link fr.n7.evaluation.notation.impl.NotationImpl#getCorrecteur <em>Correcteur</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.impl.NotationImpl#getCible <em>Cible</em>}</li>
+ *   <li>{@link fr.n7.evaluation.notation.impl.NotationImpl#getGrille <em>Grille</em>}</li>
  *   <li>{@link fr.n7.evaluation.notation.impl.NotationImpl#getEvaluations <em>Evaluations</em>}</li>
  * </ul>
  *
@@ -61,6 +63,16 @@ public class NotationImpl extends ElementsImpl implements Notation {
 	 * @ordered
 	 */
 	protected Elements cible;
+
+	/**
+	 * The cached value of the '{@link #getGrille() <em>Grille</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getGrille()
+	 * @generated
+	 * @ordered
+	 */
+	protected Grille grille;
 
 	/**
 	 * The cached value of the '{@link #getEvaluations() <em>Evaluations</em>}' containment reference list.
@@ -177,6 +189,46 @@ public class NotationImpl extends ElementsImpl implements Notation {
 	 * @generated
 	 */
 	@Override
+	public Grille getGrille() {
+		if (grille != null && grille.eIsProxy()) {
+			InternalEObject oldGrille = (InternalEObject)grille;
+			grille = (Grille)eResolveProxy(oldGrille);
+			if (grille != oldGrille) {
+				if (eNotificationRequired())
+					eNotify(new ENotificationImpl(this, Notification.RESOLVE, NotationPackage.NOTATION__GRILLE, oldGrille, grille));
+			}
+		}
+		return grille;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Grille basicGetGrille() {
+		return grille;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void setGrille(Grille newGrille) {
+		Grille oldGrille = grille;
+		grille = newGrille;
+		if (eNotificationRequired())
+			eNotify(new ENotificationImpl(this, Notification.SET, NotationPackage.NOTATION__GRILLE, oldGrille, grille));
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public EList<EvaluationCritere> getEvaluations() {
 		if (evaluations == null) {
 			evaluations = new EObjectContainmentEList<EvaluationCritere>(EvaluationCritere.class, this, NotationPackage.NOTATION__EVALUATIONS);
@@ -212,6 +264,9 @@ public class NotationImpl extends ElementsImpl implements Notation {
 			case NotationPackage.NOTATION__CIBLE:
 				if (resolve) return getCible();
 				return basicGetCible();
+			case NotationPackage.NOTATION__GRILLE:
+				if (resolve) return getGrille();
+				return basicGetGrille();
 			case NotationPackage.NOTATION__EVALUATIONS:
 				return getEvaluations();
 		}
@@ -232,6 +287,9 @@ public class NotationImpl extends ElementsImpl implements Notation {
 				return;
 			case NotationPackage.NOTATION__CIBLE:
 				setCible((Elements)newValue);
+				return;
+			case NotationPackage.NOTATION__GRILLE:
+				setGrille((Grille)newValue);
 				return;
 			case NotationPackage.NOTATION__EVALUATIONS:
 				getEvaluations().clear();
@@ -255,6 +313,9 @@ public class NotationImpl extends ElementsImpl implements Notation {
 			case NotationPackage.NOTATION__CIBLE:
 				setCible((Elements)null);
 				return;
+			case NotationPackage.NOTATION__GRILLE:
+				setGrille((Grille)null);
+				return;
 			case NotationPackage.NOTATION__EVALUATIONS:
 				getEvaluations().clear();
 				return;
@@ -274,6 +335,8 @@ public class NotationImpl extends ElementsImpl implements Notation {
 				return correcteur != null;
 			case NotationPackage.NOTATION__CIBLE:
 				return cible != null;
+			case NotationPackage.NOTATION__GRILLE:
+				return grille != null;
 			case NotationPackage.NOTATION__EVALUATIONS:
 				return evaluations != null && !evaluations.isEmpty();
 		}

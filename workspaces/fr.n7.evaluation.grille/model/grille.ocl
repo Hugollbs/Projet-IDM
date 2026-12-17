@@ -1,0 +1,16 @@
+import 'grille.ecore'
+
+package grille
+
+context Rubrique
+inv RubriqueCoefficientPositif: coefficient > 0
+inv RubriqueNonVide: sousRubriques->notEmpty() or criteres->notEmpty()
+
+context Critere
+inv CritereCoefficientPositif: coefficient > 0
+inv AutoCoherent: automatique = (not evaluationAutomatique.oclIsUndefined())
+
+context EchelleIntervalle
+inv BornesValides: min < max
+
+endpackage

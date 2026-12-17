@@ -10,6 +10,7 @@ import fr.n7.evaluation.notation.NotationFactory;
 import fr.n7.evaluation.notation.NotationPackage;
 import fr.n7.evaluation.notation.Origine;
 
+import fr.n7.evaluation.grille.GrillePackage;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EEnum;
@@ -94,6 +95,7 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 
 		// Initialize simple dependencies
 		MatierePackage.eINSTANCE.eClass();
+		GrillePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theNotationPackage.createPackageContents();
@@ -145,8 +147,18 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 	 * @generated
 	 */
 	@Override
-	public EReference getNotation_Evaluations() {
+	public EReference getNotation_Grille() {
 		return (EReference)notationEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EReference getNotation_Evaluations() {
+		return (EReference)notationEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -165,8 +177,8 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 	 * @generated
 	 */
 	@Override
-	public EAttribute getEvaluationCritere_Valeur() {
-		return (EAttribute)evaluationCritereEClass.getEStructuralFeatures().get(0);
+	public EReference getEvaluationCritere_Critere() {
+		return (EReference)evaluationCritereEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -175,7 +187,7 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 	 * @generated
 	 */
 	@Override
-	public EAttribute getEvaluationCritere_NotApplicable() {
+	public EAttribute getEvaluationCritere_Valeur() {
 		return (EAttribute)evaluationCritereEClass.getEStructuralFeatures().get(1);
 	}
 
@@ -185,7 +197,7 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 	 * @generated
 	 */
 	@Override
-	public EAttribute getEvaluationCritere_Commentaire() {
+	public EAttribute getEvaluationCritere_NotApplicable() {
 		return (EAttribute)evaluationCritereEClass.getEStructuralFeatures().get(2);
 	}
 
@@ -195,8 +207,18 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 	 * @generated
 	 */
 	@Override
-	public EAttribute getEvaluationCritere_Origine() {
+	public EAttribute getEvaluationCritere_Commentaire() {
 		return (EAttribute)evaluationCritereEClass.getEStructuralFeatures().get(3);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public EAttribute getEvaluationCritere_Origine() {
+		return (EAttribute)evaluationCritereEClass.getEStructuralFeatures().get(4);
 	}
 
 	/**
@@ -241,9 +263,11 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 		notationEClass = createEClass(NOTATION);
 		createEReference(notationEClass, NOTATION__CORRECTEUR);
 		createEReference(notationEClass, NOTATION__CIBLE);
+		createEReference(notationEClass, NOTATION__GRILLE);
 		createEReference(notationEClass, NOTATION__EVALUATIONS);
 
 		evaluationCritereEClass = createEClass(EVALUATION_CRITERE);
+		createEReference(evaluationCritereEClass, EVALUATION_CRITERE__CRITERE);
 		createEAttribute(evaluationCritereEClass, EVALUATION_CRITERE__VALEUR);
 		createEAttribute(evaluationCritereEClass, EVALUATION_CRITERE__NOT_APPLICABLE);
 		createEAttribute(evaluationCritereEClass, EVALUATION_CRITERE__COMMENTAIRE);
@@ -278,6 +302,7 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 
 		// Obtain other dependent packages
 		MatierePackage theMatierePackage = (MatierePackage)EPackage.Registry.INSTANCE.getEPackage(MatierePackage.eNS_URI);
+		GrillePackage theGrillePackage = (GrillePackage)EPackage.Registry.INSTANCE.getEPackage(GrillePackage.eNS_URI);
 
 		// Create type parameters
 
@@ -290,9 +315,11 @@ public class NotationPackageImpl extends EPackageImpl implements NotationPackage
 		initEClass(notationEClass, Notation.class, "Notation", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getNotation_Correcteur(), theMatierePackage.getIntervenant(), null, "correcteur", null, 1, 1, Notation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getNotation_Cible(), theMatierePackage.getElements(), null, "cible", null, 1, 1, Notation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getNotation_Grille(), theGrillePackage.getGrille(), null, "grille", null, 1, 1, Notation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getNotation_Evaluations(), this.getEvaluationCritere(), null, "evaluations", null, 0, -1, Notation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(evaluationCritereEClass, EvaluationCritere.class, "EvaluationCritere", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getEvaluationCritere_Critere(), theGrillePackage.getCritere(), null, "critere", null, 1, 1, EvaluationCritere.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getEvaluationCritere_Valeur(), ecorePackage.getEString(), "valeur", null, 0, 1, EvaluationCritere.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getEvaluationCritere_NotApplicable(), ecorePackage.getEBoolean(), "notApplicable", "false", 1, 1, EvaluationCritere.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getEvaluationCritere_Commentaire(), ecorePackage.getEString(), "commentaire", null, 0, 1, EvaluationCritere.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);

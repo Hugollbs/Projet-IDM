@@ -97,13 +97,22 @@ public interface NotationPackage extends EPackage {
 	int NOTATION__CIBLE = MatierePackage.ELEMENTS_FEATURE_COUNT + 1;
 
 	/**
+	 * The feature id for the '<em><b>Grille</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NOTATION__GRILLE = MatierePackage.ELEMENTS_FEATURE_COUNT + 2;
+
+	/**
 	 * The feature id for the '<em><b>Evaluations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int NOTATION__EVALUATIONS = MatierePackage.ELEMENTS_FEATURE_COUNT + 2;
+	int NOTATION__EVALUATIONS = MatierePackage.ELEMENTS_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of structural features of the '<em>Notation</em>' class.
@@ -112,7 +121,7 @@ public interface NotationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int NOTATION_FEATURE_COUNT = MatierePackage.ELEMENTS_FEATURE_COUNT + 3;
+	int NOTATION_FEATURE_COUNT = MatierePackage.ELEMENTS_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of operations of the '<em>Notation</em>' class.
@@ -134,13 +143,22 @@ public interface NotationPackage extends EPackage {
 	int EVALUATION_CRITERE = 1;
 
 	/**
+	 * The feature id for the '<em><b>Critere</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EVALUATION_CRITERE__CRITERE = 0;
+
+	/**
 	 * The feature id for the '<em><b>Valeur</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EVALUATION_CRITERE__VALEUR = 0;
+	int EVALUATION_CRITERE__VALEUR = 1;
 
 	/**
 	 * The feature id for the '<em><b>Not Applicable</b></em>' attribute.
@@ -149,7 +167,7 @@ public interface NotationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EVALUATION_CRITERE__NOT_APPLICABLE = 1;
+	int EVALUATION_CRITERE__NOT_APPLICABLE = 2;
 
 	/**
 	 * The feature id for the '<em><b>Commentaire</b></em>' attribute.
@@ -158,7 +176,7 @@ public interface NotationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EVALUATION_CRITERE__COMMENTAIRE = 2;
+	int EVALUATION_CRITERE__COMMENTAIRE = 3;
 
 	/**
 	 * The feature id for the '<em><b>Origine</b></em>' attribute.
@@ -167,7 +185,7 @@ public interface NotationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EVALUATION_CRITERE__ORIGINE = 3;
+	int EVALUATION_CRITERE__ORIGINE = 4;
 
 	/**
 	 * The number of structural features of the '<em>Evaluation Critere</em>' class.
@@ -176,7 +194,7 @@ public interface NotationPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EVALUATION_CRITERE_FEATURE_COUNT = 4;
+	int EVALUATION_CRITERE_FEATURE_COUNT = 5;
 
 	/**
 	 * The number of operations of the '<em>Evaluation Critere</em>' class.
@@ -231,6 +249,17 @@ public interface NotationPackage extends EPackage {
 	EReference getNotation_Cible();
 
 	/**
+	 * Returns the meta object for the reference '{@link fr.n7.evaluation.notation.Notation#getGrille <em>Grille</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Grille</em>'.
+	 * @see fr.n7.evaluation.notation.Notation#getGrille()
+	 * @see #getNotation()
+	 * @generated
+	 */
+	EReference getNotation_Grille();
+
+	/**
 	 * Returns the meta object for the containment reference list '{@link fr.n7.evaluation.notation.Notation#getEvaluations <em>Evaluations</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -250,6 +279,17 @@ public interface NotationPackage extends EPackage {
 	 * @generated
 	 */
 	EClass getEvaluationCritere();
+
+	/**
+	 * Returns the meta object for the reference '{@link fr.n7.evaluation.notation.EvaluationCritere#getCritere <em>Critere</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Critere</em>'.
+	 * @see fr.n7.evaluation.notation.EvaluationCritere#getCritere()
+	 * @see #getEvaluationCritere()
+	 * @generated
+	 */
+	EReference getEvaluationCritere_Critere();
 
 	/**
 	 * Returns the meta object for the attribute '{@link fr.n7.evaluation.notation.EvaluationCritere#getValeur <em>Valeur</em>}'.
@@ -355,6 +395,14 @@ public interface NotationPackage extends EPackage {
 		EReference NOTATION__CIBLE = eINSTANCE.getNotation_Cible();
 
 		/**
+		 * The meta object literal for the '<em><b>Grille</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference NOTATION__GRILLE = eINSTANCE.getNotation_Grille();
+
+		/**
 		 * The meta object literal for the '<em><b>Evaluations</b></em>' containment reference list feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -371,6 +419,14 @@ public interface NotationPackage extends EPackage {
 		 * @generated
 		 */
 		EClass EVALUATION_CRITERE = eINSTANCE.getEvaluationCritere();
+
+		/**
+		 * The meta object literal for the '<em><b>Critere</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference EVALUATION_CRITERE__CRITERE = eINSTANCE.getEvaluationCritere_Critere();
 
 		/**
 		 * The meta object literal for the '<em><b>Valeur</b></em>' attribute feature.

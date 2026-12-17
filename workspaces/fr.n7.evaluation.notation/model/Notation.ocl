@@ -1,5 +1,6 @@
 import 'Notation.ecore'
 import matiere : '../../fr.n7.evaluation.matiere/model/Matiere.ecore'
+import gr : '../../fr.n7.evaluation.grille/model/grille.ecore'
 
 package notation
 
@@ -7,6 +8,18 @@ context Notation
 -- La cible d'une notation est un étudiant ou un groupe
 inv cibleValide:
     self.cible.oclIsKindOf(matiere::Etudiant) or self.cible.oclIsKindOf(matiere::Groupe)
+
+-- Chaque critère évalué appartient à la grille (rubriques et sous-rubriques comprises)
+inv evaluationsDansLaGrille:
+    let criteres : Set(gr::Critere) =
+        self.grille.rubriques
+            ->union(self.grille.rubriques->closure(sousRubriques))
+            ->asSet()->collect(criteres)->asSet()
+    in self.evaluations->forAll(e | criteres->includes(e.critere))
+
+-- Un critère est évalué au plus une fois
+inv uneEvaluationParCritere:
+    self.evaluations->isUnique(critere)
 
 context EvaluationCritere
 -- Un critère « non applicable » n'a pas de valeur
@@ -16,5 +29,30 @@ inv naSansValeur:
 -- Un critère applicable doit avoir une valeur
 inv valeurPresenteSiApplicable:
     not self.notApplicable implies (self.valeur <> null and self.valeur.size() > 0)
+
+-- « Non applicable » seulement si l'échelle du critère l'autorise
+inv naAutorise:
+    self.notApplicable implies self.critere.echelle.naAutorise
+
+-- L'origine reflète le caractère automatique du critère
+inv origineCoherente:
+    (self.origine = Origine::automatique) = self.critere.automatique
+
+-- Échelle booléenne : la valeur est 'true' ou 'false'
+inv valeurBooleenne:
+    (not self.notApplicable and self.critere.echelle.oclIsKindOf(gr::EchelleBooleenne))
+    implies (self.valeur = 'true' or self.valeur = 'false')
+
+-- Échelle intervalle : la valeur est un nombre compris entre min et max
+inv valeurIntervalle:
+    (not self.notApplicable and self.critere.echelle.oclIsKindOf(gr::EchelleIntervalle))
+    implies (
+        let e : gr::EchelleIntervalle = self.critere.echelle.oclAsType(gr::EchelleIntervalle)
+        in self.valeur.toReal() >= e.min and self.valeur.toReal() <= e.max)
+
+-- Échelle énumérée : la valeur est le label d'un niveau de l'échelle
+inv valeurEnumeree:
+    (not self.notApplicable and self.critere.echelle.oclIsKindOf(gr::EchelleEnumeree))
+    implies self.critere.echelle.oclAsType(gr::EchelleEnumeree).niveaux->exists(n | n.label = self.valeur)
 
 endpackage

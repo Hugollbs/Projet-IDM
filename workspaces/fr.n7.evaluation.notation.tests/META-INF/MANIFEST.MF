@@ -12,6 +12,7 @@ Export-Package: fr.n7.evaluation.notation.tests
 Require-Bundle: org.eclipse.core.runtime,
  fr.n7.evaluation.notation;visibility:=reexport,
  fr.n7.evaluation.matiere;visibility:=reexport,
+ fr.n7.evaluation.grille;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;visibility:=reexport,
  org.junit;visibility:=reexport
 Bundle-ActivationPolicy: lazy

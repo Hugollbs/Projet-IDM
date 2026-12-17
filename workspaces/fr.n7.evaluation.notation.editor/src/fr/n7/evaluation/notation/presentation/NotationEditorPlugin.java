@@ -4,6 +4,7 @@ package fr.n7.evaluation.notation.presentation;
 
 import fr.n7.evaluation.matiere.provider.MatiereEditPlugin;
 
+import fr.n7.evaluation.grille.provider.GrilleEditPlugin;
 import org.eclipse.emf.common.EMFPlugin;
 
 import org.eclipse.emf.common.ui.EclipseUIPlugin;
@@ -43,6 +44,7 @@ public final class NotationEditorPlugin extends EMFPlugin {
 		super
 			(new ResourceLocator [] {
 				MatiereEditPlugin.INSTANCE,
+				GrilleEditPlugin.INSTANCE,
 			});
 	}
 

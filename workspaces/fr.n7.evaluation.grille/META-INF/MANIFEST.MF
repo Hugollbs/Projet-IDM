@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: %pluginName
+Bundle-SymbolicName: fr.n7.evaluation.grille;singleton:=true
+Automatic-Module-Name: fr.n7.evaluation.grille
+Bundle-Version: 0.1.0.qualifier
+Bundle-ClassPath: .
+Bundle-Vendor: %providerName
+Bundle-Localization: plugin
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: fr.n7.evaluation.grille,
+ fr.n7.evaluation.grille.impl,
+ fr.n7.evaluation.grille.util
+Require-Bundle: org.eclipse.emf.ecore;visibility:=reexport,
+ fr.n7.evaluation.matiere;visibility:=reexport,
+ org.eclipse.core.runtime
+Bundle-ActivationPolicy: lazy
