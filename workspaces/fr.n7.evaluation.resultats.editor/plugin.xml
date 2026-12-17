@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated resultats -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="fr.n7.evaluation.resultats.presentation.ResultatsModelWizardID"
+            name="%_UI_ResultatsModelWizard_label"
+            class="fr.n7.evaluation.resultats.presentation.ResultatsModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/ResultatsModelFile.gif">
+         <description>%_UI_ResultatsModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated resultats -->
+      <editor
+            id="fr.n7.evaluation.resultats.presentation.ResultatsEditorID"
+            name="%_UI_ResultatsEditor_label"
+            icon="icons/full/obj16/ResultatsModelFile.gif"
+            extensions="resultats"
+            class="fr.n7.evaluation.resultats.presentation.ResultatsEditor"
+            contributorClass="fr.n7.evaluation.resultats.presentation.ResultatsActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>
