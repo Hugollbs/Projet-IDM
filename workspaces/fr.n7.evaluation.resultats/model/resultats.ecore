@@ -11,9 +11,9 @@
     <eLiterals name="justifiee" value="1"/>
     <eLiterals name="injustifiee" value="2"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Releve" eSuperTypes="Matiere.ecore#//Elements">
+  <eClassifiers xsi:type="ecore:EClass" name="Releve" eSuperTypes="../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Elements">
     <eStructuralFeatures xsi:type="ecore:EReference" name="epreuve" lowerBound="1"
-        eType="ecore:EClass Matiere.ecore#//Epreuve"/>
+        eType="ecore:EClass ../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Epreuve"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="resultats" upperBound="-1"
         eType="#//ResultatEtudiant" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="traitements" upperBound="-1"
@@ -23,7 +23,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ResultatEtudiant">
     <eStructuralFeatures xsi:type="ecore:EReference" name="etudiant" lowerBound="1"
-        eType="ecore:EClass Matiere.ecore#//Etudiant"/>
+        eType="ecore:EClass ../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Etudiant"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="absence" lowerBound="1"
         eType="#//Absence"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="commentaire" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -36,10 +36,10 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="origine" lowerBound="1"
         eType="#//OrigineNote"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="precedente" eType="#//Note"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="notation" eType="ecore:EClass Notation.ecore#//Notation"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="notation" eType="ecore:EClass ../../fr.n7.evaluation.notation/model/Notation.ecore#//Notation"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="traitement" eType="#//Traitement"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="Traitement" eSuperTypes="Matiere.ecore#//Elements">
+  <eClassifiers xsi:type="ecore:EClass" name="Traitement" eSuperTypes="../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Elements">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="formule" lowerBound="1"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

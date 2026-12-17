@@ -12,9 +12,9 @@
             id="org.eclipse.emf.ecore.Wizard.category.ID"
             name="%_UI_Wizard_category"/>
       <wizard
-            id="resultats.presentation.ResultatsModelWizardID"
+            id="fr.n7.evaluation.resultats.presentation.ResultatsModelWizardID"
             name="%_UI_ResultatsModelWizard_label"
-            class="resultats.presentation.ResultatsModelWizard"
+            class="fr.n7.evaluation.resultats.presentation.ResultatsModelWizard"
             category="org.eclipse.emf.ecore.Wizard.category.ID"
             icon="icons/full/obj16/ResultatsModelFile.gif">
          <description>%_UI_ResultatsModelWizard_description</description>
@@ -25,68 +25,12 @@
    <extension point="org.eclipse.ui.editors">
       <!-- @generated resultats -->
       <editor
-            id="resultats.presentation.ResultatsEditorID"
+            id="fr.n7.evaluation.resultats.presentation.ResultatsEditorID"
             name="%_UI_ResultatsEditor_label"
             icon="icons/full/obj16/ResultatsModelFile.gif"
             extensions="resultats"
-            class="resultats.presentation.ResultatsEditor"
-            contributorClass="resultats.presentation.ResultatsActionBarContributor">
-      </editor>
-   </extension>
-
-   <extension point="org.eclipse.ui.newWizards">
-      <!-- @generated resultats -->
-      <category
-            id="org.eclipse.emf.ecore.Wizard.category.ID"
-            name="%_UI_Wizard_category"/>
-      <wizard
-            id="matiere.presentation.MatiereModelWizardID"
-            name="%_UI_MatiereModelWizard_label"
-            class="matiere.presentation.MatiereModelWizard"
-            category="org.eclipse.emf.ecore.Wizard.category.ID"
-            icon="icons/full/obj16/MatiereModelFile.gif">
-         <description>%_UI_MatiereModelWizard_description</description>
-         <selection class="org.eclipse.core.resources.IResource"/>
-      </wizard>
-   </extension>
-
-   <extension point="org.eclipse.ui.editors">
-      <!-- @generated resultats -->
-      <editor
-            id="matiere.presentation.MatiereEditorID"
-            name="%_UI_MatiereEditor_label"
-            icon="icons/full/obj16/MatiereModelFile.gif"
-            extensions="matiere"
-            class="matiere.presentation.MatiereEditor"
-            contributorClass="matiere.presentation.MatiereActionBarContributor">
-      </editor>
-   </extension>
-
-   <extension point="org.eclipse.ui.newWizards">
-      <!-- @generated resultats -->
-      <category
-            id="org.eclipse.emf.ecore.Wizard.category.ID"
-            name="%_UI_Wizard_category"/>
-      <wizard
-            id="notation.presentation.NotationModelWizardID"
-            name="%_UI_NotationModelWizard_label"
-            class="notation.presentation.NotationModelWizard"
-            category="org.eclipse.emf.ecore.Wizard.category.ID"
-            icon="icons/full/obj16/NotationModelFile.gif">
-         <description>%_UI_NotationModelWizard_description</description>
-         <selection class="org.eclipse.core.resources.IResource"/>
-      </wizard>
-   </extension>
-
-   <extension point="org.eclipse.ui.editors">
-      <!-- @generated resultats -->
-      <editor
-            id="notation.presentation.NotationEditorID"
-            name="%_UI_NotationEditor_label"
-            icon="icons/full/obj16/NotationModelFile.gif"
-            extensions="notation"
-            class="notation.presentation.NotationEditor"
-            contributorClass="notation.presentation.NotationActionBarContributor">
+            class="fr.n7.evaluation.resultats.presentation.ResultatsEditor"
+            contributorClass="fr.n7.evaluation.resultats.presentation.ResultatsActionBarContributor">
       </editor>
    </extension>
 

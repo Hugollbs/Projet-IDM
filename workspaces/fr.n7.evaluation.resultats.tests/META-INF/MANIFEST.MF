@@ -8,11 +8,11 @@ Bundle-ClassPath: .
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: matiere.tests,
- notation.tests,
- resultats.tests
+Export-Package: fr.n7.evaluation.resultats.tests
 Require-Bundle: org.eclipse.core.runtime,
  fr.n7.evaluation.resultats;visibility:=reexport,
+ fr.n7.evaluation.matiere;visibility:=reexport,
+ fr.n7.evaluation.notation;visibility:=reexport,
  org.eclipse.emf.ecore.xmi;visibility:=reexport,
  org.junit;visibility:=reexport
 Bundle-ActivationPolicy: lazy

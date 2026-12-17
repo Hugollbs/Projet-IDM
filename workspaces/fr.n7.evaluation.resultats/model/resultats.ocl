@@ -1,0 +1,49 @@
+import 'resultats.ecore'
+
+package resultats
+
+context Releve
+-- Un étudiant a qu'un seul résultat dans un même relevé
+inv resultatsUniquesParEtudiant:
+    self.resultats->isUnique(etudiant)
+
+-- Deux traitements d'un même relevé ne peuvent pas avoir le même nom
+inv nomsTraitementsUniques:
+    self.traitements->isUnique(nom)
+
+context Note
+-- Une note ne peut pas être négative
+inv valeurPositive:
+    self.valeur >= 0
+
+-- Une note ne peut pas etre sa version précédente
+inv precedenteDifferente:
+    self.precedente <> self
+
+-- Une note initiale n'a pas de précédente
+inv initialeSansPrecedente:
+    self.origine = OrigineNote::initiale implies self.precedente = null
+
+-- Une note issue d'un traitement référence ce traitement, et seulement dans ce cas
+inv traitementCoherent:
+    (self.origine = OrigineNote::traitement) = (self.traitement <> null)
+
+context Traitement
+-- Le nom d'un traitement ne doit pas être vide
+inv nomValide:
+    self.nom <> null and self.nom.size() > 0
+
+-- La formule d'un traitement ne doit pas être vide
+inv formuleValide:
+    self.formule <> null and self.formule.size() > 0
+
+context Statistiques
+-- Le minimum ne peut pas dépasser le maximum
+inv minimumInferieurMaximum:
+    self.minimum <= self.maximum
+
+-- L'écart type ne peut pas être négatif
+inv ecartTypePositif:
+    self.ecartType >= 0
+
+endpackage
