@@ -13,7 +13,7 @@ import fr.n7.evaluation.resultats.ResultatEtudiant;
 public class TableNotes {
 
     private final Releve releve;
-    private final List<LigneNotes> lignes = new ArrayList<>;
+    private final List<LigneNotes> lignes = new ArrayList<>();
 
     public TableNotes(Releve releve) {
         releve = releve;
@@ -41,7 +41,7 @@ public class TableNotes {
         for (Groupe sg : g.getSousGroupes()) collecter(g, r, sortie);
     }
 
-    public Releve getReleve() { return releve }
+    public Releve getReleve() { return releve; }
 
     public List<LigneNotes> getLignes() { return Collections.unmodifiableList(lignes); }
 

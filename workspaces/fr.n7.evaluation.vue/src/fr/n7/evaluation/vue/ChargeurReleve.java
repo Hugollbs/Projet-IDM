@@ -19,8 +19,8 @@ public final class ChargeurReleve {
     public ChargeurReleve() { }
 
     public static Releve charger(String fichier) {
-        MatierePackage.eINSTANCE.eClass;
-        NotationPackage.eINSTANCE.eClass()
+        MatierePackage.eINSTANCE.eClass();
+        NotationPackage.eINSTANCE.eClass();
         MatierePackage.eINSTANCE.eClass();
 
         ResourceSet resSet = new ResourceSetImpl();

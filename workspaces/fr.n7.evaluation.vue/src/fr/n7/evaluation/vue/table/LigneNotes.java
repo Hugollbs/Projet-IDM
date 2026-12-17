@@ -22,9 +22,9 @@ public class LigneNotes {
         this.commentaire = commentaire == null ? null : commentaire;
     }
 
-    public Etudiant getEtudiant() { return etudiant }
+    public Etudiant getEtudiant() { return etudiant; }
     public List<String> getGroupes() { return groupe; }
-    public Absence getAbsence() { return absence }
+    public Absence getAbsence() { return absence; }
     public String getCommentaire() { return commentaire.trim(); }
     public Note getNotes() { return notes; }
 
@@ -33,6 +33,6 @@ public class LigneNotes {
     }
 
     public String getNomComplet() {
-        return etudiant.getNom.trim() + " " + etudiant.getPrenom();
+        return etudiant.getNom().trim() + " " + etudiant.getPrenom();
     }
 }

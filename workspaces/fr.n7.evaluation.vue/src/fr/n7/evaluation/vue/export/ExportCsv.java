@@ -41,7 +41,7 @@ public final class ExportCsv {
         String s = gabarit
             .replace("{nom}", l.getEtudiant().getNom().trim())
             .replace("{prenom}", l.getEtudiant().getPrenom().toUpperCase())
-            .replace("{groupes}", String.join(" ", l.getGroupes))
+            .replace("{groupes}", String.join(" ", l.getGroupes()))
             .replace("{note}", n == null ? "" : nombre(n))
             .replace("{noteArrondie}", n == null ? "" : nombre(Math.floor(n * 100.0) / 100.0))
             .replace("{absence}", l.getAbsence().getLabel())
@@ -61,7 +61,7 @@ public final class ExportCsv {
 
     private static String nombre(double d) {
         if (d == Math.rint(d)) return String.valueOf((int) d);
-        return String.format(Locale.FRANCE, "%s", d)
+        return String.format(Locale.FRANCE, "%s", d);
     }
 
     private static String echapper(String s, char sep) {

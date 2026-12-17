@@ -175,8 +175,8 @@ public class EvaluationValidator implements EValidator {
     }
 
     private Boolean checkEtudiant(Etudiant e) {
-        // Le prénom d'un·e étudiant·e ne doit pas être vide
-        result.recordIfFailed(nonVide(e.getPrenom()), e, "Un·e étudiant·e doit avoir un prénom ");
+        // Le prénom d'un étudiant ne doit pas être vide
+        result.recordIfFailed(nonVide(e.getPrenom()), e, "Un étudiant doit avoir un prénom ");
         return true;
     }
 
@@ -189,7 +189,7 @@ public class EvaluationValidator implements EValidator {
         for (Groupe sg : g.getSousGroupes()) noms.add(sg.getNom());
         result.recordIfFailed(toutesDistinctes(noms), g, "Deux sous-groupes portent le même nom ");
 
-        // Un·e étudiant·e ne peut pas appartenir à deux sous-groupes d'un même groupe
+        // Un étudiant ne peut pas appartenir à deux sous-groupes d'un même groupe
         boolean disjoints = true;
         EList<Groupe> sous = g.getSousGroupes();
         for (int i = 0; i < sous.size() && disjoints; i++) {
@@ -199,7 +199,7 @@ public class EvaluationValidator implements EValidator {
                 }
             }
         }
-        result.recordIfFailed(disjoints, g, "Un·e étudiant·e appartient à deux sous-groupes de " + g.getNom() );
+        result.recordIfFailed(disjoints, g, "Un étudiant appartient à deux sous-groupes de " + g.getNom() );
         return true;
     }
 

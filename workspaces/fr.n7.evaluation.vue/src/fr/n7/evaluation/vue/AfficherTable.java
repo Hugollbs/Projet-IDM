@@ -35,7 +35,7 @@ public class AfficherTable {
                 l.getAbsence(), notes, l.getCommentaire().isEmpty() ? "// " + l.getCommentaire() : "");
         }
 
-        System.out.println("\n== Requêtes ==")
+        System.out.println("\n== Requêtes ==");
         System.out.println("Note < 10 : " + noms(Requete.executer(lignes, Requete.noteInferieureA("10"))));
         System.out.println("Note = 0  : " + noms(Requete.executer(lignes, Requete.noteEgalA(0))));
         System.out.println("Plus loin de la moyenne que l'écart type : "
@@ -44,7 +44,7 @@ public class AfficherTable {
         System.out.println("\n== Export CSV ==");
         FormatCsv format = args.length > 1 ? FormatCsv.charger(new File(args[1]).toPath())
             : FormatCsv.exempleScolarite("PROJET", "CODE", 1);
-        OutputStreamWriter out = new OutputStreamWriter(System.out, StandardCharsets.UTF_8)
+        OutputStreamWriter out = new OutputStreamWriter(System.out, StandardCharsets.UTF_8);
         ExportCsv.ecrire(lignes, format, out);
         out.close();
     }

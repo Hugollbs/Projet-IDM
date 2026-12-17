@@ -3,11 +3,11 @@
     xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/fr.n7.evaluation.vue/src" modelPluginID="fr.n7.evaluation.vue"
     modelName="Vue" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
     importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
-    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere ../../fr.n7.evaluation.resultats/model/resultats.genmodel#//resultats"
+    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere ../../fr.n7.evaluation.resultats/model/resultats.genmodel#//resultats ../../fr.n7.evaluation.notation/model/Notation.genmodel#//notation ../../fr.n7.evaluation.grille/model/grille.genmodel#//grille"
     operationReflection="true" importOrganizing="true">
   <foreignModel>vue.ecore</foreignModel>
   <genPackages prefix="Vue" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
-       ecorePackage="vue.ecore#/">
+      ecorePackage="vue.ecore#/">
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="vue.ecore#//SourceNote">
       <genEnumLiterals ecoreEnumLiteral="vue.ecore#//SourceNote/initiale"/>
       <genEnumLiterals ecoreEnumLiteral="vue.ecore#//SourceNote/finale"/>

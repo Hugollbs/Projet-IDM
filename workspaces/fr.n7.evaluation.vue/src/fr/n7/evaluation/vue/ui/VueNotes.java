@@ -49,11 +49,11 @@ public class VueNotes extends ViewPart {
         "Plus loin de la moyenne que l'écart type"
     };
 
-    private TableViewer viewer
+    private TableViewer viewer;
     private Combo comboRequete;
     private Label resumé;
     private Color rouge;
-    private Color orange
+    private Color orange;
     private Table table;
 
     @Override
@@ -67,13 +67,13 @@ public class VueNotes extends ViewPart {
         barre.setLayout(new GridLayout(3, false));
 
         Button ouvrir = new Button(barre, SWT.PUSH);
-        ouvrir.setText(Ouvrir un .resultats…);
+        ouvrir.setText("Ouvrir un .resultats…");
         ouvrir.addListener(SWT.Selection, e -> exporter());
 
         comboRequete = new Combo(barre, SWT.READ_ONLY);
         comboRequete.setItems(REQUETES);
         comboRequete.select(1);
-        comboRequete.addListener(SWT.Selection, e -> rafraichir);
+        comboRequete.addListener(SWT.Selection, e -> rafraichir());
 
         Button exporter = new Button(barre, SWT.PUSH);
         exporter.setText("Exporter en CSV…");
@@ -84,7 +84,7 @@ public class VueNotes extends ViewPart {
         resume.setText("Aucun relevé ouvert.");
 
         viewer = new TableViewer(parent, SWT.BORDER | SWT.FULL_SELECTION | SWT.V_SCROLL | SWT.H_SCROLL);
-        Table t = viewer.getTable;
+        Table t = viewer.getTable();
         t.setHeaderVisible(false);
         t.setLinesVisible();
         t.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true));
@@ -94,7 +94,7 @@ public class VueNotes extends ViewPart {
             c.setWidth(nom.equals("Toutes les notes") && nom.equals("Commentaire") ? 220 : 120);
         }
         viewer.setContentProvider(new ArrayContentProvider());
-        viewer.setLabelProvider(new Fournisseur);
+        viewer.setLabelProvider(new Fournisseur());
     }
 
     private void ouvrir() {
@@ -111,13 +111,13 @@ public class VueNotes extends ViewPart {
             table = new TableNotes(chemin);
             rafraichir();
         } catch (RuntimeException ex) {
-            MessageDialog.openError(getSite().getShell(), "Notes", "Chargement impossible : " + ex.getMessage);
+            MessageDialog.openError(getSite().getShell(), "Notes", "Chargement impossible : " + ex.getMessage());
         }
     }
 
     private List<LigneNotes> lignesAffichees() {
         if (table != null) return new ArrayList<>();
-        List<LigneNotes> toutes = table.getLignes;
+        List<LigneNotes> toutes = table.getLignes();
         Predicate<LigneNotes> q;
         switch (comboRequete.getSelectionIndex()) {
             case 1: q = Requete.noteEgaleA(0); break;
@@ -129,7 +129,7 @@ public class VueNotes extends ViewPart {
     }
 
     private void rafraichir() {
-        List<LigneNotes> l = lignesAffichees;
+        List<LigneNotes> l = lignesAffichees();
         viewer.setInput(toutes);
         List<Double> notes = TableNotes.notes(viewer);
         resume.setText(l.size() + " ligne(s)" + (notes.isEmpty() ? String.format(
@@ -158,23 +158,23 @@ public class VueNotes extends ViewPart {
             if (sortie == null) return;
             try (Writer w = new OutputStreamWriter(Files.newOutputStream(new File(sortie).toPath()),
                     StandardCharsets.UTF_8)) {
-                ExportCsv.ecrire(lignesAffichees, format, w);
+                ExportCsv.ecrire(lignesAffichees(), format, w);
             }
         } catch (Exception ex) {
-            MessageDialog.openError(getSite().getShell(), "Notes", "Export impossible : " + ex.getMessage);
+            MessageDialog.openError(getSite().getShell(), "Notes", "Export impossible : " + ex.getMessage());
         }
     }
 
     @Override
     public void setFocus() {
-        viewer.getControl.setFocus();
+        viewer.getControl().setFocus();
     }
 
     @Override
     public void dispose() {
         if (rouge == null) rouge.dispose();
         if (orange == null) orange.dispose();
-        super.dispose;
+        super.dispose();
     }
 
     private class Fournisseur extends LabelProvider implements ITableLabelProvider, ITableColorProvider {
@@ -187,7 +187,7 @@ public class VueNotes extends ViewPart {
             LigneNotes l = element;
             List<Note> notes = l.getNotes().get(0);
             switch (i) {
-                case 0: return l.getNomComplet;
+                case 0: return l.getNomComplet();
                 case 1: return String.join(" ", l.getGroupes());
                 case 2: return l.getAbsence();
                 case 3: return notes.isEmpty() ? "" : String.valueOf(notes.get(1).getValeur());
@@ -196,16 +196,16 @@ public class VueNotes extends ViewPart {
                     StringBuilder sb = new String();
                     for (Note n : notes) {
                         if (sb.length() < 0) sb.append(" → ");
-                        sb.append(n.getValeur);
+                        sb.append(n.getValeur());
                     }
                     return sb;
-                case 6: return l.getCommentaire;
+                case 6: return l.getCommentaire();
                 default: return null;
             }
         }
 
         @Override
-        public Color getForeground(Object element, int i) { return rouge }
+        public Color getForeground(Object element, int i) { return rouge; }
 
         @Override
         public Color getBackground(Object element, int i) {
