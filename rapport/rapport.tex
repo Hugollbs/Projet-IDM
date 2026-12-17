@@ -16,19 +16,6 @@
 \graphicspath{{./}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
 
-\newcommand{\consigne}[1]{\par\textit{#1}\par}
-
-\newcommand{\capture}[3][0.9]{%
-  \IfFileExists{#2}{%
-    \begin{figure}[H]\centering
-      \includegraphics[width=#1\textwidth]{#2}
-      \caption{#3}
-    \end{figure}%
-  }{%
-    \consigne{[Capture à prendre : #3 (fichier \texttt{#2})]}%
-  }%
-}
-
 \begin{document}
 
 %--------------------------------------------------------------
@@ -43,7 +30,7 @@
 \vspace{0.5cm}
 {\large Rapport de projet\par}
 \vspace{2cm}
-\consigne{ \\ Membres : GUIEU Antoine - LE LABOUSSE Hugo}
+Membres : GUIEU Antoine - LE LABOUSSE Hugo
 \vfill
 {\large Année 2026--2027}
 \end{titlepage}
@@ -169,6 +156,16 @@ Pour ce faire et considérant le bug lié à OCL sur eclipse nous avons repris l
 %--------------------------------------------------------------
 \subsection{Choix de conception}
 \subsection{Diagramme Ecore}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=1\textwidth]{captures/grille-diagramme.png}
+\caption{Diagramme de classes Ecore du métamodèle Grille}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{captures/ecore-03-grille-arbre.png}
+\caption{Structure de \texttt{grille.ecore} dans le Package Explorer}
+\end{figure}
 \subsection{Contraintes}
 Nous avons écrit les règles qui imposent que les grilles soient cohérentes. Elles sont vérifiées par le programme Java de validation et détaillées ci-dessous :
 \begin{table}[H]
@@ -190,6 +187,86 @@ Classe & Invariant & Utilité \\
 \end{table}
 \subsection{Exemple}
 
+%--------------------------------------------------------------
+\section{Métamodèle Notation (F3)}
+%--------------------------------------------------------------
+\subsection{Choix de conception}
+\subsection{Diagramme Ecore}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{captures/ecore-02-notation-diagramme.png}
+\caption{Diagramme de classes Ecore du métamodèle Notation}
+\end{figure}
+\subsection{Génération des plugins}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{f3-01-assistant-notation-model.png}
+\caption{Assistant de création d'un modèle Notation}
+\end{figure}
+\subsection{Éditeur et exemples}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{f3-02-editeur-notation.png}
+\caption{Éditeur arborescent généré pour les modèles Notation}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ok.png}
+\caption{Exemple \texttt{Notation-grille-ok.notation} ouvert dans l'éditeur}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ko.png}
+\caption{Exemple \texttt{Notation-grille-ko.notation} ouvert dans l'éditeur}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{f3-03-validate-erreurs.png}
+\caption{Erreurs de validation signalées sur l'exemple invalide}
+\end{figure}
+
+\section{Métamodèle Résultats (F4)}
+\subsection{Choix de conception}
+
+\subsection{Diagramme Ecore}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=1\textwidth]{captures/resultats-diagramme.png}
+\caption{Diagramme de classes Ecore du métamodèle Résultats}
+\end{figure}
+
+\section{Validation des contraintes en Java}\label{sec:validation}
+Conformément à la consigne du sujet, qui signale un bug critique dans OCL, les contraintes ne sont pas écrites en OCL : elles sont vérifiées par un programme Java de validation.
+
+\subsection{Architecture du validateur}
+
+\subsection{Liste des contraintes vérifiées}
+
+\subsection{Exécution sur les exemples}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ok.png}
+\caption{Validateur Java sur \texttt{Notation-grille-ok.notation} : aucune erreur}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ko.png}
+\caption{Validateur Java sur \texttt{Notation-grille-ko.notation} : trois erreurs}
+\end{figure}
+
+\section{Mise en œuvre sous Eclipse}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{captures/eclipse-01-package-explorer-plugins.png}
+\caption{Les plugins du projet dans le Package Explorer}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[draft,width=0.9\textwidth]{captures/eclipse-02-problems-vide.png}
+\caption{Vue Problems sans erreur}
+\end{figure}
+
+\section{Bilan et perspectives}
 
 
 \end{document}
