@@ -18,6 +18,17 @@
 
 \newcommand{\consigne}[1]{\par\textit{#1}\par}
 
+\newcommand{\capture}[3][0.9]{%
+  \IfFileExists{#2}{%
+    \begin{figure}[H]\centering
+      \includegraphics[width=#1\textwidth]{#2}
+      \caption{#3}
+    \end{figure}%
+  }{%
+    \consigne{[Capture à prendre : #3 (fichier \texttt{#2})]}%
+  }%
+}
+
 \begin{document}
 
 %--------------------------------------------------------------
@@ -55,6 +66,7 @@ Fonctionnalité & Projet Eclipse & Auteur \\
 F1 -- Matière & \texttt{fr.n7.evaluation.matiere} & Hugo \\
 F2 -- Grille & \texttt{fr.n7.evaluation.grille} & \textit{Antoine} \\
 F3 -- Notation & \texttt{fr.n7.evaluation.notation} & Hugo \\
+F4 -- Résultats & \texttt{fr.n7.evaluation.resultats} & Antoine \\
 Rapport & -- & \textit{à préciser} \\
 \bottomrule
 \end{tabular}
@@ -62,8 +74,9 @@ Rapport & -- & \textit{à préciser} \\
 \end{table}
 
 %--------------------------------------------------------------
-\section{Foncitonalités}
+\section{Fonctionalités}
 %--------------------------------------------------------------
+Nous avons implémenté les différentes foncitonnalités demandées par l'énoncé comme suit : 
 \begin{table}[H]
 \centering
 \small
@@ -131,6 +144,7 @@ Classe & Invariant & Utilité \\
 \caption{Contraintes OCL du métamodèle Matière}
 \label{tab:ocl-matiere}
 \end{table}
+Pour ce faire et considérant le bug lié à OCL sur eclipse nous avons repris le Java validator en partie réalisé dans le mini projet pour vérifier les règles sémantiques des classes.
 
 \begin{figure}[H]
 \centering
@@ -142,6 +156,7 @@ Classe & Invariant & Utilité \\
 \includegraphics[width=0.7\textwidth]{f1-03-validate-matiere.png}
 \caption{Validation du modèle Matière (contraintes Ecore)}
 \end{figure}
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{f1-04-validate-ocl-ok.png}
@@ -152,10 +167,29 @@ Classe & Invariant & Utilité \\
 %--------------------------------------------------------------
 \section{Métamodèle Grille (F2)}
 %--------------------------------------------------------------
+\subsection{Choix de conception}
+\subsection{Diagramme Ecore}
+\subsection{Contraintes}
+Nous avons écrit les règles qui imposent que les grilles soient cohérentes. Elles sont vérifiées par le programme Java de validation et détaillées ci-dessous :
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Classe & Invariant & Utilité \\
+\midrule
+\texttt{Rubrique} & \texttt{RubriqueCoefficientPositif} & Le coefficient d'une rubrique est strictement positif \\
+\texttt{Rubrique} & \texttt{RubriqueNonVide} & Une rubrique contient au moins une sous-rubrique ou un critère \\
+\texttt{Critere} & \texttt{CritereCoefficientPositif} & Le coefficient d'un critère est strictement positif \\
+\texttt{Critere} & \texttt{AutoCoherent} & Un critère est marqué automatique si et seulement s'il a une évaluation automatique \\
+\texttt{EchelleIntervalle} & \texttt{BornesValides} & La borne minimale de l'échelle est strictement inférieure à sa borne maximale \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes du métamodèle Grille}
+\label{tab:contraintes-grille}
+\end{table}
+\subsection{Exemple}
 
 
-%--------------------------------------------------------------
-\section{Métamodèle Notation (F3)}
-%--------------------------------------------------------------
 
 \end{document}
