@@ -3,19 +3,37 @@
  */
 package fr.n7.evaluation.vue.xtext.generator;
 
+import fr.n7.evaluation.vue.Vue;
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 import org.eclipse.xtext.generator.AbstractGenerator;
 import org.eclipse.xtext.generator.IFileSystemAccess2;
 import org.eclipse.xtext.generator.IGeneratorContext;
+import org.eclipse.xtext.xbase.lib.Exceptions;
+import org.eclipse.xtext.xbase.lib.IterableExtensions;
 
 /**
- * Generates code from your model files on save.
- * 
- * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#code-generation
+ * à chaque sauvegarde d'un .vuetxt, écrit le .vue (xmi) à côté
+ * le .vue est ensuite utilisable par le validateur, acceleo et sirius
  */
 @SuppressWarnings("all")
 public class VueTxtGenerator extends AbstractGenerator {
   @Override
   public void doGenerate(final Resource resource, final IFileSystemAccess2 fsa, final IGeneratorContext context) {
+    try {
+      final EObject racine = IterableExtensions.<EObject>head(resource.getContents());
+      if ((!(racine instanceof Vue))) {
+        return;
+      }
+      final URI cible = resource.getURI().trimFileExtension().appendFileExtension("vue");
+      final XMIResourceImpl sortie = new XMIResourceImpl(cible);
+      sortie.getContents().add(EcoreUtil.<EObject>copy(racine));
+      sortie.save(null);
+    } catch (Throwable _e) {
+      throw Exceptions.sneakyThrow(_e);
+    }
   }
 }

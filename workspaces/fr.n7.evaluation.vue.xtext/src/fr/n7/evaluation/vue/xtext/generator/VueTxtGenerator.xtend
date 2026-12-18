@@ -3,23 +3,30 @@
  */
 package fr.n7.evaluation.vue.xtext.generator
 
+import fr.n7.evaluation.vue.Vue
 import org.eclipse.emf.ecore.resource.Resource
+import org.eclipse.emf.ecore.util.EcoreUtil
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl
 import org.eclipse.xtext.generator.AbstractGenerator
 import org.eclipse.xtext.generator.IFileSystemAccess2
 import org.eclipse.xtext.generator.IGeneratorContext
 
 /**
- * Generates code from your model files on save.
- * 
- * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#code-generation
+ * à chaque sauvegarde d'un .vuetxt, écrit le .vue (xmi) à côté
+ * le .vue est ensuite utilisable par le validateur, acceleo et sirius
  */
 class VueTxtGenerator extends AbstractGenerator {
 
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
-//		fsa.generateFile('greetings.txt', 'People to greet: ' + 
-//			resource.allContents
-//				.filter(Greeting)
-//				.map[name]
-//				.join(', '))
+		val racine = resource.contents.head
+		if (!(racine instanceof Vue)) {
+			return
+		}
+		// le .vue porte le même nom que le .vuetxt
+		val cible = resource.URI.trimFileExtension.appendFileExtension("vue")
+		val sortie = new XMIResourceImpl(cible)
+		// copie pour ne pas sortir l'arbre xtext de sa ressource
+		sortie.contents.add(EcoreUtil.copy(racine))
+		sortie.save(null)
 	}
 }

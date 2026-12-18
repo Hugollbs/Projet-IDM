@@ -9,6 +9,7 @@ Bundle-ActivationPolicy: lazy
 Require-Bundle: fr.n7.evaluation.vue,
  fr.n7.evaluation.matiere,
  fr.n7.evaluation.resultats,
+ org.eclipse.emf.ecore.xmi,
  org.eclipse.xtext,
  org.eclipse.xtext.xbase,
  org.eclipse.equinox.common;bundle-version="3.19.0",
