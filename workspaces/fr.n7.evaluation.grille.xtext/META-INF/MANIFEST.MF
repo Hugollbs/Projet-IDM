@@ -16,3 +16,12 @@ Require-Bundle: fr.n7.evaluation.grille,
  org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
 Import-Package: org.apache.log4j
 Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: fr.n7.evaluation.grille.xtext.parser.antlr,
+ fr.n7.evaluation.grille.xtext.validation,
+ fr.n7.evaluation.grille.xtext.formatting2,
+ fr.n7.evaluation.grille.xtext.services,
+ fr.n7.evaluation.grille.xtext.parser.antlr.internal,
+ fr.n7.evaluation.grille.xtext,
+ fr.n7.evaluation.grille.xtext.generator,
+ fr.n7.evaluation.grille.xtext.scoping,
+ fr.n7.evaluation.grille.xtext.serializer

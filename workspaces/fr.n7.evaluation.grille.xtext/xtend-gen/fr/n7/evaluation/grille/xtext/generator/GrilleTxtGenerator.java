@@ -15,6 +15,10 @@ import org.eclipse.xtext.generator.IGeneratorContext;
 import org.eclipse.xtext.xbase.lib.Exceptions;
 import org.eclipse.xtext.xbase.lib.IterableExtensions;
 
+/**
+ * à chaque sauvegarde d'un .grilletxt, écrit le .grille (xmi) à côté
+ * le .grille est ensuite utilisable par le validateur et les éditeurs générés
+ */
 @SuppressWarnings("all")
 public class GrilleTxtGenerator extends AbstractGenerator {
   @Override

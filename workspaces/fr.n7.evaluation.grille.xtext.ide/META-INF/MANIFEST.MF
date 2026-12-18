@@ -12,3 +12,5 @@ Require-Bundle: fr.n7.evaluation.grille.xtext,
  org.eclipse.xtext.xbase.ide,
  org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
 Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: fr.n7.evaluation.grille.xtext.ide.contentassist.antlr.internal,
+ fr.n7.evaluation.grille.xtext.ide.contentassist.antlr

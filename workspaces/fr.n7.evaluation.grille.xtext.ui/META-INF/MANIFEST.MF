@@ -19,3 +19,7 @@ Require-Bundle: fr.n7.evaluation.grille.xtext,
  org.eclipse.xtext.builder
 Import-Package: org.apache.log4j
 Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: fr.n7.evaluation.grille.xtext.ui.contentassist,
+ fr.n7.evaluation.grille.xtext.ui.internal,
+ fr.n7.evaluation.grille.xtext.ui.quickfix
+Bundle-Activator: fr.n7.evaluation.grille.xtext.ui.internal.XtextActivator
