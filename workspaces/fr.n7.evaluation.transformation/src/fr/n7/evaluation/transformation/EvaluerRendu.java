@@ -20,6 +20,19 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 
+import fr.n7.evaluation.grille.Critere;
+import fr.n7.evaluation.grille.EvaluationAutomatique;
+import fr.n7.evaluation.grille.GrillePackage;
+import fr.n7.evaluation.grille.Rubrique;
+import fr.n7.evaluation.matiere.MatierePackage;
+import fr.n7.evaluation.notation.EvaluationCritere;
+import fr.n7.evaluation.notation.Notation;
+import fr.n7.evaluation.notation.NotationFactory;
+import fr.n7.evaluation.notation.NotationPackage;
+import fr.n7.evaluation.notation.Origine;
+import fr.n7.evaluation.resultats.ResultatsPackage;
+import fr.n7.evaluation.validation.EvaluationValidator;
+import fr.n7.evaluation.validation.ValidationResult;
 
 public class EvaluerRendu {
 
@@ -76,5 +89,50 @@ public class EvaluerRendu {
         return evalues;
     }
 
-    
+    private static List<Critere> criteres(List<Rubrique> rubriques) {
+        List<Critere> criteres = new ArrayList<>();
+        for (Rubrique r : rubriques) {
+            criteres.addAll(r.getCriteres());
+            criteres.addAll(criteres(r.getSousRubriques()));
+        }
+        return criteres;
+    }
+
+    private static EvaluationCritere existante(Notation notation, Critere c) {
+        for (EvaluationCritere e : notation.getEvaluations()) {
+            if (e.getCritere() == c) return e;
+        }
+        EvaluationCritere e = NotationFactory.eINSTANCE.createEvaluationCritere();
+        e.setCritere(c);
+        notation.getEvaluations().add(e);
+        return e;
+    }
+
+    private static String executer(EvaluationAutomatique auto, File rendu) throws IOException, InterruptedException {
+        Process p = new ProcessBuilder("sh", auto.getScript()).directory(rendu).redirectErrorStream(true).start();
+        String sortie = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        if (!p.waitFor(60, TimeUnit.SECONDS)) {
+            p.destroyForcibly();
+            throw new IOException("le script " + auto.getScript() + " dépasse 60 secondes");
+        }
+        File fichier = auto.getTraceFichier() == null ? null : new File(rendu, auto.getTraceFichier());
+        String trace = fichier != null && fichier.isFile() ? Files.readString(fichier.toPath()) : sortie;
+
+        String[] regle = auto.getRegleExtraction().trim().split("\\s+", 2);
+        String argument = regle.length > 1 ? regle[1] : "";
+        switch (regle[0].toLowerCase()) {
+            case "exit":
+                return String.valueOf(p.exitValue() == Integer.parseInt(argument));
+            case "contient":
+                return String.valueOf(trace.contains(argument));
+            case "absent":
+                return String.valueOf(!trace.contains(argument));
+            case "regex":
+                Matcher m = Pattern.compile(argument).matcher(trace);
+                if (!m.find()) return null;
+                return m.groupCount() > 0 ? m.group(1) : m.group();
+            default:
+                throw new IllegalArgumentException("règle d'extraction inconnue : " + auto.getRegleExtraction());
+        }
+    }
 }

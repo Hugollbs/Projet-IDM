@@ -11,6 +11,8 @@
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{./}}
@@ -187,6 +189,16 @@ Classe & Invariant & Utilité \\
 \label{tab:contraintes-grille}
 \end{table}
 \subsection{Exemple}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{captures/editeur-grille.png}
+\caption{Grille \texttt{Grille-projet.grille} ouverte dans l'éditeur arborescent}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/editeur-xtext-grille.png}
+\caption{Grille du projet éditée avec la syntaxe textuelle Xtext (\texttt{Grille-projet.grilletxt})}
+\end{figure}
 
 \section{Métamodèle Notation (F3)}
 \subsection{Choix de conception}
@@ -244,12 +256,12 @@ Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur es
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ok.png}
+\includegraphics[width=0.7\textwidth]{captures/editeur-notation-grille-ok.png}
 \caption{Exemple \texttt{Notation-grille-ok.notation} ouvert dans l'éditeur}
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ko.png}
+\includegraphics[width=0.7\textwidth]{captures/editeur-notation-grille-ko.png}
 \caption{Exemple \texttt{Notation-grille-ko.notation} ouvert dans l'éditeur}
 \end{figure}
 \begin{figure}[H]
@@ -296,39 +308,204 @@ Classe & Invariant & Utilité \\
 \end{table}
 
 \subsection{Exemple}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/validateur-resultats.png}
+\caption{Validation du relevé \texttt{Releve-projet.resultats} (aucune erreur) puis de l'exemple invalide \texttt{Resultats-ko.resultats}}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{captures/console-m2m.png}
+\caption{Console de \texttt{TransformerNotations} : relevé généré à partir des notations, puis validé}
+\end{figure}
+
+\section{Métamodèle Vue (F5)}
+\subsection{Choix de conception}
+Le métamodèle Vue permet de visualiser les notes d'un relevé et de les extraire. Comme les autres, la classe Vue hérite de la classe abstraite Elements, et elle référence un Releve du métamodèle Résultats. La dépendance est à sens unique, de Vue vers Résultats et Matière : la Vue ne modifie jamais les notes, elle ne fait que les lire. Une Vue contient quatre types d'objets : des requêtes, des mises en évidence, des graphiques et des formats d'export.
+
+Pour la table, nous avons choisi de ne pas la stocker dans le modèle : elle est affichée par une représentation Sirius qui liste les ResultatEtudiant du relevé, avec la note initiale, la note finale, toutes les notes, l'absence, le commentaire, les groupes et certaines méta-données (le code de l'étudiant par exemple). Pour la lisibilité, une MiseEnEvidence associe une couleur (type énuméré Couleur) à une requête, ce qui colore l'arrière-plan des lignes concernées.
+
+Pour manipuler la table, nous avons créé la classe abstraite Requete et cinq sous-classes : RequeteSeuil (note au-dessus ou au-dessous d'un seuil, avec un Comparateur), RequeteEcartMoyenne (note plus loin de la moyenne qu'un multiple de l'écart type), RequeteGroupe (étudiants d'un groupe), RequeteAbsence (étudiants ayant un type d'absence donné) et RequeteComposee, qui combine d'autres requêtes avec un OperateurLogique (et, ou). Une requête composée peut donc contenir une autre requête composée. Chaque requête est nommée, ce qui permet de la réutiliser comme filtre d'un graphique, d'un export ou d'une mise en évidence. Les requêtes portent sur la note initiale ou sur la note finale, d'où le type énuméré SourceNote.
+
+Pour les graphes , la classe abstraite Graphique (titre, source de la note, fichier de sortie, filtre optionnel) a deux sous-classes : Histogramme, avec une largeur d'intervalle et un découpage optionnel par catégorie de groupe (TD par exemple), et Secteurs, qui sépare les étudiants selon un seuil de réussite.
+
+Pour l'extraction, un FormatExport décrit le fichier à obtenir : nom du fichier, séparateur, en-tête ou non, filtre optionnel et une liste de ColonneExport. Chaque colonne a un type (TypeColonne : constante, nom, prénom, méta-donnée, groupe, note, absence ou commentaire). Ainsi l'utilisateur·rice définit lui-même le format, par exemple celui attendu par l'outil de gestion de la scolarité. L'attribut normaliser d'une colonne permet d'arrondir la note au quart de point.
+
+\subsection{Diagramme Ecore}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{captures/diagramme-vue.png}
+\caption{Diagramme de classes Ecore du métamodèle Vue}
+\end{figure}
+
+\subsection{Contraintes}
+Nous avons écrit les règles qui imposent que les vues soient cohérentes. Comme pour les autres métamodèles, elles sont vérifiées par le programme Java de validation et détaillées ci-dessous :
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Classe & Contrainte & Utilité \\
+\midrule
+\texttt{Vue} & nom et relevé & Une vue a un nom et un relevé \\
+\texttt{Vue} & noms de requêtes uniques & Deux requêtes d'une même vue ne portent pas le même nom \\
+\texttt{Vue} & une couleur par requête & Une requête n'est mise en évidence qu'avec une seule couleur \\
+\texttt{Vue} & fichiers de sortie distincts & Deux graphiques ou exports n'écrivent pas dans le même fichier \\
+\texttt{Requete} & nom & Une requête a forcément un nom \\
+\texttt{RequeteSeuil} & seuil valide & Le seuil est compris entre 0 et la note maximale \\
+\texttt{RequeteEcartMoyenne} & écart type positif & Le multiple de l'écart type est strictement positif \\
+\texttt{RequeteGroupe} & groupe valide & Le groupe existe et appartient à la matière du relevé \\
+\texttt{RequeteComposee} & opérandes & Au moins deux opérandes, et pas de requête qui dépend d'elle-même \\
+\texttt{MiseEnEvidence} & requête et couleur & Une mise en évidence référence une requête et a une couleur \\
+\texttt{Graphique} & titre et fichier & Un graphique a un titre et un fichier de sortie en \texttt{.svg} \\
+\texttt{Histogramme} & largeur valide & La largeur d'intervalle est strictement positive et au plus la note maximale \\
+\texttt{Secteurs} & seuil valide & Le seuil de réussite est compris entre 0 et la note maximale \\
+\texttt{FormatExport} & nom, fichier, séparateur & Un format a un nom, un fichier, un séparateur et au moins une colonne \\
+\texttt{FormatExport} & en-têtes distincts & Les en-têtes des colonnes d'un même format sont différents \\
+\texttt{ColonneExport} & en-tête et valeur & Une colonne a un en-tête, et une valeur si elle est constante ou méta-donnée \\
+\texttt{ColonneExport} & constante & Une constante ne contient pas le séparateur du format \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes du métamodèle Vue}
+\label{tab:contraintes-vue}
+\end{table}
+
+\subsection{Syntaxe textuelle et génération}
+Pour ne pas avoir à écrire une vue à la main dans l'éditeur arborescent, nous avons défini une syntaxe textuelle avec Xtext (fichiers \texttt{.vuetxt}). On y déclare les requêtes, les couleurs, les graphiques et les exports. Une requête est référencée par son nom, par exemple pour composer deux requêtes ou filtrer un export.
+
+Les fichiers de sortie sont ensuite générés avec Acceleo à partir du modèle \texttt{.vue} : un module produit un fichier CSV par FormatExport, un autre produit un fichier SVG par Graphique. Le calcul (filtrage des étudiants, valeur des cellules, effectifs des barres et des secteurs) est fait par des services Java appelés depuis les templates. Les histogrammes découpés par catégorie affichent une série par groupe.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  art/.style={draw,rounded corners=3pt,align=center,text width=2.7cm,minimum height=1.1cm,font=\small},
+  tr/.style={draw,fill=black!8,align=center,text width=2.1cm,minimum height=1.1cm,font=\small},
+  fl/.style={-{Stealth[length=2.2mm]},thick},
+  lb/.style={midway,above,font=\scriptsize}]
+\node[art] (A) at (0,0) {Texte\\\texttt{.grilletxt}, \texttt{.vuetxt}};
+\node[art] (B) at (4.3,0) {Modèles EMF\\\texttt{.grille}, \texttt{.vue}};
+\node[art] (C) at (0,-2.4) {Notations\\\texttt{.notation}};
+\node[art] (D) at (4.3,-2.4) {Relevé\\\texttt{.resultats}};
+\node[tr] (G) at (8.2,-1.2) {Génération Acceleo};
+\node[art] (E) at (12.1,0) {Fichiers CSV};
+\node[art] (F) at (12.1,-2.4) {Graphiques SVG};
+\draw[fl] (A) -- (B) node[lb] {Xtext};
+\draw[fl] (C) -- (D) node[lb] {M2M Java};
+\draw[fl] (B) -- (G);
+\draw[fl] (D) -- (G);
+\draw[fl] (G) -- (E);
+\draw[fl] (G) -- (F);
+\end{tikzpicture}
+\caption{Chaîne de transformations, de la syntaxe textuelle aux fichiers de sortie}
+\label{fig:chaine}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{captures/histogramme-notes.pdf}
+\caption{Histogramme des notes finales par intervalle de 2 points (SVG généré)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{captures/histogramme-par-groupe.pdf}
+\caption{Histogramme des notes finales par groupe de TD (SVG généré)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{captures/secteurs-reussite.pdf}
+\caption{Diagramme en secteurs de la réussite au projet (SVG généré)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\footnotesize
+\begin{tabular}{llllllr}
+\toprule
+CODE\_MAQUETTE & TYPE\_CONTROLE & NUMERO\_SESSION & CODE\_APPRENANT & NOM\_FAMILLE & PRENOM & NOTE\\
+\midrule
+N5EN03C & PROJET & 1 & 20250002 & Coulombel & Timothée & 20\\
+N5EN03C & PROJET & 1 & 20250001 & Lesueur & Antoine & 15.75\\
+N5EN03C & PROJET & 1 & 20250003 & Le Neindre & Adèle & 13.25\\
+N5EN03C & PROJET & 1 & 20250004 & Lardess & Ilies & 0\\
+\bottomrule
+\end{tabular}
+\caption{Fichier \texttt{notes-scolarite.csv} généré par Acceleo}
+\end{figure}
+
+\subsection{Exemple}
+Pour tester le métamodèle, nous avons écrit une vue du projet de Langage C (\texttt{Vue-projet.vue}) sur le relevé du projet. Elle contient des requêtes (note finale égale à 0, note finale sous 10, écart à la moyenne, groupe CD, absences injustifiées et une composition « groupe CD et sous la moyenne »), deux mises en évidence (orange sous la moyenne, rouge pour les zéros), deux histogrammes (un par intervalle de 2 points, un autre découpé par groupe de TD), un diagramme en secteurs de la réussite au projet, et deux exports.
+
+Le premier export, \texttt{Scolarite}, correspond au fichier pour l'outil de gestion de la scolarité : des colonnes constantes (code de la maquette, type de contrôle, numéro de session), le code de l'étudiant lu dans ses méta-données, son nom, son prénom et sa note arrondie au quart de point. Le second, \texttt{Pre-jury}, n'exporte que les étudiants hors de l'écart type, avec leur groupe, leur absence, leur note et leur commentaire, séparés par des points-virgules.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{captures/editeur-vue.png}
+\caption{Exemple \texttt{Vue-projet.vue} ouvert dans l'éditeur arborescent}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{captures/sirius-table-notes.png}
+\caption{Représentation Sirius de la table de notes : lignes, colonnes et mises en évidence conditionnelles}
+\end{figure}
+
+Nous avons aussi écrit un exemple invalide (\texttt{Vue-projet-ko.vue}) qui cumule des erreurs : deux requêtes de même nom, un seuil de 25, un multiple d'écart type nul, une requête composée qui dépend d'elle-même, une requête mise en évidence avec deux couleurs, un graphique qui n'écrit pas dans un \texttt{.svg} et deux colonnes de même en-tête. Le validateur Java les détecte.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{captures/editeur-vue-ko.png}
+\caption{Exemple invalide \texttt{Vue-projet-ko.vue} ouvert dans l'éditeur arborescent}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/validateur-vue.png}
+\caption{Erreurs de validation signalées sur l'exemple invalide de la vue}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/editeur-xtext.png}
+\caption{Édition d'une vue avec la syntaxe textuelle Xtext}
+\end{figure}
 
 \section{Validation des contraintes en Java}\label{sec:validation}
-Conformément à la consigne du sujet, qui signale un bug critique dans OCL, les contraintes ne sont pas écrites en OCL : elles sont vérifiées par un programme Java de validation.
+Conformément à la consigne du sujet, qui signale un bug critique dans OCL sous Eclipse, nous n'avons pas pu nous appuyer sur l'évaluation des invariants OCL. Les contraintes présentées dans chaque partie (tableaux de F1 à F5) sont donc vérifiées par un programme Java de validation. Nous avons repris la démarche du mini-projet, dans lequel nous avions déjà écrit un validateur Java pour vérifier les règles sémantiques d'un métamodèle.
 
 \subsection{Architecture du validateur}
+Comme dans le mini-projet, un validateur est une classe Java qui implémente l'interface \texttt{EValidator} d'EMF. Nous en avons écrit un par métamodèle : \texttt{EvaluationValidator} pour Matière, Grille et Notation, \texttt{ResultatsValidator} pour Résultats et \texttt{VueValidator} pour Vue. Ils fonctionnent tous de la même façon :
+\begin{itemize}
+\item le validateur parcourt le modèle : l'objet racine, puis tout ce qu'il contient (\texttt{eAllContents}) ;
+\item pour chaque objet, un \texttt{Switch} généré par EMF (par exemple \texttt{VueSwitch}) appelle la méthode de vérification qui correspond à sa classe. Une méthode de vérification contient les contraintes de la classe : pour une requête composée, par exemple, au moins deux opérandes et pas de dépendance circulaire ;
+\item chaque contrainte non respectée est enregistrée avec l'objet fautif et un message dans un \texttt{ValidationResult}, qui est partagé par tous les validateurs. Le modèle est valide quand cette liste d'erreurs est vide.
+\end{itemize}
+Chaque validateur est lancé depuis un programme Java (une classe \texttt{Validate...} avec un \texttt{main}), qui charge les fichiers, résout les références entre métamodèles et affiche les erreurs trouvées.
 
-\subsection{Liste des contraintes vérifiées}
+Les contraintes qui portent sur plusieurs métamodèles sont possibles car les validateurs voient les objets référencés : par exemple, une évaluation de critère est comparée à l'échelle de la grille (F3), un étudiant du relevé à la matière (F4) ou le seuil d'une requête à la note maximale de la grille (F5).
 
 \subsection{Exécution sur les exemples}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ok.png}
+\includegraphics[width=\textwidth]{captures/validateur-java-ok.png}
 \caption{Validateur Java sur \texttt{Notation-grille-ok.notation} : aucune erreur}
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ko.png}
+\includegraphics[width=\textwidth]{captures/validateur-java-ko.png}
 \caption{Validateur Java sur \texttt{Notation-grille-ko.notation} : trois erreurs}
 \end{figure}
 
 \section{Mise en œuvre sous Eclipse}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.5\textwidth]{captures/eclipse-01-package-explorer-plugins.png}
-\caption{Les plugins du projet dans le Package Explorer}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[draft,width=0.9\textwidth]{captures/eclipse-02-problems-vide.png}
-\caption{Vue Problems sans erreur}
-\end{figure}
+Tout le projet est réalisé dans un même workspace Eclipse, où chaque métamodèle est un plugin. Pour chacun, la démarche est la même. Nous écrivons le fichier \texttt{.ecore}, puis nous créons le \texttt{genmodel} et nous générons trois projets : le code du modèle (\texttt{fr.n7.evaluation.<nom>}), les classes d'édition (\texttt{.edit}) et l'éditeur arborescent (\texttt{.editor}). 
+Au-dessus de ces plugins, nous avons ajouté les projets des outils de la chaîne :
+\begin{itemize}
+\item \texttt{fr.n7.evaluation.grille.xtext} et \texttt{fr.n7.evaluation.vue.xtext} (avec leurs projets \texttt{.ide} et \texttt{.ui}), qui définissent les syntaxes textuelles des grilles (\texttt{.grilletxt}) et des vues (\texttt{.vuetxt}) avec Xtext ;
+\item \texttt{fr.n7.evaluation.transformation}, un projet Java qui transforme des notations en relevé (F3 vers F4), applique les traitements et calcule les statistiques ;
+\item \texttt{fr.n7.evaluation.vue.acceleo}, qui génère les fichiers CSV et SVG d'une vue avec Acceleo ;
+\item \texttt{fr.n7.evaluation.vue.design}, qui contient la description Sirius de la table des notes.
+\end{itemize}
+Les exemples du projet de Langage C et de programmation fonctionnelle sont dans le dossier \texttt{exemples}, avec les modèles valides et invalides utilisés pour tester les validateurs.
 
 \section{Bilan et perspectives}
+Nous avons défini cinq métamodèles, Matière, Grille, Notation, Résultats et Vue, qui couvrent les fonctionnalités F1 à F5 du sujet. Pour chacun nous avons généré l'éditeur arborescent, écrit les contraintes de cohérence, vérifiées par un programme Java de validation, et testé le tout sur des exemples valides et invalides du projet de Langage C et de programmation fonctionnelle. Autour des métamodèles, nous avons ajouté des syntaxes textuelles Xtext pour les grilles et les vues, des transformations Java (notations vers relevé, traitements, statistiques) et des générateurs Acceleo pour obtenir les tables, les graphiques SVG et les exports CSV.
+
+Ce projet nous a permis de voir l'intérêt de factoriser les concepts communs (la classe \texttt{Elements} et ses méta-données) et de séparer les métamodèles.
+
+Plusieurs ajouts pourraient prolonger le projet comme une interface graphique complète pour les enseignant·es, qui regrouperait la saisie des notations, la table des notes et les exports, sans passer par les éditeurs d'Eclipse ou encore un outils de comparison inter groupes/années pour suivre les tendances des notes.
+
 
 
 \end{document}
