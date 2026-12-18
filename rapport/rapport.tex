@@ -67,7 +67,8 @@ F1 -- Matière & \texttt{fr.n7.evaluation.matiere} & Hugo \\
 F2 -- Grille & \texttt{fr.n7.evaluation.grille} & \textit{Antoine} \\
 F3 -- Notation & \texttt{fr.n7.evaluation.notation} & Hugo \\
 F4 -- Résultats & \texttt{fr.n7.evaluation.resultats} & Antoine \\
-Rapport & -- & \textit{à préciser} \\
+F5 -- Vue & \texttt{fr.n7.evaluation.vue} & Hugo \\
+Rapport & -- & Antoine, Hugo \\
 \bottomrule
 \end{tabular}
 \caption{Répartition du travail dans le groupe}
@@ -85,8 +86,8 @@ Nous avons implémenté les différentes foncitonnalités demandées par l'énon
 Réf. & Exigence & État & Où / remarque \\
 \midrule
 F1.1 & Matière : nom et méta-données libres & Fait & \texttt{Matiere}, \texttt{MetaDonnee} (via \texttt{Elements}) \\
-F1.2 & Étudiant·es : prénom, nom, méta-données & Fait & \texttt{Etudiant} \\
-F1.3 & Intervenant·es : nom, méta-données & Fait & \texttt{Intervenant} \\
+F1.2 & Étudiants : prénom, nom, méta-données & Fait & \texttt{Etudiant} \\
+F1.3 & Intervenants : nom, méta-données & Fait & \texttt{Intervenant} \\
 F1.4 & Groupes hiérarchiques & Fait & \texttt{Groupe} (\texttt{sousGroupes}) \\
 F1.5 & Épreuves : nom, type, coefficient, méta-données & Fait & \texttt{Epreuve}, \texttt{TypeEpreuve} \\
 F2.1 & Grille : méta-données libres & Fait & \texttt{Grille} (via \texttt{Elements}) \\
@@ -95,10 +96,20 @@ F2.3 & Critères organisés en rubriques hiérarchiques & Fait & \texttt{Rubriqu
 F2.4 & Échelles de notation et N/A & Fait & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
 F2.5 & Évaluation automatique des critères & Partiel & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
 F2.6 & Calcul de la note à partir des évaluations & Partiel & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
-F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & Fait & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
+F3.1 & Notation liée à un étudiant ou un groupe, méta-données & Fait & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
 F3.2 & Évaluation de chaque critère selon son échelle & Partiel & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
 F3.3 & Commentaire par évaluation & Fait & \texttt{commentaire} \\
 F3.4 & Prise en compte de l'évaluation automatique & Partiel & Attribut \texttt{origine} uniquement \\
+F4.1 & Mise en commun des étudiants, des groupes et des notations &  &  \\
+F4.2 & Modification des notes et absences &  &  \\
+F4.3 & Traitements par lot avec formules et conditions &  &  \\
+F4.4 & Nouvelles notes sans écraser les précédentes, origine tracée &  &  \\
+F4.5 & Commentaire par association note et étudiant &  &  \\
+F4.6 & Statistiques : minimum, maximum, moyenne, médiane, écart type, quartiles &  &  \\
+F5.1 & Table des résultats : notes, méta-données, groupes, commentaires &  &  \\
+F5.2 & Requêtes sur la table : seuil, écart à la moyenne &  &  \\
+F5.3 & Histogrammes et diagrammes en secteurs &  &  \\
+F5.4 & Extraction vers un format de fichier défini par l'utilisateur &  &  \\
 \bottomrule
 \end{tabular}
 \caption{Fonctionnalités}
@@ -261,18 +272,18 @@ Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un
 \toprule
 Classe & Invariant & Utilité \\
 \midrule
-\texttt{Releve} & \texttt{etudiantsUniques} &  \\
-\texttt{Releve} & \texttt{etudiantsDeLaMatiere} &  \\
-\texttt{ResultatEtudiant} & \texttt{premiereNoteInitiale} &  \\
-\texttt{ResultatEtudiant} & \texttt{uneSeuleNoteInitiale} &  \\
-\texttt{ResultatEtudiant} & \texttt{precedenteDansLesNotes} &  \\
-\texttt{Note} & \texttt{initialeSansPrecedente} &  \\
-\texttt{Note} & \texttt{modifieeAvecPrecedente} &  \\
-\texttt{Note} & \texttt{traitementCoherent} &  \\
-\texttt{Note} & \texttt{valeurPositive} &  \\
-\texttt{Traitement} & \texttt{nomEtFormuleValides} &  \\
-\texttt{Statistiques} & \texttt{ordreIndicateurs} &  \\
-\texttt{Statistiques} & \texttt{ecartTypePositif} &  \\
+\texttt{Releve} & \texttt{etudiantsUniques} & Un étudiant n'a qu'un résultat dans un même relevé \\
+\texttt{Releve} & \texttt{etudiantsDeLaMatiere} & les étudiants du relevé appartiennent à la matière de l'épreuve \\ 
+\texttt{ResultatEtudiant} & \texttt{premiereNoteInitiale} & la première note de la liste est toujours la note initiale \\
+\texttt{ResultatEtudiant} & \texttt{uneSeuleNoteInitiale} & un étudiant n'a qu'une seule note initiale \\
+\texttt{ResultatEtudiant} & \texttt{precedenteDansLesNotes} & la note remplacée appartient au même étudiant \\
+\texttt{Note} & \texttt{initialeSansPrecedente} & Une note initiale n'a pas de précédente \\
+\texttt{Note} & \texttt{modifieeAvecPrecedente} & Une note ne peut pas etre sa version précédente \\
+\texttt{Note} & \texttt{traitementCoherent} & Une note issue d'un traitement référence ce traitement \\
+\texttt{Note} & \texttt{valeurPositive} & Une note est positive \\
+\texttt{Traitement} & \texttt{nomEtFormuleValides} & Le nom d'un traitement et sa formule ne doivent pas être vide \\
+\texttt{Statistiques} & \texttt{ordreIndicateurs} & Le minimum ne peut pas être supérieur au maximum \\
+\texttt{Statistiques} & \texttt{ecartTypePositif} & L'écart type est positif \\
 \bottomrule
 \end{tabular}
 \caption{Contraintes du métamodèle Résultats}
