@@ -4,16 +4,20 @@
 package fr.n7.evaluation.grille.xtext.generator;
 
 import fr.n7.evaluation.grille.Grille;
+import java.util.Collections;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl;
 import org.eclipse.xtext.generator.AbstractGenerator;
 import org.eclipse.xtext.generator.IFileSystemAccess2;
 import org.eclipse.xtext.generator.IGeneratorContext;
+import org.eclipse.xtext.xbase.lib.CollectionLiterals;
 import org.eclipse.xtext.xbase.lib.Exceptions;
 import org.eclipse.xtext.xbase.lib.IterableExtensions;
+import org.eclipse.xtext.xbase.lib.Pair;
 
 /**
  * à chaque sauvegarde d'un .grilletxt, écrit le .grille (xmi) à côté
@@ -31,7 +35,8 @@ public class GrilleTxtGenerator extends AbstractGenerator {
       final URI cible = resource.getURI().trimFileExtension().appendFileExtension("grille");
       final XMIResourceImpl sortie = new XMIResourceImpl(cible);
       sortie.getContents().add(EcoreUtil.<EObject>copy(racine));
-      sortie.save(null);
+      Pair<String, String> _mappedTo = Pair.<String, String>of(XMLResource.OPTION_ENCODING, "UTF-8");
+      sortie.save(Collections.<String, String>unmodifiableMap(CollectionLiterals.<String, String>newHashMap(_mappedTo)));
     } catch (Throwable _e) {
       throw Exceptions.sneakyThrow(_e);
     }

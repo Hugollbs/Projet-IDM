@@ -1,0 +1,32 @@
+grille "Grille du partiel"
+noteMax 20
+epreuve "ProgFonctionnelle.matiere#//@epreuves.0"
+
+metaDonnees {
+	"version" = "1"
+}
+
+echelles {
+	enumeree "Lettres" {
+		"A" = 4,
+		"B" = 3,
+		"C" = 2,
+		"D" = 1,
+		"E" = 0
+	}
+	intervalle "Sur 4" min 0 max 4 naAutorise
+	booleenne "Réussite"
+}
+
+rubriques {
+	rubrique "Exercices" coefficient 3 {
+		critere "Exercice 1" coefficient 2 echelle "Lettres"
+		critere "Exercice 2" coefficient 2 echelle "Lettres"
+	}
+	rubrique "Qualité" coefficient 1 {
+		critere "Clarté" coefficient 1 echelle "Sur 4"
+		critere "Compilation" coefficient 1 echelle "Réussite"
+			automatique script "compiler.sh" trace "build.log" regle "exit 0"
+	}
+}
+

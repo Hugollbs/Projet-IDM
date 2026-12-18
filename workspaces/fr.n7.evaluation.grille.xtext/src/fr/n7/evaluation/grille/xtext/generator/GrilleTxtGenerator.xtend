@@ -6,6 +6,7 @@ package fr.n7.evaluation.grille.xtext.generator
 import fr.n7.evaluation.grille.Grille
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.emf.ecore.util.EcoreUtil
+import org.eclipse.emf.ecore.xmi.XMLResource
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceImpl
 import org.eclipse.xtext.generator.AbstractGenerator
 import org.eclipse.xtext.generator.IFileSystemAccess2
@@ -27,6 +28,7 @@ class GrilleTxtGenerator extends AbstractGenerator {
 		val sortie = new XMIResourceImpl(cible)
 		// copie pour ne pas sortir l'arbre xtext de sa ressource
 		sortie.contents.add(EcoreUtil.copy(racine))
-		sortie.save(null)
+		// utf-8 pour garder les accents lisibles dans le .grille
+		sortie.save(#{XMLResource.OPTION_ENCODING -> "UTF-8"})
 	}
 }
