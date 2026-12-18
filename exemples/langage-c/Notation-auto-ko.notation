@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<notation:Notation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:matiere="http://fr.n7.evaluation/matiere" xmlns:notation="http://fr.n7.evaluation/notation">
+  <correcteur href="LangageC.matiere#//@intervenants.0"/>
+  <cible xsi:type="matiere:Groupe" href="LangageC.matiere#//@groupes.0"/>
+  <grille href="Grille-projet.grille#/"/>
+  <evaluations valeur="false" origine="automatique">
+    <critere href="Grille-projet.grille#//@rubriques.0/@criteres.0"/>
+  </evaluations>
+  <evaluations valeur="3.5">
+    <critere href="Grille-projet.grille#//@rubriques.0/@criteres.1"/>
+  </evaluations>
+  <evaluations valeur="Bon">
+    <critere href="Grille-projet.grille#//@rubriques.0/@criteres.2"/>
+  </evaluations>
+</notation:Notation>
