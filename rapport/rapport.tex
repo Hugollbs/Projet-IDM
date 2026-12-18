@@ -142,10 +142,16 @@ Pour ce faire et considérant le bug lié à OCL sur eclipse nous avons repris l
 
 \section{Métamodèle Grille (F2)}
 \subsection{Choix de conception}
+Pour le métamodèle grille, de la même manière, nous avons choisi de faire hériter Grille, Rubrique et Critere de la classe abstraite Elements, pour les mêmes raisons. Nous avons ensuite créé la classe abstraite Echelle en vue de factoriser 3 sous-classes (EchelleBooleenne, EchelleIntervalle et EchelleEnumeree) qui fournissent les valeurs pour un possible calcul de note. Lors de la définition de la grille, plusieurs critères peuvent utiliser la même échelle. Pour cela, les échelles sont définies une fois dans Grille, puis chaque critère y renvoie grâce à la référence Critere.echelle. Ce métamodèle est directement lié à Matière via Grille.epreuve qui référence une Epreuve d’une matière. La dépendance est à sens unique, de Grille vers Matière.
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
 \includegraphics[draft,width=1\textwidth]{captures/grille-diagramme.png}
+\caption{Diagramme de classes Ecore du métamodèle Grille}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f2-01-diagramme-grille}
 \caption{Diagramme de classes Ecore du métamodèle Grille}
 \end{figure}
 \begin{figure}[H]
@@ -246,13 +252,47 @@ Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur es
 
 \section{Métamodèle Résultats (F4)}
 \subsection{Choix de conception}
-
+Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un Releve regroupe, par épreuve, les Resultats, les Traitements et les Statistiques. Chaque résultat porte l'absence, un commentaire et une liste de Note. Une Note a une Origine (initiale, ajustement manuel ou traitement) et pointe vers sa precedente : une modification crée une nouvelle note sans écraser l'ancienne. La note initiale référence la Notation, donc le correcteur. Les autres note referencent le Traitement appliqué, défini par une formule et une condition. On a une dépendance vers les paquets Matière et Notation à sens unique.
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
 \includegraphics[draft,width=1\textwidth]{captures/resultats-diagramme.png}
 \caption{Diagramme de classes Ecore du métamodèle Résultats}
 \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{diagramme-resultats.png}
+\caption{Diagramme de classes Ecore du métamodèle Resultats}
+\end{figure}
+
+\subsection{Contraintes}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Classe & Invariant & Utilité \\
+\midrule
+\texttt{Releve} & \texttt{etudiantsUniques} & Un étudiant n'a qu'un résultat dans un même relevé \\
+\texttt{Releve} & \texttt{etudiantsDeLaMatiere} & les étudiants du relevé appartiennent à la matière de l'épreuve \\ 
+\texttt{ResultatEtudiant} & \texttt{premiereNoteInitiale} & la première note de la liste est toujours la note initiale \\
+\texttt{ResultatEtudiant} & \texttt{uneSeuleNoteInitiale} & un étudiant n'a qu'une seule note initiale \\
+\texttt{ResultatEtudiant} & \texttt{precedenteDansLesNotes} & la note remplacée appartient au même étudiant \\
+\texttt{Note} & \texttt{initialeSansPrecedente} & Une note initiale n'a pas de précédente \\
+\texttt{Note} & \texttt{modifieeAvecPrecedente} & Une note ne peut pas etre sa version précédente \\
+\texttt{Note} & \texttt{traitementCoherent} & Une note issue d'un traitement référence ce traitement \\
+\texttt{Note} & \texttt{valeurPositive} & Une note est positive \\
+\texttt{Traitement} & \texttt{nomEtFormuleValides} & Le nom d'un traitement et sa formule ne doivent pas être vide \\
+\texttt{Statistiques} & \texttt{ordreIndicateurs} & Le minimum ne peut pas être supérieur au maximum \\
+\texttt{Statistiques} & \texttt{ecartTypePositif} & L'écart type est positif \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes du métamodèle Résultats}
+\label{tab:contraintes-resultats}
+\end{table}
+
+\subsection{Exemple}
 
 \section{Validation des contraintes en Java}\label{sec:validation}
 Conformément à la consigne du sujet, qui signale un bug critique dans OCL, les contraintes ne sont pas écrites en OCL : elles sont vérifiées par un programme Java de validation.
