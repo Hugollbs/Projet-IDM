@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultats:Releve xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:resultats="http://fr.n7.evaluation/resultats">
+  <epreuve href="LangageC.matiere#//@epreuves.1"/>
+  <resultats>
+    <etudiant href="LangageC.matiere#//@etudiants.0"/>
+    <notes valeur="16.5">
+      <notation href="Notation-groupe-cd.notation#/"/>
+    </notes>
+  </resultats>
+  <resultats>
+    <etudiant href="LangageC.matiere#//@etudiants.1"/>
+    <notes valeur="18.5">
+      <notation href="Notation-grille-ok.notation#/"/>
+    </notes>
+  </resultats>
+  <resultats>
+    <etudiant href="LangageC.matiere#//@etudiants.2"/>
+    <notes valeur="16.5">
+      <notation href="Notation-groupe-cd.notation#/"/>
+    </notes>
+  </resultats>
+  <resultats>
+    <etudiant href="LangageC.matiere#//@etudiants.3"/>
+    <notes valeur="18.5">
+      <notation href="Notation-grille-ok.notation#/"/>
+    </notes>
+  </resultats>
+  <statistiques minimum="16.5" maximum="18.5" moyenne="17.5" mediane="17.5" ecartType="1.0" quartile1="16.5" quartile3="18.5"/>
+  <statistiques condition="groupe = AB" minimum="18.5" maximum="18.5" moyenne="18.5" mediane="18.5" quartile1="18.5" quartile3="18.5"/>
+  <statistiques condition="groupe = AB-01" minimum="18.5" maximum="18.5" moyenne="18.5" mediane="18.5" quartile1="18.5" quartile3="18.5"/>
+  <statistiques condition="groupe = AB-02" minimum="18.5" maximum="18.5" moyenne="18.5" mediane="18.5" quartile1="18.5" quartile3="18.5"/>
+  <statistiques condition="groupe = CD" minimum="16.5" maximum="16.5" moyenne="16.5" mediane="16.5" quartile1="16.5" quartile3="16.5"/>
+  <statistiques condition="groupe = CD-01" minimum="16.5" maximum="16.5" moyenne="16.5" mediane="16.5" quartile1="16.5" quartile3="16.5"/>
+</resultats:Releve>
