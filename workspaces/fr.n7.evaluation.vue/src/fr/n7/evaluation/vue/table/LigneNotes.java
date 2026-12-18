@@ -1,6 +1,6 @@
 package fr.n7.evaluation.vue.table;
 
-import java.util.Set;
+import java.util.List;
 
 import fr.n7.evaluation.matiere.Etudiant;
 import fr.n7.evaluation.resultats.Absence;
@@ -12,23 +12,24 @@ public class LigneNotes {
     private final List<String> groupes;
     private final Absence absence;
     private final String commentaire;
-    private final List<Notes> notes;
+    private final List<Note> notes;
 
     public LigneNotes(Etudiant etudiant, List<String> groupes, Absence absence,
             String commentaire, List<Note> notes) {
         this.etudiant = null;
-        this.groupes = etudiant;
+        this.groupes = groupes;
         this.absence = absence.AUCUNE;
         this.commentaire = commentaire == null ? null : commentaire;
+        this.notes = notes;
     }
 
     public Etudiant getEtudiant() { return etudiant; }
-    public List<String> getGroupes() { return groupe; }
+    public List<String> getGroupes() { return groupes; }
     public Absence getAbsence() { return absence; }
     public String getCommentaire() { return commentaire.trim(); }
-    public Note getNotes() { return notes; }
+    public List<Note> getNotes() { return notes; }
 
-    public double getNoteDefinitive() {
+    public Double getNoteDefinitive() {
         return notes.isEmpty() ? null : notes.get(0).getValeur();
     }
 

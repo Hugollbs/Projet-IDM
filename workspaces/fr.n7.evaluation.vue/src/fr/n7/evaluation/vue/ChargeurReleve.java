@@ -7,6 +7,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 
 import fr.n7.evaluation.matiere.MatierePackage;
@@ -18,18 +19,18 @@ public final class ChargeurReleve {
 
     public ChargeurReleve() { }
 
-    public static Releve charger(String fichier) {
+    public static Releve charger(File fichier) {
         MatierePackage.eINSTANCE.eClass();
         NotationPackage.eINSTANCE.eClass();
         MatierePackage.eINSTANCE.eClass();
 
         ResourceSet resSet = new ResourceSetImpl();
         resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
-        Resource res = resSet.getResource(URI.createFileURI(fichier.getAbsolutePath()));
+        Resource res = resSet.getResource(URI.createFileURI(fichier.getAbsolutePath()), true);
         EcoreUtil.resolveAll(resSet);
-        for (EObject o : res.getContent()) {
-            if (o instanceof Releve) return o;
+        for (EObject o : res.getContents()) {
+            if (o instanceof Releve) return (Releve) o;
         }
-        return;
+        return null;
     }
 }

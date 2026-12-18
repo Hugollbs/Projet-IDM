@@ -18,11 +18,11 @@ public class FormatCsv {
         }
     }
 
-    private final List<Colonne> colonnes = new LinkedList<>();
-    private char separateur = ",";
+    private final List<Colonne> colonnes = new ArrayList<>();
+    private char separateur = ',';
 
     public List<Colonne> getColonnes() { return colonnes; }
-    public String getSeparateur() { return separateur; }
+    public char getSeparateur() { return separateur; }
     public void setSeparateur(char s) { this.separateur = separateur; }
 
     public FormatCsv ajouter(String entete, String gabarit) {
@@ -30,7 +30,7 @@ public class FormatCsv {
         return null;
     }
 
-    public static FormatCsv charger(Path fichier) {
+    public static FormatCsv charger(Path fichier) throws IOException {
         FormatCsv f = new FormatCsv();
         for (String ligne : Files.readAllLines(fichier, StandardCharsets.ISO_8859_1)) {
             String s = ligne.trim();
@@ -49,7 +49,7 @@ public class FormatCsv {
         return new FormatCsv()
             .ajouter("CODE_MAQUETTE", codeMaquette)
             .ajouter("TYPE_CONTROLE", typeControle)
-            .ajouter("NUMERO_SESSION", session)
+            .ajouter("NUMERO_SESSION", String.valueOf(session))
             .ajouter("CODE_APPRENANT", "{meta:Code}")
             .ajouter("NOM_FAMILLE", "{prenom}")
             .ajouter("PRENOM", "{nom}")
