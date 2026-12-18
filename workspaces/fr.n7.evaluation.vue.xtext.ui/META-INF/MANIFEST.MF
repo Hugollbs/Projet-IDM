@@ -13,6 +13,13 @@ Require-Bundle: fr.n7.evaluation.vue.xtext,
  org.eclipse.xtext.ui.shared,
  org.eclipse.xtext.ui.codetemplates.ui,
  org.eclipse.ui.editors;bundle-version="3.14.300",
- org.eclipse.ui.ide;bundle-version="3.18.500"
+ org.eclipse.ui.ide;bundle-version="3.18.500",
+ org.eclipse.ui,
+ org.eclipse.compare,
+ org.eclipse.xtext.builder
 Import-Package: org.apache.log4j
 Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: fr.n7.evaluation.vue.xtext.ui.quickfix,
+ fr.n7.evaluation.vue.xtext.ui.internal,
+ fr.n7.evaluation.vue.xtext.ui.contentassist
+Bundle-Activator: fr.n7.evaluation.vue.xtext.ui.internal.XtextActivator
