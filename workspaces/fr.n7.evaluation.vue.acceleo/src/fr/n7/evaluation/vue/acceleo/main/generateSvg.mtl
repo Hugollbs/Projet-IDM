@@ -1,7 +1,6 @@
 [comment encoding = UTF-8 /]
 [**
- * Génère un fichier SVG pour chaque graphique d'une vue (histogramme ou diagramme en secteurs).
- * Le squelette du dessin est décrit ici, les formes sont calculées par ServicesVue.
+ * Génère un fichier SVG pour chaque graphique d'une vue
  */]
 [module generateSvg('http://fr.n7.evaluation/vue', 'http://fr.n7.evaluation/resultats', 'http://fr.n7.evaluation/matiere')]
 

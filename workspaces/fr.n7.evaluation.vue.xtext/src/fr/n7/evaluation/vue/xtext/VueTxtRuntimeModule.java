@@ -3,9 +3,19 @@
  */
 package fr.n7.evaluation.vue.xtext;
 
+import org.eclipse.xtext.naming.IQualifiedNameProvider;
+
+import fr.n7.evaluation.vue.xtext.naming.VueTxtNameProvider;
+
 
 /**
  * Use this class to register components to be used at runtime / without the Equinox extension registry.
  */
 public class VueTxtRuntimeModule extends AbstractVueTxtRuntimeModule {
+
+	// les requêtes sont retrouvées par leur nom
+	@Override
+	public Class<? extends IQualifiedNameProvider> bindIQualifiedNameProvider() {
+		return VueTxtNameProvider.class;
+	}
 }

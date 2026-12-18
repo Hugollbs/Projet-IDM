@@ -3,6 +3,11 @@
  */
 package fr.n7.evaluation.vue.xtext.scoping;
 
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EReference;
+import org.eclipse.xtext.scoping.IScope;
+
+import fr.n7.evaluation.vue.VuePackage;
 
 /**
  * This class contains custom scoping description.
@@ -12,4 +17,13 @@ package fr.n7.evaluation.vue.xtext.scoping;
  */
 public class VueTxtScopeProvider extends AbstractVueTxtScopeProvider {
 
+	// le relevé et le groupe sont dans d'autres fichiers, on les cherche par uri
+	@Override
+	public IScope getScope(EObject contexte, EReference reference) {
+		if (reference == VuePackage.Literals.VUE__RELEVE
+				|| reference == VuePackage.Literals.REQUETE_GROUPE__GROUPE) {
+			return new UriScope(contexte.eResource());
+		}
+		return super.getScope(contexte, reference);
+	}
 }

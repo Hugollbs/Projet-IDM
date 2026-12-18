@@ -13,7 +13,7 @@ Vue:
 	('graphiques' '{' graphiques+=Graphique* '}')?
 	('exports' '{' formatsExport+=FormatExport* '}')?;
 
-// requetes : le nom sert ensuite a les reutiliser (composition, filtre, couleur)
+// le nom d'une requête sert à la réutiliser (composition, filtre, couleur)
 Requete:
 	RequeteSeuil | RequeteEcartMoyenne | RequeteGroupe | RequeteAbsence | RequeteComposee;
 

@@ -1,0 +1,46 @@
+vue "Vue-projet-LangageC"
+releve "Releve-projet.resultats#/"
+
+requetes {
+	seuil Zero finale = 0
+	seuil SousLaMoyenne finale < 10
+	ecartMoyenne HorsEcartType finale multiple 1.0
+	groupe GroupeCD "LangageC.matiere#//@groupes.1"
+	absence AbsentsInjustifies injustifiee
+	composee CDSousLaMoyenne et (GroupeCD, SousLaMoyenne)
+}
+
+miseEnEvidence {
+	colorer SousLaMoyenne en orange
+	colorer Zero en rouge
+}
+
+graphiques {
+	histogramme "Notes finales par intervalle de 2 points" source finale fichier "histogramme-notes.svg"
+		largeur 2.0
+	histogramme "Notes finales par groupe de TD" source finale fichier "histogramme-par-groupe.svg"
+		largeur 4.0 decoupage "TD"
+	secteurs "Réussite au projet (seuil 10)" source finale fichier "secteurs-reussite.svg"
+		seuilReussite 10.0
+}
+
+exports {
+	export "Scolarite" fichier "notes-scolarite.csv" separateur "," enTete true source finale
+		colonnes {
+			colonne "CODE_MAQUETTE" type constante valeur "N5EN03C"
+			colonne "TYPE_CONTROLE" type constante valeur "PROJET"
+			colonne "NUMERO_SESSION" type constante valeur "1"
+			colonne "CODE_APPRENANT" type metaDonnee valeur "code"
+			colonne "NOM_FAMILLE" type nom
+			colonne "PRENOM" type prenom
+			colonne "NOTE" type note normaliser
+		}
+	export "Pre-jury" fichier "notes-pre-jury.csv" separateur ";" enTete true source finale filtre HorsEcartType
+		colonnes {
+			colonne "Etudiant" type nom
+			colonne "Groupe" type groupe
+			colonne "Absence" type absence
+			colonne "Note" type note
+			colonne "Commentaire" type commentaire
+		}
+}

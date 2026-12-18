@@ -130,7 +130,7 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
             if (args.length < 2) {
                 System.out.println("Arguments not valid : {model, folder}.");
             } else {
-                // chemin absolu pour que les références relatives du .vue (relevé, matière) soient résolues
+                // chemin absolu sinon les références relatives du .vue ne sont pas résolues
                 URI modelURI = URI.createFileURI(new File(args[0]).getAbsolutePath());
                 File folder = new File(args[1]);
                 
