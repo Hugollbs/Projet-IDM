@@ -12,8 +12,14 @@ Workflow {
 			project = StandardProjectConfig {
 				baseName = "fr.n7.evaluation.grille.xtext"
 				rootPath = rootPath
+				runtimeTest = {
+					enabled = false
+				}
 				eclipsePlugin = {
 					enabled = true
+				}
+				eclipsePluginTest = {
+					enabled = false
 				}
 				createEclipseMetaData = true
 			}
@@ -28,6 +34,7 @@ Workflow {
 			name = "fr.n7.evaluation.grille.xtext.GrilleTxt"
 			fileExtensions = "grilletxt"
 			referencedResource = "platform:/resource/fr.n7.evaluation.grille/model/grille.genmodel"
+			referencedResource = "platform:/resource/fr.n7.evaluation.matiere/model/Matiere.genmodel"
 			
 			fragment = ecore2xtext.Ecore2XtextValueConverterServiceFragment2 auto-inject {}
 
@@ -50,9 +57,6 @@ Workflow {
 			}
 			generator = {
 				generateXtendStub = true
-			}
-			junitSupport = {
-				junitVersion = "6"
 			}
 		}
 	}

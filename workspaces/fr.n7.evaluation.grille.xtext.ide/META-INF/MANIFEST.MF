@@ -9,5 +9,6 @@ Bundle-ActivationPolicy: lazy
 Require-Bundle: fr.n7.evaluation.grille.xtext,
  fr.n7.evaluation.grille,
  org.eclipse.xtext.ide,
- org.eclipse.xtext.xbase.ide
+ org.eclipse.xtext.xbase.ide,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
 Bundle-RequiredExecutionEnvironment: JavaSE-21

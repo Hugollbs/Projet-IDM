@@ -1,0 +1,22 @@
+grille "Grille du projet"
+noteMax 20
+epreuve "LangageC.matiere#//@epreuves.1"
+
+echelles {
+	booleenne "Réussite"
+	intervalle "Sur 5" min 0 max 5 naAutorise
+	enumeree "Niveaux" {
+		"Insuffisant" = 0,
+		"Passable" = 1,
+		"Bon" = 2
+	}
+}
+
+rubriques {
+	rubrique "Qualité du rendu" coefficient 1 {
+		critere "Compilation" coefficient 2 echelle "Réussite"
+			automatique script "compiler.sh" trace "trace.txt" regle "exit 0"
+		critere "Lisibilité" coefficient 1 echelle "Sur 5"
+		critere "Tests" coefficient 1 echelle "Niveaux"
+	}
+}
