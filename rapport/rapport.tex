@@ -11,6 +11,8 @@
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{./}}
@@ -184,6 +186,16 @@ Classe & Invariant & Utilité \\
 \label{tab:contraintes-grille}
 \end{table}
 \subsection{Exemple}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{captures/editeur-grille.png}
+\caption{Grille \texttt{Grille-projet.grille} ouverte dans l'éditeur arborescent}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/editeur-xtext-grille.png}
+\caption{Grille du projet éditée avec la syntaxe textuelle Xtext (\texttt{Grille-projet.grilletxt})}
+\end{figure}
 
 \section{Métamodèle Notation (F3)}
 \subsection{Choix de conception}
@@ -241,12 +253,12 @@ Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur es
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ok.png}
+\includegraphics[width=0.7\textwidth]{captures/editeur-notation-grille-ok.png}
 \caption{Exemple \texttt{Notation-grille-ok.notation} ouvert dans l'éditeur}
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ko.png}
+\includegraphics[width=0.7\textwidth]{captures/editeur-notation-grille-ko.png}
 \caption{Exemple \texttt{Notation-grille-ko.notation} ouvert dans l'éditeur}
 \end{figure}
 \begin{figure}[H]
@@ -298,6 +310,16 @@ Classe & Invariant & Utilité \\
 \end{table}
 
 \subsection{Exemple}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{captures/validateur-resultats.png}
+\caption{Validation du relevé \texttt{Releve-projet.resultats} (aucune erreur) puis de l'exemple invalide \texttt{Resultats-ko.resultats}}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth\textwidth]{captures/console-m2m.png}
+\caption{Console de \texttt{TransformerNotations} : relevé généré à partir des notations, puis validé}
+\end{figure}
 
 \section{Métamodèle Vue (F5)}
 \subsection{Choix de conception}
@@ -354,13 +376,83 @@ Classe & Contrainte & Utilité \\
 Pour ne pas avoir à écrire une vue à la main dans l'éditeur arborescent, nous avons défini une syntaxe textuelle avec Xtext (fichiers \texttt{.vuetxt}). On y déclare les requêtes, les couleurs, les graphiques et les exports. Une requête est référencée par son nom, par exemple pour composer deux requêtes ou filtrer un export.
 
 Les fichiers de sortie sont ensuite générés avec Acceleo à partir du modèle \texttt{.vue} : un module produit un fichier CSV par FormatExport, un autre produit un fichier SVG par Graphique. Le calcul (filtrage des étudiants, valeur des cellules, effectifs des barres et des secteurs) est fait par des services Java appelés depuis les templates. Les histogrammes découpés par catégorie affichent une série par groupe.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  art/.style={draw,rounded corners=3pt,align=center,text width=2.7cm,minimum height=1.1cm,font=\small},
+  tr/.style={draw,fill=black!8,align=center,text width=2.1cm,minimum height=1.1cm,font=\small},
+  fl/.style={-{Stealth[length=2.2mm]},thick},
+  lb/.style={midway,above,font=\scriptsize}]
+\node[art] (A) at (0,0) {Texte\\\texttt{.grilletxt}, \texttt{.vuetxt}};
+\node[art] (B) at (4.3,0) {Modèles EMF\\\texttt{.grille}, \texttt{.vue}};
+\node[art] (C) at (0,-2.4) {Notations\\\texttt{.notation}};
+\node[art] (D) at (4.3,-2.4) {Relevé\\\texttt{.resultats}};
+\node[tr] (G) at (8.2,-1.2) {Génération Acceleo};
+\node[art] (E) at (12.1,0) {Fichiers CSV};
+\node[art] (F) at (12.1,-2.4) {Graphiques SVG};
+\draw[fl] (A) -- (B) node[lb] {Xtext};
+\draw[fl] (C) -- (D) node[lb] {M2M Java};
+\draw[fl] (B) -- (G);
+\draw[fl] (D) -- (G);
+\draw[fl] (G) -- (E);
+\draw[fl] (G) -- (F);
+\end{tikzpicture}
+\caption{Chaîne de transformations, de la syntaxe textuelle aux fichiers de sortie}
+\label{fig:chaine}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{captures/histogramme-notes.pdf}
+\caption{Histogramme des notes finales par intervalle de 2 points (SVG généré)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{captures/histogramme-par-groupe.pdf}
+\caption{Histogramme des notes finales par groupe de TD (SVG généré)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{captures/secteurs-reussite.pdf}
+\caption{Diagramme en secteurs de la réussite au projet (SVG généré)}
+\end{figure}
+\begin{figure}[H]
+\centering
+\footnotesize
+\begin{tabular}{llllllr}
+\toprule
+CODE\_MAQUETTE & TYPE\_CONTROLE & NUMERO\_SESSION & CODE\_APPRENANT & NOM\_FAMILLE & PRENOM & NOTE\\
+\midrule
+N5EN03C & PROJET & 1 & 20250002 & Coulombel & Timothée & 20\\
+N5EN03C & PROJET & 1 & 20250001 & Lesueur & Antoine & 15.75\\
+N5EN03C & PROJET & 1 & 20250003 & Le Neindre & Adèle & 13.25\\
+N5EN03C & PROJET & 1 & 20250004 & Lardess & Ilies & 0\\
+\bottomrule
+\end{tabular}
+\caption{Fichier \texttt{notes-scolarite.csv} généré par Acceleo}
+\end{figure}
 
 \subsection{Exemple}
 Pour tester le métamodèle, nous avons écrit une vue du projet de Langage C (\texttt{Vue-projet.vue}) sur le relevé du projet. Elle contient des requêtes (note finale égale à 0, note finale sous 10, écart à la moyenne, groupe CD, absences injustifiées et une composition « groupe CD et sous la moyenne »), deux mises en évidence (orange sous la moyenne, rouge pour les zéros), deux histogrammes (un par intervalle de 2 points, un autre découpé par groupe de TD), un diagramme en secteurs de la réussite au projet, et deux exports.
 
 Le premier export, \texttt{Scolarite}, correspond au fichier pour l'outil de gestion de la scolarité : des colonnes constantes (code de la maquette, type de contrôle, numéro de session), le code de l'étudiant lu dans ses méta-données, son nom, son prénom et sa note arrondie au quart de point. Le second, \texttt{Pre-jury}, n'exporte que les étudiants hors de l'écart type, avec leur groupe, leur absence, leur note et leur commentaire, séparés par des points-virgules.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{captures/editeur-vue.png}
+\caption{Exemple \texttt{Vue-projet.vue} ouvert dans l'éditeur arborescent}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{captures/sirius-table-notes.png}
+\caption{Représentation Sirius de la table de notes : lignes, colonnes et mises en évidence conditionnelles}
+\end{figure}
+
 Nous avons aussi écrit un exemple invalide (\texttt{Vue-projet-ko.vue}) qui cumule des erreurs : deux requêtes de même nom, un seuil de 25, un multiple d'écart type nul, une requête composée qui dépend d'elle-même, une requête mise en évidence avec deux couleurs, un graphique qui n'écrit pas dans un \texttt{.svg} et deux colonnes de même en-tête. Le validateur Java les détecte.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{captures/editeur-vue-ko.png}
+\caption{Exemple invalide \texttt{Vue-projet-ko.vue} ouvert dans l'éditeur arborescent}
+\end{figure}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{captures/validateur-vue.png}
@@ -389,12 +481,12 @@ Les contraintes qui portent sur plusieurs métamodèles sont possibles car les v
 \subsection{Exécution sur les exemples}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ok.png}
+\includegraphics[width=\textwidth]{captures/validateur-java-ok.png}
 \caption{Validateur Java sur \texttt{Notation-grille-ok.notation} : aucune erreur}
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ko.png}
+\includegraphics[width=\textwidth]{captures/validateur-java-ko.png}
 \caption{Validateur Java sur \texttt{Notation-grille-ko.notation} : trois erreurs}
 \end{figure}
 
@@ -403,11 +495,6 @@ Les contraintes qui portent sur plusieurs métamodèles sont possibles car les v
 \centering
 \includegraphics[width=0.5\textwidth]{captures/eclipse-01-package-explorer-plugins.png}
 \caption{Les plugins du projet dans le Package Explorer}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[draft,width=0.9\textwidth]{captures/eclipse-02-problems-vide.png}
-\caption{Vue Problems sans erreur}
 \end{figure}
 
 \section{Bilan et perspectives}
