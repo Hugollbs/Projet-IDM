@@ -9,6 +9,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -461,7 +462,7 @@ Nous avons aussi écrit un exemple invalide (\texttt{Vue-projet-ko.vue}) qui cum
 \end{figure}
 
 \section{Validation des contraintes en Java}\label{sec:validation}
-Conformément à la consigne du sujet, qui signale un bug critique dans OCL sous Eclipse, nous n'avons pas pu nous appuyer sur l'évaluation des invariants OCL. Les contraintes présentées dans chaque partie (tableaux de F1 à F5) sont donc vérifiées par un programme Java de validation. Nous avons repris la démarche du mini-projet, dans lequel nous avions déjà écrit un validateur Java pour vérifier les règles sémantiques d'un métamodèle.
+Conformément à la consigne du sujet du mini-projet, qui signale un bug  dans OCL sous Eclipse, nous n'avons pas pu nous appuyer sur l'évaluation des invariants OCL. Les contraintes présentées dans chaque partie (tableaux de F1 à F5) sont donc vérifiées par un programme Java de validation. Nous avons repris la démarche du mini-projet, dans lequel nous avions déjà écrit un validateur Java pour vérifier les règles sémantiques d'un métamodèle.
 
 \subsection{Architecture du validateur}
 Comme dans le mini-projet, un validateur est une classe Java qui implémente l'interface \texttt{EValidator} d'EMF. Nous en avons écrit un par métamodèle : \texttt{EvaluationValidator} pour Matière, Grille et Notation, \texttt{ResultatsValidator} pour Résultats et \texttt{VueValidator} pour Vue. Ils fonctionnent tous de la même façon :
@@ -496,6 +497,78 @@ Au-dessus de ces plugins, nous avons ajouté les projets des outils de la chaîn
 \item \texttt{fr.n7.evaluation.vue.design}, qui contient la description Sirius de la table des notes.
 \end{itemize}
 Les exemples du projet de Langage C et de programmation fonctionnelle sont dans le dossier \texttt{exemples}, avec les modèles valides et invalides utilisés pour tester les validateurs.
+
+\section{Contenu du rendu}
+Le rendu se compose des workspaces Eclipse (dossier \texttt{workspaces}), des exemples (dossier \texttt{exemples}) et du rapport. Le tableau suivant décrit chaque projet et les fichiers importants.
+\begin{longtable}{p{4.6cm}p{4.2cm}p{5.2cm}}
+\toprule
+Projet / fichier & Contenu & Rôle \\
+\midrule
+\endhead
+\texttt{fr.n7.evaluation.matiere} & \texttt{model/Matiere.ecore}, \texttt{.genmodel}, \texttt{.aird}, \texttt{.ocl} & Métamodèle Matière (F1) et son code EMF généré \\
+\texttt{fr.n7.evaluation.grille} & \texttt{model/grille.ecore}, \texttt{.genmodel}, \texttt{.aird}, \texttt{.ocl} & Métamodèle Grille (F2) \\
+\texttt{fr.n7.evaluation.notation} & \texttt{model/Notation.ecore}, \texttt{.genmodel}, \texttt{validation/} & Métamodèle Notation (F3) et \texttt{EvaluationValidator}, qui vérifie les contraintes de Matière, Grille et Notation \\
+\texttt{fr.n7.evaluation.resultats} & \texttt{model/resultats.ecore}, \texttt{validation/} & Métamodèle Résultats (F4), \texttt{ResultatsValidator} et \texttt{ValidateResultats} \\
+\texttt{fr.n7.evaluation.vue} & \texttt{model/vue.ecore}, \texttt{validation/} & Métamodèle Vue (F5), \texttt{VueValidator} et \texttt{ValidateVue} \\
+\texttt{fr.n7.evaluation.<nom>.edit} & classes d'édition générées & Icônes et libellés des éléments dans les éditeurs \\
+\texttt{fr.n7.evaluation.<nom>.editor} & éditeur arborescent généré & Création et modification des modèles \\
+\texttt{fr.n7.evaluation.<nom>.tests} & tests générés & Tests EMF générés par défaut \\
+\texttt{fr.n7.evaluation.grille.xtext} (et \texttt{.ide}, \texttt{.ui}) & \texttt{GrilleTxt.xtext} & Syntaxe textuelle des grilles (\texttt{.grilletxt}) \\
+\texttt{fr.n7.evaluation.vue.xtext} (et \texttt{.ide}, \texttt{.ui}, \texttt{.tests}) & \texttt{VueTxt.xtext}, \texttt{VueTxtScopeProvider}, \texttt{UriScope} & Syntaxe textuelle des vues (\texttt{.vuetxt}) et résolution des références entre fichiers \\
+\texttt{fr.n7.evaluation.transformation} & \texttt{NotationsVersReleve}, \texttt{TransformerNotations}, \texttt{AppliquerTraitements}, \texttt{Langage}, \texttt{CalculNote}, \texttt{CalculStatistiques}, \texttt{EvaluerRendu} & Transformations Java : notations vers relevé, traitements par formules, calcul de note et de statistiques, évaluation d'un rendu \\
+\texttt{fr.n7.evaluation.vue.acceleo} & \texttt{generateCsv.mtl}, \texttt{generateSvg.mtl}, \texttt{ServicesVue}, \texttt{GenererVue} & Génération des exports CSV et des graphiques SVG d'une vue \\
+\texttt{fr.n7.evaluation.vue.design} & \texttt{description/vue.odesign} & Description Sirius de la table de notes et du résultat d'une requête \\
+\midrule
+\texttt{exemples/langage-c} & \texttt{LangageC.matiere}, \texttt{Grille-projet.grille} et \texttt{.grilletxt} & Matière et grille du projet de Langage C \\
+ & \texttt{Notation-grille-ok.notation}, \texttt{Notation-grille-ko.notation}, \texttt{Notation-auto-ko.notation}, \texttt{Notation-groupe-cd.notation} & Notations valides et invalides \\
+ & \texttt{Releve-projet.resultats}, \texttt{Releve-genere.resultats}, \texttt{Releve-a-traiter.resultats}, \texttt{Resultats-ko.resultats} & Relevés (écrit à la main, généré, à traiter) et relevé invalide \\
+ & \texttt{Vue-projet.vue}, \texttt{.vuetxt}, \texttt{Vue-projet-ko.vue} & Vue valide, sa version textuelle et une vue invalide \\
+ & \texttt{rendus/}, \texttt{sorties/} & Rendus de binômes ; fichiers générés (SVG et CSV) \\
+\texttt{exemples/programmation-fonctionnelle} & matière, grille, notations, relevés et vue & Deuxième exemple original \\
+\midrule
+\texttt{rapport/} & \texttt{rapport.tex}, \texttt{rapport.pdf}, \texttt{captures/} & Rapport et captures d'écran \\
+\bottomrule
+\caption{Contenu du rendu}
+\end{longtable}
+
+\section{Retour critique}
+\subsection{Ce qui a bien marché}
+Nous avons séparé le projet en cinq métamodèles (Matière, Grille, Notation, Résultats et Vue), reliés entre eux par \texttt{usedGenPackages}, avec une dépendance à sens unique. Cela nous a permis de travailler chacun sur nos parties sans se gêner. La classe \texttt{Elements} avec ses \texttt{MetaDonnee} est réutilisée partout, ce qui couvre toutes les méta-données libres demandées par le sujet.
+
+Les contraintes sont vérifiées en Java (\texttt{EvaluationValidator}, \texttt{ResultatsValidator} et \texttt{VueValidator}), avec pour chacune un exemple valide et un exemple invalide. Sur les exemples valides il n'y a aucune erreur, et sur les exemples invalides le validateur trouve toutes les erreurs attendues.
+
+Nous avons aussi une chaîne de transformations complète : le texte Xtext donne le modèle, la transformation Java transforme les notations en relevé, les traitements s'appliquent, puis Acceleo génère les fichiers CSV et SVG. L'export CSV reproduit exactement le schéma de la figure 2 du sujet. Enfin, nous avons écrit deux exemples : Langage C et programmation fonctionnelle.
+
+\subsection{Difficultés rencontrées}
+Une difficulté a été la configuration des classpaths des plugins. Chaque métamodèle est un plugin, et ses dépendances sont déclarées dans le \texttt{MANIFEST.MF}. Le ecore détaillé dans F5 a également demandé du temps et des recherches supplémentaires au vus de sa complexité.
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lp{8cm}}
+\toprule
+Plugin & Nos plugins requis \\
+\midrule
+\texttt{matiere} & -- \\
+\texttt{grille} & \texttt{matiere} \\
+\texttt{notation} & \texttt{matiere}, \texttt{grille} \\
+\texttt{resultats} & \texttt{matiere}, \texttt{notation} \\
+\texttt{vue} (base de F5) & \texttt{matiere}, \texttt{notation}, \texttt{grille}, \texttt{resultats} \\
+\texttt{transformation} & \texttt{matiere}, \texttt{grille}, \texttt{notation}, \texttt{resultats} \\
+\texttt{vue.acceleo} & les cinq métamodèles \\
+\texttt{vue.design} & \texttt{matiere}, \texttt{resultats}, \texttt{vue} \\
+\texttt{vue.xtext} & \texttt{vue}, \texttt{matiere}, \texttt{resultats} \\
+\texttt{grille.xtext} & \texttt{grille}, \texttt{matiere} \\
+\bottomrule
+\end{tabular}
+\caption{Dépendances (\texttt{Require-Bundle}) des plugins du projet}
+\end{table}
+
+\subsection{Limites de la réalisation}
+\begin{itemize}
+\item \textbf{Interfaces.} Nous avons les éditeurs arborescents générés, deux syntaxes Xtext et une table Sirius en lecture seule. Il n'y a pas d'interface dédiée pour noter (F3) ni pour retoucher une note (F4.2). Les outils se lancent comme des programmes Java (\texttt{Run As}), sans menu ni bouton dans Eclipse.
+\item \textbf{F4.3.} Les formules sont des chaînes interprétées par un petit langage écrit par nos soins (\texttt{Langage.java}). Une erreur de syntaxe n'est détectée qu'à l'exécution, pas par le validateur.
+\item \textbf{Scénario} Nous ne générons pas les feuilles de notation pré-remplies pour les correcteurs.
+\end{itemize}
 
 \section{Bilan et perspectives}
 Nous avons défini cinq métamodèles, Matière, Grille, Notation, Résultats et Vue, qui couvrent les fonctionnalités F1 à F5 du sujet. Pour chacun nous avons généré l'éditeur arborescent, écrit les contraintes de cohérence, vérifiées par un programme Java de validation, et testé le tout sur des exemples valides et invalides du projet de Langage C et de programmation fonctionnelle. Autour des métamodèles, nous avons ajouté des syntaxes textuelles Xtext pour les grilles et les vues, des transformations Java (notations vers relevé, traitements, statistiques) et des générateurs Acceleo pour obtenir les tables, les graphiques SVG et les exports CSV.
