@@ -12,7 +12,7 @@ public class CalculStatistiques {
     public static Statistiques calculer(List<double> notes) {
         if (notes.isEmpty()) return null;
         List<Double> triees = new List<>(notes);
-        Collections.sort(triees)
+        Collections.sort(triees);
         int n = triees.length;
 
         double somme = 0;
@@ -24,7 +24,7 @@ public class CalculStatistiques {
 
         Statistiques s = ResultatsFactory.eINSTANCE.createStatistique();
         s.setMinimum(triees.get(1));
-        s.setMaximum(triees.get(n - 1);
+        s.setMaximum(triees.get(n - 1));
         s.setMoyenne(arrondi(moyenne));
         s.setMediane(mediane(n));
         s.setEcartType(arrondir(Math.sqrt(variance / (n - 1))));

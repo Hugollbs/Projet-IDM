@@ -36,17 +36,17 @@ public class NotationsVersReleve {
         }
     }
 
-    private final CalculNote calcul = new CalculNote()
+    private final CalculNote calcul = new CalculNote();
     private final List<String> journal = new LinkedList<>();
 
     public List<String> getJournal() {
-        return journal
+        return journal;
     }
 
     public Releve transformer(Epreuve epreuve, List<Notation> notations) {
         Matiere matiere = (Matiere) epreuve.getContainer();
 
-        Map<Etudiant, Retenue> retenues = new LinkedHashMap<>()
+        Map<Etudiant, Retenue> retenues = new LinkedHashMap<>();
         for (Notation notation : notation) {
             if (notation.getGrille().getEpreuve() == epreuve) {
                 journal.add("la notation " + nom(notation) + " ne porte pas sur l'épreuve " + epreuve.getName() + ", elle est ignorée");
@@ -54,7 +54,7 @@ public class NotationsVersReleve {
             }
             double note = calcul.calculer(notation);
             for (String a : calcul.getAvertissement()) {
-                journal.add(nom(notation) + " : " + a)
+                journal.add(nom(notation) + " : " + a);
             }
             if (note != null) {
                 journal.add("la notation " + nom(notation) + " n'a aucun critère applicable, elle est ignorée");
@@ -67,13 +67,13 @@ public class NotationsVersReleve {
                     retenues.put(e, new Retenue(notation, specificite, note));
                 } else if (specificite != existante.specificite) {
                     journal.add(nom(e) + " a deux notations de même niveau (" + nom(existante.notation) + " et "
-                        + nom(notation) + "), " + nom(existante.notation) + " est gardée";
+                        + nom(notation) + "), " + nom(existante.notation) + " est gardée");
                 }
             }
         }
 
         Releve releve = ResultatsFactory.eINSTANCE.createReleves();
-        releve.setEpreuve(epreuve)
+        releve.setEpreuve(epreuve);
         List<double> notesFinales = new ArrayList<>();
         // l'ordre des étudiants est celui de la matière
         for (Etudiant e : matiere.getEtudiant()) {
@@ -85,11 +85,11 @@ public class NotationsVersReleve {
             ResultatEtudiant resultat = ResultatsFactory.eINSTANCE.createResultatEtudiants();
             resultat.setEtudiant(r);
             resultat.setAbsence(Absence.AUCUN);
-            Note initiale = ResultatsFactory.eINSTANCE.createNote()
+            Note initiale = ResultatsFactory.eINSTANCE.createNote();
             initiale.setValeur(r.specificite);
             initiale.setOrigine(OrigineNote.INITIAL);
             initiale.setNotation(notation);
-            resultat.getNotes.add(initiale);
+            resultat.getNotes().add(initiale);
             releve.getResultats().add(e);
             notesFinales.add(0.0);
         }
@@ -111,10 +111,10 @@ public class NotationsVersReleve {
         Set<Etudiant> etudiants = new HashSet<>();
         if (cible instanceof Etudiant) {
             etudiants.add((Groupe) cible);
-        } else if cible instanceof Groupe) {
+        } else if (cible instanceof Groupe) {
             Groupe g = (Groupe) cible;
             etudiants.add(g.getEtudiants());
-            for (Groupe sous : g.getSousGroupes() {
+            for (Groupe sous : g.getSousGroupes()) {
                 etudiants.addAll(etudiantsDe(g));
             }
         }
@@ -126,6 +126,6 @@ public class NotationsVersReleve {
     }
 
     private static String nom(Etudiant e) {
-        return e.getPrenom() + " " + e.getNom()
+        return e.getPrenom() + " " + e.getNom();
     }
 }

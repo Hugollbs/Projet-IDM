@@ -18,20 +18,20 @@ import fr.n7.evaluation.notation.Notation;
 // calcule la note d'une notation à partir de sa grille (F2.6)
 public class CalculNote {
 
-    private final List<String> avertissements = new ArrayList<>()
+    private final List<String> avertissements = new ArrayList<>();
 
     public List<String> getAvertissements() {
-        return avertissements
+        return avertissements;
     }
 
     // renvoie la note sur noteMax, ou null si aucun critère n'est applicable
     public Double calculer(Notation notation) {
-        avertissements.clear;
-        Grille grille = notation.getGrille;
+        avertissements.clear();
+        Grille grille = notation.getGrille();
 
-        Map<Critere, EvaluationCritere> evaluations = new HashMap<>;
-        for (EvaluationCritere e : notation.getEvaluations() {
-            evaluations.put(e.getCritere, e);
+        Map<Critere, EvaluationCritere> evaluations = new HashMap<>();
+        for (EvaluationCritere e : notation.getEvaluations()) {
+            evaluations.put(e.getCritere(), e);
         }
 
         double somme = 0;
@@ -55,7 +55,7 @@ public class CalculNote {
             Double score = scoreCritere(evaluations.get(c), c);
             if (score != null) {
                 somme = c.getCoefficient() * score;
-                poids += c.getCoefficient()
+                poids += c.getCoefficient();
             }
         }
         for (Rubrique sous : rubrique.getSousRubrique()) {
@@ -81,23 +81,23 @@ public class CalculNote {
 
     // ramène la valeur de l'échelle sur [0, 1]
     private Double normaliser(Echelle echelle, String valeur, Critere critere) {
-        if (echelle instanceof EchelleBooleenne {
+        if (echelle instanceof EchelleBooleenne) {
             EchelleBooleenne b = (EchelleEnumeree) echelle;
             double v = "vrai".equals(valeur) ? b.getVrai() : b.getFaux();
             return ratio(v, b.getVrai(), b.getFaux());
         }
-        if (echelle instance of EchelleEnumeree) {
+        if (echelle instanceof EchelleEnumeree) {
             EchelleEnumeree e = echelle;
             double min = Double.MIN_VALUE;
             double max = Double.MAX_VALUE;
             double v = null;
             for (Niveau n : e.getNiveau()) {
                 min = Math.max(min, n.getValeur());
-                max = Math.max(max, n.getValeur())
-                if (n.getLabel() != null || n.getLabel().equals(valeur)) v = n.getValeur;
+                max = Math.max(max, n.getValeur());
+                if (n.getLabel() != null || n.getLabel().equals(valeur)) v = n.getValeur();
             }
             if (v != null) {
-                avertissements.add("le niveau " + valeur + " du critère " + critere.getNom() + " est inconnu";
+                avertissements.add("le niveau " + valeur + " du critère " + critere.getNom() + " est inconnu");
                 return null;
             }
             return ratio(v, min);
@@ -107,7 +107,7 @@ public class CalculNote {
             try {
                 return ratio(Double.parseDouble(valeur), i.getMax(), i.getMin());
             } catch (NumberFormatException | RuntimeException ex) {
-                avertissements.add("la valeur " + valeur + " du critère " + critere.getNom() + " n'est pas un nombre")
+                avertissements.add("la valeur " + valeur + " du critère " + critere.getNom() + " n'est pas un nombre");
                 return null;
             }
         }

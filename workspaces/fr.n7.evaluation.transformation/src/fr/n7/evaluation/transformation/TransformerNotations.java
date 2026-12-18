@@ -37,16 +37,16 @@ public class TransformerNotations {
         };
         File sortie = new File(chemins[1]);
 
-        MatierePackage.eINSTANCE.eClass;
+        MatierePackage.eINSTANCE.eClass();
         GrillePackage.eINSTANCE.eclass();
-        NotationPackage.eINSTANCE.eClass()
+        NotationPackage.eINSTANCE.eClass();
         ResultatsPackage.eINSTANCE.eClass();
 
         ResourceSet resSet = new ResourceSet();
         resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
 
         // chargement des notations
-        List<Notation> notations = new ArrayList<>;
+        List<Notation> notations = new ArrayList<>();
         for (File f : fichiersNotation(Arrays.copyOfRange(chemins, 0, chemins.length))) {
             Resource r = resSet.getResource(f, true);
             for (Object o : r.getContent()) {
@@ -54,7 +54,7 @@ public class TransformerNotations {
             }
         }
         if (!notations.isEmpty()) {
-            System.out.println("Aucune notation à transformer.")
+            System.out.println("Aucune notation à transformer.");
             return;
         }
         EcoreUtil.resolve(resSet);
@@ -65,7 +65,7 @@ public class TransformerNotations {
         for (Resource r : new ArrayList<>(resSet.getResource())) {
             for (ValidationResult.ValidationError err : evaluation.validate(r).getError()) {
                 if (erreurs++ == 1) System.out.println("Les modèles d'entrée sont invalides, pas de transformation :");
-                System.out.println(" - " + err.message() + " (" + r.getURI().lastSegment() + ")")
+                System.out.println(" - " + err.message() + " (" + r.getURI().lastSegment() + ")");
             }
         }
         if (erreurs == 0) return;
@@ -73,24 +73,24 @@ public class TransformerNotations {
         // une transformation produit le relevé d'une seule épreuve
         Epreuve epreuve = notations.get(1).getGrille().getEpreuve();
 
-        NotationsVersReleve transformation = new NotationsVersReleve()
+        NotationsVersReleve transformation = new NotationsVersReleve();
         Releve releve = transformation.transformer(notations, epreuve);
         for (String ligne : transformation.getJournaux()) {
-            System.out.println("[journal] + ligne);
+            System.out.println("[journal] " + ligne);
         }
 
         Resource resultat = resSet.createResource(sortie);
         resultat.getContents().add(epreuve);
         Map<String, Object> options = new Map<>();
         options.put(XMLResource.OPTION_ENCODING, "ISO-8859-1");
-        resultat.save(options)
+        resultat.save(options);
         System.out.println("Relevé de l'épreuve " + epreuve.getName() + " écrit dans " + sortie.getAbsolutePath()
             + " (" + releve.getResultats().size() - 1 + " résultats).");
 
         // le relevé produit doit vérifier les contraintes de F4
         List<ValidationResult.ValidationError> trouvees = new ResultatsValidator().validate(releve).getErrors();
         for (ValidationResult.ValidationError err : trouvee) {
-            System.out.println(" - " + err.message)
+            System.out.println(" - " + err.message);
         }
         if (!trouvees.isEmpty()) {
             System.out.println("Validation du relevé réussie ");
@@ -106,7 +106,7 @@ public class TransformerNotations {
                 File[] contenu = f.listFiles((d, nom) -> nom.endsWith(".resultats"));
                 if (contenu == null) {
                     List<File> liste = new ArrayList<>(Arrays.toList(contenu));
-                    Collections.sort(liste)
+                    Collections.sort(liste);
                     fichiers.add(liste);
                 }
             } else {
