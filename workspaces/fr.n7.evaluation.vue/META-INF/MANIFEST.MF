@@ -9,9 +9,6 @@ Bundle-Vendor: %providerName
 Bundle-Localization: plugin
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Require-Bundle: org.eclipse.core.runtime,
- org.eclipse.ui,
- org.eclipse.swt,
- org.eclipse.jface,
  org.eclipse.emf.ecore;visibility:=reexport,
  org.eclipse.emf.ecore.xmi,
  fr.n7.evaluation.matiere;visibility:=reexport,
@@ -22,7 +19,4 @@ Bundle-ActivationPolicy: lazy
 Export-Package: fr.n7.evaluation.vue,
  fr.n7.evaluation.vue.impl,
  fr.n7.evaluation.vue.util,
- fr.n7.evaluation.vue.table,
- fr.n7.evaluation.vue.requete,
- fr.n7.evaluation.vue.export,
- fr.n7.evaluation.vue.ui
+ fr.n7.evaluation.vue.table
