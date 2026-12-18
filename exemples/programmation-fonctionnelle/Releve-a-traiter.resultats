@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultats:Releve xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:resultats="http://fr.n7.evaluation/resultats" epreuve="ProgFonctionnelle.matiere#//@epreuves.0">
+  <resultats etudiant="ProgFonctionnelle.matiere#//@etudiants.0" absence="aucune">
+    <notes valeur="15.5" origine="initiale" notation="Notation-td1.notation#/"/>
+  </resultats>
+  <resultats etudiant="ProgFonctionnelle.matiere#//@etudiants.1" absence="aucune">
+    <notes valeur="12.3" origine="initiale" notation="Notation-td1.notation#/"/>
+  </resultats>
+  <resultats etudiant="ProgFonctionnelle.matiere#//@etudiants.2" absence="aucune" commentaire="Rattrapage possible">
+    <notes valeur="8.1" origine="initiale" notation="Notation-td1.notation#/"/>
+  </resultats>
+  <resultats etudiant="ProgFonctionnelle.matiere#//@etudiants.3" absence="aucune">
+    <notes valeur="17.0" origine="initiale" notation="Notation-td2.notation#/"/>
+  </resultats>
+  <resultats etudiant="ProgFonctionnelle.matiere#//@etudiants.4" absence="aucune" commentaire="Points d'équipe redistribués">
+    <notes valeur="6.5" origine="initiale" notation="Notation-td2.notation#/"/>
+    <notes valeur="8.0" origine="ajustementManuel" precedente="//@resultats.4/@notes.0"/>
+  </resultats>
+  <resultats etudiant="ProgFonctionnelle.matiere#//@etudiants.5" absence="justifiee" commentaire="Certificat médical">
+    <notes valeur="0.0" origine="initiale" notation="Notation-td2.notation#/"/>
+  </resultats>
+  <traitements nom="Majoration TD2" formule="note + 1" condition="groupe = TD2"/>
+  <traitements nom="Arrondi au quart" formule="arrondiQuart(note)"/>
+</resultats:Releve>

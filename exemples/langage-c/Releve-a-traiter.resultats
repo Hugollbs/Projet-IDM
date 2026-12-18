@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultats:Releve xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:resultats="http://fr.n7.evaluation/resultats" epreuve="LangageC.matiere#//@epreuves.1">
+  <!-- Etudiant 1 : Coulombel (AB) -->
+  <resultats etudiant="LangageC.matiere#//@etudiants.1" absence="aucune">
+    <notes valeur="16.541" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+  </resultats>
+  <!-- Etudiant 2 : Lesueur (CD), note ajustee ensuite par la peréquation du groupe CD -->
+  <resultats etudiant="LangageC.matiere#//@etudiants.0" absence="aucune" commentaire="etudiiant seul">
+    <notes valeur="14.2" origine="initiale" notation="Notation-groupe-cd.notation#/"/>
+  </resultats>
+  <!-- Etudiant 3 : Le Neindre (CD) -->
+  <resultats etudiant="LangageC.matiere#//@etudiants.2" absence="aucune">
+    <notes valeur="12.271" origine="initiale" notation="Notation-groupe-cd.notation#/"/>
+  </resultats>
+  <!-- Etudiant 4 : Lardess (AB), absent non justifie -->
+  <resultats etudiant="LangageC.matiere#//@etudiants.3" absence="injustifiee" commentaire="Absent à l'oral">
+    <notes valeur="0.0" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+  </resultats>
+  <traitements nom="Lissage" formule="note * 20 / 16.541"/>
+  <traitements nom="Harmonisation CD" formule="note - 1.5" condition="groupe = CD"/>
+  <traitements nom="Arrondi au quart" formule="arrondiQuart(note)"/>
+</resultats:Releve>

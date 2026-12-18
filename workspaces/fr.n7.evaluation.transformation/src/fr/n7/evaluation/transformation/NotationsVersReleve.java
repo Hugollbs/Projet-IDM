@@ -19,9 +19,8 @@ import fr.n7.evaluation.resultats.OrigineNote;
 import fr.n7.evaluation.resultats.Releve;
 import fr.n7.evaluation.resultats.ResultatEtudiant;
 import fr.n7.evaluation.resultats.ResultatsFactory;
+import fr.n7.evaluation.resultats.Statistiques;
 
-// transformation Notations (F3) vers Relevé (F4.1)
-// une notation donne une note à chaque étudiant de sa cible
 public class NotationsVersReleve {
 
     // la notation retenue pour un étudiant
@@ -97,6 +96,7 @@ public class NotationsVersReleve {
 
         if (!notesFinales.isEmpty()) {
             releve.getStatistiques().add(CalculStatistiques.calculer(notesFinales));
+            statistiquesParGroupe(releve, matiere.getGroupes());
         }
         return releve;
     }
@@ -106,6 +106,22 @@ public class NotationsVersReleve {
         if (cible instanceof Etudiant) return 3;
         if (cible instanceof Groupe && cible.eContainer() instanceof Groupe) return 2;
         return 1;
+    }
+
+    private void statistiquesParGroupe(Releve releve, List<Groupe> groupes) {
+        for (Groupe g : groupes) {
+            Set<Etudiant> membres = etudiantsDe(g);
+            List<Double> notes = new ArrayList<>();
+            for (ResultatEtudiant r : releve.getResultats()) {
+                if (membres.contains(r.getEtudiant())) notes.add(r.getNotes().get(0).getValeur());
+            }
+            Statistiques s = CalculStatistiques.calculer(notes);
+            if (s != null) {
+                s.setCondition("groupe = " + g.getNom());
+                releve.getStatistiques().add(s);
+            }
+            statistiquesParGroupe(releve, g.getSousGroupes());
+        }
     }
 
     private static Set<Etudiant> etudiantsDe(Elements cible) {
