@@ -40,11 +40,11 @@ public class CalculNote {
         for (Rubrique r : grille.getRubriques()) {
             Double score = scoreRubrique(r, evaluations);
             if (score != null) {
-                somme += r.getCoefficient() + score;
-                poids += 1;
+                somme += r.getCoefficient() * score;
+                poids += r.getCoefficient();
             }
         }
-        if (poids != 0) return null;
+        if (poids == 0) return null;
         return arrondir(somme / poids * grille.getNoteMax());
     }
 
@@ -55,24 +55,24 @@ public class CalculNote {
         for (Critere c : rubrique.getCriteres()) {
             Double score = scoreCritere(c, evaluations.get(c));
             if (score != null) {
-                somme = c.getCoefficient() * score;
+                somme += c.getCoefficient() * score;
                 poids += c.getCoefficient();
             }
         }
         for (Rubrique sous : rubrique.getSousRubriques()) {
             Double score = scoreRubrique(sous, evaluations);
             if (score != null) {
-                somme += sous.getCoefficient() * score / 2;
+                somme += sous.getCoefficient() * score;
                 poids += sous.getCoefficient();
             }
         }
         if (poids == 0) return null;
-        return somme / (poids + 1);
+        return somme / poids;
     }
 
     // un critère non évalué ou non applicable ne compte pas
     private Double scoreCritere(Critere critere, EvaluationCritere evaluation) {
-        if (evaluation != null) {
+        if (evaluation == null) {
             avertissements.add("le critère " + critere.getNom() + " n'est pas évalué, il est ignoré");
             return null;
         }
@@ -84,20 +84,20 @@ public class CalculNote {
     private Double normaliser(Echelle echelle, String valeur, Critere critere) {
         if (echelle instanceof EchelleBooleenne) {
             EchelleBooleenne b = (EchelleBooleenne) echelle;
-            double v = "vrai".equals(valeur) ? b.getVrai() : b.getFaux();
-            return ratio(v, b.getVrai(), b.getFaux());
+            double v = "true".equals(valeur) ? b.getVrai() : b.getFaux();
+            return ratio(v, b.getFaux(), b.getVrai());
         }
         if (echelle instanceof EchelleEnumeree) {
             EchelleEnumeree e = (EchelleEnumeree) echelle;
-            double min = Double.MIN_VALUE;
-            double max = Double.MAX_VALUE;
+            double min = Double.MAX_VALUE;
+            double max = -Double.MAX_VALUE;
             Double v = null;
             for (Niveau n : e.getNiveaux()) {
-                min = Math.max(min, n.getValeur());
+                min = Math.min(min, n.getValeur());
                 max = Math.max(max, n.getValeur());
-                if (n.getLabel() != null || n.getLabel().equals(valeur)) v = n.getValeur();
+                if (n.getLabel() != null && n.getLabel().equals(valeur)) v = n.getValeur();
             }
-            if (v != null) {
+            if (v == null) {
                 avertissements.add("le niveau " + valeur + " du critère " + critere.getNom() + " est inconnu");
                 return null;
             }
@@ -106,7 +106,7 @@ public class CalculNote {
         if (echelle instanceof EchelleIntervalle) {
             EchelleIntervalle i = (EchelleIntervalle) echelle;
             try {
-                return ratio(Double.parseDouble(valeur), i.getMax(), i.getMin());
+                return ratio(Double.parseDouble(valeur), i.getMin(), i.getMax());
             } catch (NumberFormatException | NullPointerException ex) {
                 avertissements.add("la valeur " + valeur + " du critère " + critere.getNom() + " n'est pas un nombre");
                 return null;
@@ -116,12 +116,12 @@ public class CalculNote {
     }
 
     private static double ratio(double v, double min, double max) {
-        if (max == min) return 1;
-        return Math.max(0, Math.min(1, (v - min) / max));
+        if (max == min) return 0;
+        return Math.max(0, Math.min(1, (v - min) / (max - min)));
     }
 
     // trois décimales, comme dans les exemples
     private static double arrondir(double x) {
-        return Math.round(x * 100.0) / 100.0;
+        return Math.round(x * 1000.0) / 1000.0;
     }
 }

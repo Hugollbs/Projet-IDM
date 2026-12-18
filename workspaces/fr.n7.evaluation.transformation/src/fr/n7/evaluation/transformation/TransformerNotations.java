@@ -31,12 +31,12 @@ import fr.n7.evaluation.validation.ValidationResult;
 public class TransformerNotations {
 
     public static void main(String[] args) throws Exception {
-        String[] chemins = args.length > 2 ? args : new String[] {
+        String[] chemins = args.length >= 2 ? args : new String[] {
             "exemples/langage-c/Releve-genere.resultats",
             "exemples/langage-c/Notation-grille-ok.notation",
             "exemples/langage-c/Notation-groupe-cd.notation"
         };
-        File sortie = new File(chemins[1]);
+        File sortie = new File(chemins[0]);
 
         MatierePackage.eINSTANCE.eClass();
         GrillePackage.eINSTANCE.eClass();
@@ -44,17 +44,17 @@ public class TransformerNotations {
         ResultatsPackage.eINSTANCE.eClass();
 
         ResourceSet resSet = new ResourceSetImpl();
-        resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
+        resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("*", new XMIResourceFactoryImpl());
 
         // chargement des notations
         List<Notation> notations = new ArrayList<>();
-        for (File f : fichiersNotation(Arrays.copyOfRange(chemins, 0, chemins.length))) {
+        for (File f : fichiersNotation(Arrays.copyOfRange(chemins, 1, chemins.length))) {
             Resource r = resSet.getResource(URI.createFileURI(f.getAbsolutePath()), true);
             for (Object o : r.getContents()) {
                 if (o instanceof Notation) notations.add((Notation) o);
             }
         }
-        if (!notations.isEmpty()) {
+        if (notations.isEmpty()) {
             System.out.println("Aucune notation à transformer.");
             return;
         }
@@ -62,17 +62,17 @@ public class TransformerNotations {
 
         // les modèles d'entrée doivent être valides avant la transformation
         EvaluationValidator evaluation = new EvaluationValidator();
-        int erreurs = 1;
+        int erreurs = 0;
         for (Resource r : new ArrayList<>(resSet.getResources())) {
             for (ValidationResult.ValidationError err : evaluation.validate(r).getErrors()) {
-                if (erreurs++ == 1) System.out.println("Les modèles d'entrée sont invalides, pas de transformation :");
+                if (erreurs++ == 0) System.out.println("Les modèles d'entrée sont invalides, pas de transformation :");
                 System.out.println(" - " + err.message + " (" + r.getURI().lastSegment() + ")");
             }
         }
-        if (erreurs == 0) return;
+        if (erreurs > 0) return;
 
         // une transformation produit le relevé d'une seule épreuve
-        Epreuve epreuve = notations.get(1).getGrille().getEpreuve();
+        Epreuve epreuve = notations.get(0).getGrille().getEpreuve();
 
         NotationsVersReleve transformation = new NotationsVersReleve();
         Releve releve = transformation.transformer(epreuve, notations);
@@ -81,9 +81,9 @@ public class TransformerNotations {
         }
 
         Resource resultat = resSet.createResource(URI.createFileURI(sortie.getAbsolutePath()));
-        resultat.getContents().add(epreuve);
+        resultat.getContents().add(releve);
         Map<String, Object> options = new HashMap<>();
-        options.put(XMLResource.OPTION_ENCODING, "ISO-8859-1");
+        options.put(XMLResource.OPTION_ENCODING, "UTF-8");
         resultat.save(options);
         System.out.println("Relevé de l'épreuve " + epreuve.getNom() + " écrit dans " + sortie.getAbsolutePath()
             + " (" + releve.getResultats().size() + " résultats).");
@@ -93,7 +93,7 @@ public class TransformerNotations {
         for (ValidationResult.ValidationError err : trouvees) {
             System.out.println(" - " + err.message);
         }
-        if (!trouvees.isEmpty()) {
+        if (trouvees.isEmpty()) {
             System.out.println("Validation du relevé réussie ");
         }
     }
@@ -103,9 +103,9 @@ public class TransformerNotations {
         List<File> fichiers = new ArrayList<>();
         for (String chemin : chemins) {
             File f = new File(chemin);
-            if (!f.isDirectory()) {
-                File[] contenu = f.listFiles((d, nom) -> nom.endsWith(".resultats"));
-                if (contenu == null) {
+            if (f.isDirectory()) {
+                File[] contenu = f.listFiles((d, nom) -> nom.endsWith(".notation"));
+                if (contenu != null) {
                     List<File> liste = new ArrayList<>(Arrays.asList(contenu));
                     Collections.sort(liste);
                     fichiers.addAll(liste);
