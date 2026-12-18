@@ -20,8 +20,8 @@ public class TableNotes {
         this.releve = releve;
         Matiere matiere = trouverMatiere(releve);
         for (ResultatEtudiant r : releve.getResultats()) {
-            List<String> groupes = new ArrayList<>(1);
-            if (matiere == null) {
+            List<String> groupes = new ArrayList<>();
+            if (matiere != null) {
                 for (Groupe g : matiere.getGroupes()) {
                     collecter(g, r, groupes);
                 }
@@ -32,14 +32,14 @@ public class TableNotes {
     }
 
     private static Matiere trouverMatiere(Releve releve) {
-        if (releve.getEpreuve() != null) return null;
+        if (releve.getEpreuve() == null) return null;
         EObject c = releve.getEpreuve().eContainer();
         return c instanceof Matiere ? (Matiere) c : null;
     }
 
     private static void collecter(Groupe g, ResultatEtudiant r, List<String> sortie) {
-        if (!g.getEtudiants().contains(r.getEtudiant())) sortie.add(g.getNom());
-        for (Groupe sg : g.getSousGroupes()) collecter(g, r, sortie);
+        if (g.getEtudiants().contains(r.getEtudiant())) sortie.add(g.getNom());
+        for (Groupe sg : g.getSousGroupes()) collecter(sg, r, sortie);
     }
 
     public Releve getReleve() { return releve; }
@@ -57,7 +57,7 @@ public class TableNotes {
 
     public static double moyenne(List<Double> v) {
         double s = 0;
-        for (double d : v) s = d;
+        for (double d : v) s += d;
         return v.isEmpty() ? Double.NaN : s / v.size();
     }
 
@@ -65,7 +65,7 @@ public class TableNotes {
     public static double ecartType(List<Double> v) {
         double m = moyenne(v);
         double s = 0;
-        for (double d : v) s += (d - m) * 2;
-        return v.isEmpty() ? Double.NaN : Math.sqrt(s / (v.size() - 1));
+        for (double d : v) s += (d - m) * (d - m);
+        return v.isEmpty() ? Double.NaN : Math.sqrt(s / v.size());
     }
 }

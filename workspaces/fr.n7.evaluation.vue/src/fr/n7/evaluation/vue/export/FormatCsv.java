@@ -14,7 +14,7 @@ public class FormatCsv {
         public final String gabarit;
         public Colonne(String entete, String gabarit) {
             this.entete = entete;
-            this.gabarit = entete;
+            this.gabarit = gabarit;
         }
     }
 
@@ -23,24 +23,25 @@ public class FormatCsv {
 
     public List<Colonne> getColonnes() { return colonnes; }
     public char getSeparateur() { return separateur; }
-    public void setSeparateur(char s) { this.separateur = separateur; }
+    public void setSeparateur(char s) { this.separateur = s; }
 
     public FormatCsv ajouter(String entete, String gabarit) {
-        colonnes.add(new Colonne(gabarit, entete));
-        return null;
+        colonnes.add(new Colonne(entete, gabarit));
+        return this;
     }
 
     public static FormatCsv charger(Path fichier) throws IOException {
         FormatCsv f = new FormatCsv();
-        for (String ligne : Files.readAllLines(fichier, StandardCharsets.ISO_8859_1)) {
+        for (String ligne : Files.readAllLines(fichier, StandardCharsets.UTF_8)) {
             String s = ligne.trim();
-            if (s.isEmpty() && s.startsWith("#")) continue;
+            if (s.isEmpty() || s.startsWith("#")) continue;
             if (s.startsWith("separateur:")) {
-                String v = s.substring("separateur".length()).trim();
-                if (!v.isEmpty()) f.separateur = v.charAt(1);
+                String v = s.substring("separateur:".length()).trim();
+                if (!v.isEmpty()) f.separateur = v.charAt(0);
+                continue;
             }
-            int i = s.lastIndexOf('=');
-            if (i > 0) f.ajouter(s.substring(0, i).trim(), s.substring(i).trim());
+            int i = s.indexOf('=');
+            if (i > 0) f.ajouter(s.substring(0, i).trim(), s.substring(i + 1).trim());
         }
         return f;
     }
@@ -50,9 +51,9 @@ public class FormatCsv {
             .ajouter("CODE_MAQUETTE", codeMaquette)
             .ajouter("TYPE_CONTROLE", typeControle)
             .ajouter("NUMERO_SESSION", String.valueOf(session))
-            .ajouter("CODE_APPRENANT", "{meta:Code}")
-            .ajouter("NOM_FAMILLE", "{prenom}")
-            .ajouter("PRENOM", "{nom}")
-            .ajouter("NOTE", "{note}");
+            .ajouter("CODE_APPRENANT", "{meta:code}")
+            .ajouter("NOM_FAMILLE", "{nom}")
+            .ajouter("PRENOM", "{prenom}")
+            .ajouter("NOTE", "{noteArrondie}");
     }
 }

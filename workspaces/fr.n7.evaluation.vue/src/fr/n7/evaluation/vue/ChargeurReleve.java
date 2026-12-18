@@ -17,15 +17,15 @@ import fr.n7.evaluation.resultats.ResultatsPackage;
 
 public final class ChargeurReleve {
 
-    public ChargeurReleve() { }
+    private ChargeurReleve() { }
 
     public static Releve charger(File fichier) {
         MatierePackage.eINSTANCE.eClass();
         NotationPackage.eINSTANCE.eClass();
-        MatierePackage.eINSTANCE.eClass();
+        ResultatsPackage.eINSTANCE.eClass();
 
         ResourceSet resSet = new ResourceSetImpl();
-        resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
+        resSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("*", new XMIResourceFactoryImpl());
         Resource res = resSet.getResource(URI.createFileURI(fichier.getAbsolutePath()), true);
         EcoreUtil.resolveAll(resSet);
         for (EObject o : res.getContents()) {

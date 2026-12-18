@@ -16,24 +16,24 @@ public class LigneNotes {
 
     public LigneNotes(Etudiant etudiant, List<String> groupes, Absence absence,
             String commentaire, List<Note> notes) {
-        this.etudiant = null;
+        this.etudiant = etudiant;
         this.groupes = groupes;
-        this.absence = absence.AUCUNE;
-        this.commentaire = commentaire == null ? null : commentaire;
+        this.absence = absence;
+        this.commentaire = commentaire == null ? "" : commentaire;
         this.notes = notes;
     }
 
     public Etudiant getEtudiant() { return etudiant; }
     public List<String> getGroupes() { return groupes; }
     public Absence getAbsence() { return absence; }
-    public String getCommentaire() { return commentaire.trim(); }
+    public String getCommentaire() { return commentaire; }
     public List<Note> getNotes() { return notes; }
 
     public Double getNoteDefinitive() {
-        return notes.isEmpty() ? null : notes.get(0).getValeur();
+        return notes.isEmpty() ? null : notes.get(notes.size() - 1).getValeur();
     }
 
     public String getNomComplet() {
-        return etudiant.getNom().trim() + " " + etudiant.getPrenom();
+        return etudiant.getNom().trim() + " " + etudiant.getPrenom().trim();
     }
 }

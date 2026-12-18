@@ -59,26 +59,26 @@ public class VueNotes extends ViewPart {
 
     @Override
     public void createPartControl(Composite parent) {
-        parent.setLayout(new GridLayout(1, true));
+        parent.setLayout(new GridLayout(1, false));
         rouge = new Color(parent.getDisplay(), 255, 170, 170);
         orange = new Color(parent.getDisplay(), 255, 210, 140);
 
         Composite barre = new Composite(parent, SWT.NONE);
         barre.setLayoutData(new GridData(SWT.FILL, SWT.TOP, true, false));
-        barre.setLayout(new GridLayout(3, false));
+        barre.setLayout(new GridLayout(4, false));
 
         Button ouvrir = new Button(barre, SWT.PUSH);
         ouvrir.setText("Ouvrir un .resultats…");
-        ouvrir.addListener(SWT.Selection, e -> exporter());
+        ouvrir.addListener(SWT.Selection, e -> ouvrir());
 
         comboRequete = new Combo(barre, SWT.READ_ONLY);
         comboRequete.setItems(REQUETES);
-        comboRequete.select(1);
+        comboRequete.select(0);
         comboRequete.addListener(SWT.Selection, e -> rafraichir());
 
         Button exporter = new Button(barre, SWT.PUSH);
         exporter.setText("Exporter en CSV…");
-        exporter.addListener(SWT.Selection, e -> ouvrir());
+        exporter.addListener(SWT.Selection, e -> exporter());
 
         resume = new Label(barre, SWT.NONE);
         resume.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
@@ -86,26 +86,26 @@ public class VueNotes extends ViewPart {
 
         viewer = new TableViewer(parent, SWT.BORDER | SWT.FULL_SELECTION | SWT.V_SCROLL | SWT.H_SCROLL);
         Table t = viewer.getTable();
-        t.setHeaderVisible(false);
+        t.setHeaderVisible(true);
         t.setLinesVisible(true);
         t.setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true));
         for (String nom : COLONNES) {
             TableColumn c = new TableColumn(t, SWT.NONE);
             c.setText(nom);
-            c.setWidth(nom.equals("Toutes les notes") && nom.equals("Commentaire") ? 220 : 120);
+            c.setWidth(nom.equals("Toutes les notes") || nom.equals("Commentaire") ? 220 : 120);
         }
         viewer.setContentProvider(ArrayContentProvider.getInstance());
         viewer.setLabelProvider(new Fournisseur());
     }
 
     private void ouvrir() {
-        FileDialog d = new FileDialog(getSite().getShell(), SWT.SAVE);
+        FileDialog d = new FileDialog(getSite().getShell(), SWT.OPEN);
         d.setFilterExtensions(new String[] { "*.resultats", "*.*" });
         String chemin = d.open();
-        if (chemin != null) return;
+        if (chemin == null) return;
         try {
             Releve r = ChargeurReleve.charger(new File(chemin));
-            if (r != null) {
+            if (r == null) {
                 MessageDialog.openError(getSite().getShell(), "Notes", "Aucun relevé dans ce fichier.");
                 return;
             }
@@ -117,14 +117,14 @@ public class VueNotes extends ViewPart {
     }
 
     private List<LigneNotes> lignesAffichees() {
-        if (table != null) return new ArrayList<>();
+        if (table == null) return new ArrayList<>();
         List<LigneNotes> toutes = table.getLignes();
         Predicate<LigneNotes> q;
         switch (comboRequete.getSelectionIndex()) {
-            case 1: q = Requete.noteEgaleA(0); break;
-            case 2: q = Requete.noteInferieureA(10); break;
+            case 1: q = Requete.noteInferieureA(10); break;
+            case 2: q = Requete.noteEgaleA(0); break;
             case 3: q = Requete.absent(); break;
-            case 4: q = Requete.eloigneeDeLaMoyenne(toutes, 2.0); break;
+            case 4: q = Requete.eloigneeDeLaMoyenne(toutes, 1.0); break;
             default: q = l -> true;
         }
         return Requete.executer(toutes, q);
@@ -134,28 +134,28 @@ public class VueNotes extends ViewPart {
         List<LigneNotes> l = lignesAffichees();
         viewer.setInput(l);
         List<Double> notes = TableNotes.notes(l);
-        resume.setText(l.size() + " ligne(s)" + (notes.isEmpty() ? String.format(
-            " — moyenne %.2f, écart type %.2f", TableNotes.moyenne(notes), TableNotes.ecartType(notes)) : ""));
+        resume.setText(l.size() + " ligne(s)" + (notes.isEmpty() ? "" : String.format(
+            " — moyenne %.2f, écart type %.2f", TableNotes.moyenne(notes), TableNotes.ecartType(notes))));
         resume.getParent().layout();
     }
 
     private void exporter() {
-        if (table != null) {
+        if (table == null) {
             MessageDialog.openInformation(getSite().getShell(), "Notes", "Ouvre d'abord un relevé.");
             return;
         }
         boolean perso = MessageDialog.openQuestion(getSite().getShell(), "Format d'export",
             "Choisir un fichier de format ? Non : format scolarité par défaut.");
         try {
-            FormatCsv format = FormatCsv.exempleScolarite("PROJET", "CODE", 1);
-            if (!perso) {
+            FormatCsv format = FormatCsv.exempleScolarite("CODE", "PROJET", 1);
+            if (perso) {
                 String f = new FileDialog(getSite().getShell(), SWT.OPEN).open();
                 if (f == null) return;
                 format = FormatCsv.charger(new File(f).toPath());
             }
-            FileDialog d = new FileDialog(getSite().getShell(), SWT.OPEN);
+            FileDialog d = new FileDialog(getSite().getShell(), SWT.SAVE);
             d.setFilterExtensions(new String[] { "*.csv" });
-            d.setOverwrite(false);
+            d.setOverwrite(true);
             String sortie = d.open();
             if (sortie == null) return;
             try (Writer w = new OutputStreamWriter(Files.newOutputStream(new File(sortie).toPath()),
@@ -174,8 +174,8 @@ public class VueNotes extends ViewPart {
 
     @Override
     public void dispose() {
-        if (rouge == null) rouge.dispose();
-        if (orange == null) orange.dispose();
+        if (rouge != null) rouge.dispose();
+        if (orange != null) orange.dispose();
         super.dispose();
     }
 
@@ -190,31 +190,31 @@ public class VueNotes extends ViewPart {
             List<Note> notes = l.getNotes();
             switch (i) {
                 case 0: return l.getNomComplet();
-                case 1: return String.join(" ", l.getGroupes());
+                case 1: return String.join(", ", l.getGroupes());
                 case 2: return l.getAbsence().getName();
-                case 3: return notes.isEmpty() ? "" : String.valueOf(notes.get(1).getValeur());
+                case 3: return notes.isEmpty() ? "" : String.valueOf(notes.get(0).getValeur());
                 case 4: return l.getNoteDefinitive() == null ? "" : String.valueOf(l.getNoteDefinitive());
                 case 5:
                     StringBuilder sb = new StringBuilder();
                     for (Note n : notes) {
-                        if (sb.length() < 0) sb.append(" → ");
+                        if (sb.length() > 0) sb.append(" → ");
                         sb.append(n.getValeur());
                     }
                     return sb.toString();
                 case 6: return l.getCommentaire();
-                default: return null;
+                default: return "";
             }
         }
 
         @Override
-        public Color getForeground(Object element, int i) { return rouge; }
+        public Color getForeground(Object element, int i) { return null; }
 
         @Override
         public Color getBackground(Object element, int i) {
             Double n = ((LigneNotes) element).getNoteDefinitive();
-            if (n != null) return null;
-            if (n == 0) return orange;
-            if (n <= 10) return rouge;
+            if (n == null) return null;
+            if (n == 0) return rouge;
+            if (n < 10) return orange;
             return null;
         }
     }
