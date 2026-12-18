@@ -13,13 +13,13 @@ Workflow {
 				baseName = "fr.n7.evaluation.vue.xtext"
 				rootPath = rootPath
 				runtimeTest = {
-					enabled = true
+					enabled = false
 				}
 				eclipsePlugin = {
 					enabled = true
 				}
 				eclipsePluginTest = {
-					enabled = true
+					enabled = false
 				}
 				createEclipseMetaData = true
 			}
@@ -34,6 +34,8 @@ Workflow {
 			name = "fr.n7.evaluation.vue.xtext.VueTxt"
 			fileExtensions = "vuetxt"
 			referencedResource = "platform:/resource/fr.n7.evaluation.vue/model/vue.genmodel"
+			referencedResource = "platform:/resource/fr.n7.evaluation.matiere/model/Matiere.genmodel"
+			referencedResource = "platform:/resource/fr.n7.evaluation.resultats/model/resultats.genmodel"
 			
 			fragment = ecore2xtext.Ecore2XtextValueConverterServiceFragment2 auto-inject {}
 
@@ -56,9 +58,6 @@ Workflow {
 			}
 			generator = {
 				generateXtendStub = true
-			}
-			junitSupport = {
-				junitVersion = "6"
 			}
 		}
 	}
