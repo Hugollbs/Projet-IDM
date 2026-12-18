@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: fr.n7.evaluation.vue.xtext.tests
+Bundle-ManifestVersion: 2
+Bundle-Name: fr.n7.evaluation.vue.xtext.tests
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: fr.n7.evaluation.vue.xtext.tests; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: fr.n7.evaluation.vue.xtext,
+ fr.n7.evaluation.vue,
+ org.eclipse.xtext.testing,
+ org.eclipse.xtext.xbase.testing
+Import-Package: org.junit.jupiter.api;version="[6.0.0,7.0.0)",
+ org.junit.jupiter.api.extension;version="[6.0.0,7.0.0)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
