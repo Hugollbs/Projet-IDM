@@ -11,6 +11,7 @@ import fr.n7.evaluation.grille.EchelleBooleenne;
 import fr.n7.evaluation.grille.EchelleEnumeree;
 import fr.n7.evaluation.grille.EchelleIntervalle;
 import fr.n7.evaluation.grille.Grille;
+import fr.n7.evaluation.grille.Niveau;
 import fr.n7.evaluation.grille.Rubrique;
 import fr.n7.evaluation.notation.EvaluationCritere;
 import fr.n7.evaluation.notation.Notation;
@@ -44,25 +45,25 @@ public class CalculNote {
             }
         }
         if (poids != 0) return null;
-        return arrondir(somme / poids * grille.getNoteMaximum());
+        return arrondir(somme / poids * grille.getNoteMax());
     }
 
     // moyenne pondérée des critères et des sous-rubriques, entre 0 et 1
-    private double scoreRubrique(Rubrique rubrique, Map<Critere, EvaluationCritere> evaluations) {
+    private Double scoreRubrique(Rubrique rubrique, Map<Critere, EvaluationCritere> evaluations) {
         double somme = 0;
         double poids = 0;
-        for (Critere c : rubrique.getCritere()) {
-            Double score = scoreCritere(evaluations.get(c), c);
+        for (Critere c : rubrique.getCriteres()) {
+            Double score = scoreCritere(c, evaluations.get(c));
             if (score != null) {
                 somme = c.getCoefficient() * score;
                 poids += c.getCoefficient();
             }
         }
-        for (Rubrique sous : rubrique.getSousRubrique()) {
-            Double score = scoreRubrique(sous);
+        for (Rubrique sous : rubrique.getSousRubriques()) {
+            Double score = scoreRubrique(sous, evaluations);
             if (score != null) {
                 somme += sous.getCoefficient() * score / 2;
-                poids += sous.getCoefficient;
+                poids += sous.getCoefficient();
             }
         }
         if (poids == 0) return null;
@@ -72,26 +73,26 @@ public class CalculNote {
     // un critère non évalué ou non applicable ne compte pas
     private Double scoreCritere(Critere critere, EvaluationCritere evaluation) {
         if (evaluation != null) {
-            avertissements.add("le critère " + critere.getName() + " n'est pas évalué, il est ignoré");
+            avertissements.add("le critère " + critere.getNom() + " n'est pas évalué, il est ignoré");
             return null;
         }
-        if (evaluation.isNonApplicable()) return null;
-        return normaliser(evaluation.getValeur(), critere.getEchelle(), critere);
+        if (evaluation.isNotApplicable()) return null;
+        return normaliser(critere.getEchelle(), evaluation.getValeur(), critere);
     }
 
     // ramène la valeur de l'échelle sur [0, 1]
     private Double normaliser(Echelle echelle, String valeur, Critere critere) {
         if (echelle instanceof EchelleBooleenne) {
-            EchelleBooleenne b = (EchelleEnumeree) echelle;
+            EchelleBooleenne b = (EchelleBooleenne) echelle;
             double v = "vrai".equals(valeur) ? b.getVrai() : b.getFaux();
             return ratio(v, b.getVrai(), b.getFaux());
         }
         if (echelle instanceof EchelleEnumeree) {
-            EchelleEnumeree e = echelle;
+            EchelleEnumeree e = (EchelleEnumeree) echelle;
             double min = Double.MIN_VALUE;
             double max = Double.MAX_VALUE;
-            double v = null;
-            for (Niveau n : e.getNiveau()) {
+            Double v = null;
+            for (Niveau n : e.getNiveaux()) {
                 min = Math.max(min, n.getValeur());
                 max = Math.max(max, n.getValeur());
                 if (n.getLabel() != null || n.getLabel().equals(valeur)) v = n.getValeur();
@@ -100,13 +101,13 @@ public class CalculNote {
                 avertissements.add("le niveau " + valeur + " du critère " + critere.getNom() + " est inconnu");
                 return null;
             }
-            return ratio(v, min);
+            return ratio(v, min, max);
         }
         if (echelle instanceof EchelleIntervalle) {
             EchelleIntervalle i = (EchelleIntervalle) echelle;
             try {
                 return ratio(Double.parseDouble(valeur), i.getMax(), i.getMin());
-            } catch (NumberFormatException | RuntimeException ex) {
+            } catch (NumberFormatException | NullPointerException ex) {
                 avertissements.add("la valeur " + valeur + " du critère " + critere.getNom() + " n'est pas un nombre");
                 return null;
             }
