@@ -153,7 +153,7 @@ Pour le métamodèle grille, de la même manière, nous avons choisi de faire h�
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/grille-diagramme.png}
+\includegraphics[width=1\textwidth]{captures/grille-diagramme.png}
 \caption{Diagramme de classes Ecore du métamodèle Grille}
 \end{figure}
 \begin{figure}[H]
@@ -273,7 +273,7 @@ Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/resultats-diagramme.png}
+\includegraphics[width=1\textwidth]{captures/resultats-diagramme.png}
 \caption{Diagramme de classes Ecore du métamodèle Résultats}
 \end{figure}
 \begin{figure}[H]
@@ -317,7 +317,7 @@ Classe & Invariant & Utilité \\
 \end{figure}
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth\textwidth]{captures/console-m2m.png}
+\includegraphics[width=\textwidth]{captures/console-m2m.png}
 \caption{Console de \texttt{TransformerNotations} : relevé généré à partir des notations, puis validé}
 \end{figure}
 
@@ -491,8 +491,23 @@ Les contraintes qui portent sur plusieurs métamodèles sont possibles car les v
 \end{figure}
 
 \section{Mise en œuvre sous Eclipse}
+Tout le projet est réalisé dans un même workspace Eclipse, où chaque métamodèle est un plugin. Pour chacun, la démarche est la même. Nous écrivons le fichier \texttt{.ecore}, puis nous créons le \texttt{genmodel} et nous générons trois projets : le code du modèle (\texttt{fr.n7.evaluation.<nom>}), les classes d'édition (\texttt{.edit}) et l'éditeur arborescent (\texttt{.editor}). 
+Au-dessus de ces plugins, nous avons ajouté les projets des outils de la chaîne :
+\begin{itemize}
+\item \texttt{fr.n7.evaluation.grille.xtext} et \texttt{fr.n7.evaluation.vue.xtext} (avec leurs projets \texttt{.ide} et \texttt{.ui}), qui définissent les syntaxes textuelles des grilles (\texttt{.grilletxt}) et des vues (\texttt{.vuetxt}) avec Xtext ;
+\item \texttt{fr.n7.evaluation.transformation}, un projet Java qui transforme des notations en relevé (F3 vers F4), applique les traitements et calcule les statistiques ;
+\item \texttt{fr.n7.evaluation.vue.acceleo}, qui génère les fichiers CSV et SVG d'une vue avec Acceleo ;
+\item \texttt{fr.n7.evaluation.vue.design}, qui contient la description Sirius de la table des notes.
+\end{itemize}
+Les exemples du projet de Langage C et de programmation fonctionnelle sont dans le dossier \texttt{exemples}, avec les modèles valides et invalides utilisés pour tester les validateurs.
 
 \section{Bilan et perspectives}
+Nous avons défini cinq métamodèles, Matière, Grille, Notation, Résultats et Vue, qui couvrent les fonctionnalités F1 à F5 du sujet. Pour chacun nous avons généré l'éditeur arborescent, écrit les contraintes de cohérence, vérifiées par un programme Java de validation, et testé le tout sur des exemples valides et invalides du projet de Langage C et de programmation fonctionnelle. Autour des métamodèles, nous avons ajouté des syntaxes textuelles Xtext pour les grilles et les vues, des transformations Java (notations vers relevé, traitements, statistiques) et des générateurs Acceleo pour obtenir les tables, les graphiques SVG et les exports CSV.
+
+Ce projet nous a permis de voir l'intérêt de factoriser les concepts communs (la classe \texttt{Elements} et ses méta-données) et de séparer les métamodèles.
+
+Plusieurs ajouts pourraient prolonger le projet comme une interface graphique complète pour les enseignant·es, qui regrouperait la saisie des notations, la table des notes et les exports, sans passer par les éditeurs d'Eclipse ou encore un outils de comparison inter groupes/années pour suivre les tendances des notes.
+
 
 
 \end{document}
