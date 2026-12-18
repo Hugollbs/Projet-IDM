@@ -1,0 +1,25 @@
+[comment encoding = UTF-8 /]
+[**
+ * Génère un fichier CSV pour chaque format d'export d'une vue
+ */]
+[module generateCsv('http://fr.n7.evaluation/vue', 'http://fr.n7.evaluation/resultats', 'http://fr.n7.evaluation/matiere')]
+
+[query public lignes(aVue : Vue, aFormat : FormatExport) : Sequence(ResultatEtudiant) =
+    invoke('fr.n7.evaluation.vue.acceleo.services.ServicesVue', 'lignes(fr.n7.evaluation.vue.Vue, fr.n7.evaluation.vue.FormatExport)', Sequence{aVue, aFormat}) /]
+
+[query public cellule(aFormat : FormatExport, aColonne : ColonneExport, aResultat : ResultatEtudiant) : String =
+    invoke('fr.n7.evaluation.vue.acceleo.services.ServicesVue', 'cellule(fr.n7.evaluation.vue.FormatExport, fr.n7.evaluation.vue.ColonneExport, fr.n7.evaluation.resultats.ResultatEtudiant)', Sequence{aFormat, aColonne, aResultat}) /]
+
+[template public generateElement(aVue : Vue)]
+[comment @main/]
+[for (aFormat : FormatExport | aVue.formatsExport)]
+[file (aFormat.fichierSortie, false, 'UTF-8')]
+[if (aFormat.enTete)]
+[for (aColonne : ColonneExport | aFormat.colonnes) separator(aFormat.separateur)][aColonne.enTete/][/for]
+[/if]
+[for (aResultat : ResultatEtudiant | aVue.lignes(aFormat))]
+[for (aColonne : ColonneExport | aFormat.colonnes) separator(aFormat.separateur)][aFormat.cellule(aColonne, aResultat)/][/for]
+[/for]
+[/file]
+[/for]
+[/template]

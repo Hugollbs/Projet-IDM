@@ -1,0 +1,42 @@
+[comment encoding = UTF-8 /]
+[**
+ * Génère un fichier SVG pour chaque graphique d'une vue (histogramme ou diagramme en secteurs).
+ * Le squelette du dessin est décrit ici, les formes sont calculées par ServicesVue.
+ */]
+[module generateSvg('http://fr.n7.evaluation/vue', 'http://fr.n7.evaluation/resultats', 'http://fr.n7.evaluation/matiere')]
+
+[query public barres(aVue : Vue, aHistogramme : Histogramme) : Sequence(String) =
+    invoke('fr.n7.evaluation.vue.acceleo.services.ServicesVue', 'barres(fr.n7.evaluation.vue.Vue, fr.n7.evaluation.vue.Histogramme)', Sequence{aVue, aHistogramme}) /]
+
+[query public secteurs(aVue : Vue, aSecteurs : Secteurs) : Sequence(String) =
+    invoke('fr.n7.evaluation.vue.acceleo.services.ServicesVue', 'secteurs(fr.n7.evaluation.vue.Vue, fr.n7.evaluation.vue.Secteurs)', Sequence{aVue, aSecteurs}) /]
+
+[template public generateElement(aVue : Vue)]
+[comment @main/]
+[for (aHistogramme : Histogramme | aVue.graphiques->filter(vue::Histogramme))]
+[file (aHistogramme.fichierSortie, false, 'UTF-8')]
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380">
+<rect width="700" height="380" fill="white"/>
+<text x="350" y="28" text-anchor="middle" font-size="16" font-family="sans-serif">[aHistogramme.titre/]</text>
+<line x1="60" y1="330" x2="580" y2="330" stroke="black"/>
+<line x1="60" y1="40" x2="60" y2="330" stroke="black"/>
+[for (aBarre : String | aVue.barres(aHistogramme))]
+[aBarre/]
+[/for]
+</svg>
+[/file]
+[/for]
+[for (aSecteurs : Secteurs | aVue.graphiques->filter(vue::Secteurs))]
+[file (aSecteurs.fichierSortie, false, 'UTF-8')]
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 520 380">
+<rect width="520" height="380" fill="white"/>
+<text x="260" y="28" text-anchor="middle" font-size="16" font-family="sans-serif">[aSecteurs.titre/]</text>
+[for (aForme : String | aVue.secteurs(aSecteurs))]
+[aForme/]
+[/for]
+</svg>
+[/file]
+[/for]
+[/template]

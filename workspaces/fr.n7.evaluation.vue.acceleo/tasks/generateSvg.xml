@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project default="generateCsv" name="fr.n7.evaluation.vue.acceleo">
-    <property name="ECLIPSE_HOME" value="../../../../../../../../../../../Applications/Eclipse.app/Contents/Eclipse"/>
-    <property name="ECLIPSE_WORKSPACE" value="../../../../../../../../../eclipse-workspace-idm"/>
+<project default="generateSvg" name="fr.n7.evaluation.vue.acceleo">
+    <property name="ECLIPSE_HOME" value="../../../../../../../../../../../../Applications/Eclipse.app/Contents/Eclipse"/>
+    <property name="ECLIPSE_WORKSPACE" value="../../../../../../../../../../eclipse-workspace-idm"/>
 
     <!-- The classpath with only the dependencies used by the project -->
     <path id="fr.n7.evaluation.vue.acceleo.libraryclasspath">
@@ -47,10 +47,12 @@
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.core.resources_3.25.0.v20261105-1843.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.core.variables_3.6.1000.v20261023-0640.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.debug.core_3.24.100.v20261023-0640.jar"/>
+        <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.equinox.bidi_1.5.400.v20250715-0436.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.jdt.core_3.48.0.v20261108-1411.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.jdt.core.compiler.batch_3.47.0.v20261112-1300.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.jdt.debug_3.27.0.v20261112-1731/jdimodel.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.jdt.launching_3.25.0.v20261023-0811.jar"/>
+        <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.jface_3.41.0.v20261104-1024.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.swt_3.136.0.v20261118-0924.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.team.core_3.11.0.v20261023-0640.jar"/>
         <pathelement location="${ECLIPSE_HOME}/plugins/org.eclipse.text_3.14.900.v20261012-1310.jar"/>
@@ -72,8 +74,8 @@
     </path>
 
     <!-- The default task with the jars used by this project -->
-    <target name="generateCsv">
-        <java classname="fr.n7.evaluation.vue.acceleo.main.GenerateCsv" classpathref="fr.n7.evaluation.vue.acceleo.classpath">
+    <target name="generateSvg">
+        <java classname="fr.n7.evaluation.vue.acceleo.main.GenerateSvg" classpathref="fr.n7.evaluation.vue.acceleo.classpath">
             <arg value="${model}"/>
             <arg value="${target}"/>
         </java>
@@ -83,8 +85,8 @@
         In case of problem you can also try with all the jar available in your Eclipse
         Keep in mind that having two versions of the same jar can create problems
     -->
-    <target name="generateCsv.alljars">
-        <java classname="fr.n7.evaluation.vue.acceleo.main.GenerateCsv" classpathref="fr.n7.evaluation.vue.acceleo.classpath">
+    <target name="generateSvg.alljars">
+        <java classname="fr.n7.evaluation.vue.acceleo.main.GenerateSvg" classpathref="fr.n7.evaluation.vue.acceleo.classpath">
             <arg value="${model}"/>
             <arg value="${target}"/>
         </java>

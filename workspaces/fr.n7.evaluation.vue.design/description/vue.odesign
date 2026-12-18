@@ -50,6 +50,46 @@
           <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
         </backgroundConditionalStyle>
       </ownedColumnMappings>
+      <ownedColumnMappings name="Code" headerLabelExpression="Code" featureName="etudiant" labelExpression="aql:lineSemantic.etudiant.metaDonnees-&gt;select(m | m.cle = 'code')-&gt;collect(m | m.valeur)-&gt;sep(', ')" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+      <ownedColumnMappings name="Equipe" headerLabelExpression="Equipe" featureName="etudiant" labelExpression="aql:lineSemantic.etudiant.eContainer().eAllContents(matiere::Groupe)-&gt;select(g | g.categorie = 'equipe' and g.etudiants-&gt;includes(lineSemantic.etudiant))-&gt;collect(g | g.nom)-&gt;sep(', ')" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
       <ownedColumnMappings name="Absence" headerLabelExpression="Absence" featureName="absence" labelExpression="feature:absence" canEdit="false">
         <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
           <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
@@ -150,6 +190,13 @@
           <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
         </backgroundConditionalStyle>
       </ownedColumnMappings>
+    </ownedRepresentations>
+    <ownedRepresentations xsi:type="description_1:EditionTableDescription" name="ResultatRequete" label="Resultat d'une requete" domainClass="vue::Requete">
+      <ownedLineMappings name="LigneResultat" domainClass="resultats::ResultatEtudiant" semanticCandidatesExpression="aql:self.selection()" headerLabelExpression="aql:self.etudiant.nom + ' ' + self.etudiant.prenom"/>
+      <ownedColumnMappings name="ResGroupes" headerLabelExpression="Groupes" featureName="etudiant" labelExpression="aql:lineSemantic.etudiant.eContainer().groupes-&gt;select(g | g.etudiants-&gt;includes(lineSemantic.etudiant))-&gt;collect(g | g.nom)-&gt;sep(', ')" canEdit="false"/>
+      <ownedColumnMappings name="ResAbsence" headerLabelExpression="Absence" featureName="absence" labelExpression="feature:absence" canEdit="false"/>
+      <ownedColumnMappings name="ResNoteinitiale" headerLabelExpression="Note initiale" featureName="notes" labelExpression="aql:if lineSemantic.notes-&gt;isEmpty() then '' else lineSemantic.notes-&gt;first().valeur.toString() endif" canEdit="false"/>
+      <ownedColumnMappings name="ResNotefinale" headerLabelExpression="Note finale" featureName="notes" labelExpression="aql:if lineSemantic.notes-&gt;isEmpty() then '' else lineSemantic.notes-&gt;last().valeur.toString() endif" canEdit="false"/>
     </ownedRepresentations>
     <ownedJavaExtensions qualifiedClassName="fr.n7.evaluation.vue.design.Services"/>
   </ownedViewpoints>

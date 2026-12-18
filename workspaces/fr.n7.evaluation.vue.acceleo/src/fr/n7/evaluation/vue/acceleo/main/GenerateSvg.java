@@ -23,19 +23,26 @@ import org.eclipse.emf.common.util.Monitor;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import fr.n7.evaluation.grille.GrillePackage;
+import fr.n7.evaluation.matiere.MatierePackage;
+import fr.n7.evaluation.notation.NotationPackage;
+import fr.n7.evaluation.resultats.ResultatsPackage;
+import fr.n7.evaluation.vue.VuePackage;
+import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
+
 
 /**
- * Entry point of the 'GenerateCsv' generation module.
+ * Entry point of the 'GenerateSvg' generation module.
  *
  * @generated
  */
-public class GenerateCsv extends AbstractAcceleoGenerator {
+public class GenerateSvg extends AbstractAcceleoGenerator {
     /**
      * The name of the module.
      *
      * @generated
      */
-    public static final String MODULE_FILE_NAME = "/fr/n7/evaluation/vue/acceleo/main/generateCsv";
+    public static final String MODULE_FILE_NAME = "/fr/n7/evaluation/vue/acceleo/main/generateSvg";
     
     /**
      * The name of the templates that are to be generated.
@@ -65,7 +72,7 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
      *
      * @generated
      */
-    public GenerateCsv() {
+    public GenerateSvg() {
         // Empty implementation
     }
 
@@ -85,7 +92,7 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
      *             the model cannot be loaded.
      * @generated
      */
-    public GenerateCsv(URI modelURI, File targetFolder,
+    public GenerateSvg(URI modelURI, File targetFolder,
             List<? extends Object> arguments) throws IOException {
         initialize(modelURI, targetFolder, arguments);
     }
@@ -106,7 +113,7 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
      *             This can be thrown in two scenarios : the module cannot be found, or it cannot be loaded.
      * @generated
      */
-    public GenerateCsv(EObject model, File targetFolder,
+    public GenerateSvg(EObject model, File targetFolder,
             List<? extends Object> arguments) throws IOException {
         initialize(model, targetFolder, arguments);
     }
@@ -141,7 +148,7 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
                  * add in "arguments" this "String" attribute.
                  */
                 
-                GenerateCsv generator = new GenerateCsv(modelURI, folder, arguments);
+                GenerateSvg generator = new GenerateSvg(modelURI, folder, arguments);
                 
                 /*
                  * Add the properties from the launch arguments.
@@ -335,43 +342,15 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
      * 
      * @param resourceSet
      *            The resource set which registry has to be updated.
-     * @generated
+     * @generated NOT
      */
-    @Override
-    public void registerPackages(ResourceSet resourceSet) {
+    @Override    public void registerPackages(ResourceSet resourceSet) {
         super.registerPackages(resourceSet);
-        
-        /*
-         * If you want to change the content of this method, do NOT forget to change the "@generated"
-         * tag in the Javadoc of this method to "@generated NOT". Without this new tag, any compilation
-         * of the Acceleo module with the main template that has caused the creation of this class will
-         * revert your modifications.
-         */
-        
-        /*
-         * If you need additional package registrations, you can register them here. The following line
-         * (in comment) is an example of the package registration for UML.
-         * 
-         * You can use the method  "isInWorkspace(Class c)" to check if the package that you are about to
-         * register is in the workspace.
-         * 
-         * To register a package properly, please follow the following conventions:
-         *
-         * If the package is located in another plug-in, already installed in Eclipse. The following content should
-         * have been generated at the beginning of this method. Do not register the package using this mechanism if
-         * the metamodel is located in the workspace.
-         *  
-         * if (!isInWorkspace(UMLPackage.class)) {
-         *     // The normal package registration if your metamodel is in a plugin.
-         *     resourceSet.getPackageRegistry().put(UMLPackage.eNS_URI, UMLPackage.eINSTANCE);
-         * }
-         * 
-         * If the package is located in another project in your workspace, the plugin containing the package has not
-         * been register by EMF and Acceleo should register it automatically. If you want to use the generator in
-         * stand alone, the regular registration (seen a couple lines before) is needed.
-         * 
-         * To learn more about Package Registration, have a look at the Acceleo documentation (Help -> Help Contents).
-         */
+        resourceSet.getPackageRegistry().put(MatierePackage.eNS_URI, MatierePackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(GrillePackage.eNS_URI, GrillePackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(NotationPackage.eNS_URI, NotationPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(ResultatsPackage.eNS_URI, ResultatsPackage.eINSTANCE);
+        resourceSet.getPackageRegistry().put(VuePackage.eNS_URI, VuePackage.eINSTANCE);
     }
 
     /**
@@ -379,34 +358,11 @@ public class GenerateCsv extends AbstractAcceleoGenerator {
      * 
      * @param resourceSet
      *            The resource set which registry has to be updated.
-     * @generated
+     * @generated NOT
      */
-    @Override
-    public void registerResourceFactories(ResourceSet resourceSet) {
+    @Override    public void registerResourceFactories(ResourceSet resourceSet) {
         super.registerResourceFactories(resourceSet);
-        /*
-         * If you want to change the content of this method, do NOT forget to change the "@generated"
-         * tag in the Javadoc of this method to "@generated NOT". Without this new tag, any compilation
-         * of the Acceleo module with the main template that has caused the creation of this class will
-         * revert your modifications.
-         */
-        
-        /*
-         * TODO If you need additional resource factories registrations, you can register them here. the following line
-         * (in comment) is an example of the resource factory registration.
-         *
-         * If you want to use the generator in stand alone, the resource factory registration will be required.
-         *  
-         * To learn more about the registration of Resource Factories, have a look at the Acceleo documentation (Help -> Help Contents). 
-         */ 
-        
-        // resourceSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put(XyzResource.FILE_EXTENSION, XyzResource.Factory.INSTANCE);
-        
-        /*
-         * Some metamodels require a very complex setup for standalone usage. For example, if you want to use a generator
-         * targetting UML models in standalone, you NEED to use the following:
-         */ 
-        // UMLResourcesUtil.init(resourceSet)
+        resourceSet.getResourceFactoryRegistry().getExtensionToFactoryMap().put("*", new XMIResourceFactoryImpl());
     }
     
 }
