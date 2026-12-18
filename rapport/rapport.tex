@@ -37,7 +37,7 @@ Membres : GUIEU Antoine - LE LABOUSSE Hugo
 \clearpage
 
 \section{Introduction}
-Ce projet à pour but de proposer une interface complète et ergonomique aux professeur pour pouvoir relever des devoirs et les noter. Nous avons pour cela developper une chaine de modélisation qui repose sur différents métamodèles. Nous utiliserons pour cela l'environnement Eclipse avec de nombreux plugins, mais aussi des validateurs Java.
+Ce projet a pour but de proposer une interface complète et ergonomique aux professeurs pour pouvoir relever des devoirs et les noter. Nous avons pour cela développé une chaîne de modélisation qui repose sur différents métamodèles. Nous utilisons pour cela l'environnement Eclipse avec de nombreux plugins, mais aussi des validateurs Java.
 
 Ce rapport se présente en trois parties, une première sur les différents métamodèles, une deuxième sur la validation des contraintes en Java et, enfin, une troisième sur l'utilisation du projet dans Eclipse.
 
@@ -59,8 +59,8 @@ Rapport & -- & Antoine, Hugo \\
 \caption{Répartition du travail dans le groupe}
 \end{table}
 
-\section{Fonctionalités}
-Nous avons implémenté les différentes foncitonnalités demandées par l'énoncé comme suit : 
+\section{Fonctionnalités}
+Nous avons implémenté les différentes fonctionnalités demandées par l'énoncé comme suit : 
 \begin{table}[H]
 \centering
 \small
@@ -69,8 +69,8 @@ Nous avons implémenté les différentes foncitonnalités demandées par l'énon
 Réf. & Exigence & Où / remarque \\
 \midrule
 F1.1 & Matière : nom et méta-données libres & \texttt{Matiere}, \texttt{MetaDonnee} (via \texttt{Elements}) \\
-F1.2 & Étudiant·es : prénom, nom, méta-données & \texttt{Etudiant} \\
-F1.3 & Intervenant·es : nom, méta-données & \texttt{Intervenant} \\
+F1.2 & Étudiants : prénom, nom, méta-données & \texttt{Etudiant} \\
+F1.3 & Intervenants : nom, méta-données & \texttt{Intervenant} \\
 F1.4 & Groupes hiérarchiques & \texttt{Groupe} (\texttt{sousGroupes}) \\
 F1.5 & Épreuves : nom, type, coefficient, méta-données & \texttt{Epreuve}, \texttt{TypeEpreuve} \\
 F2.1 & Grille : méta-données libres & \texttt{Grille} (via \texttt{Elements}) \\
@@ -79,7 +79,7 @@ F2.3 & Critères organisés en rubriques hiérarchiques & \texttt{Rubrique} (\te
 F2.4 & Échelles de notation et N/A & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
 F2.5 & Évaluation automatique des critères & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
 F2.6 & Calcul de la note à partir des évaluations & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
-F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
+F3.1 & Notation liée à un étudiant ou groupe, méta-données & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
 F3.2 & Évaluation de chaque critère selon son échelle & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
 F3.3 & Commentaire par évaluation & \texttt{commentaire} \\
 F3.4 & Prise en compte de l'évaluation automatique & Attribut \texttt{origine} uniquement \\
@@ -111,7 +111,7 @@ Nous avons choisi, pour le métamodèle Matière, de factoriser Matiere, Personn
 
 
 \subsection{Contraintes OCL}
-Nous avons ensuite écris sous forme d'invariant OCL les règles pour qui imposent que les modèles soient cohérents. Ces règles sont détaillées ci-dessous : 
+Nous avons ensuite écrit sous forme d'invariants OCL les règles qui imposent que les modèles soient cohérents. Ces règles sont détaillées ci-dessous : 
 \begin{table}[H]
 \centering
 \small
@@ -122,13 +122,13 @@ Classe & Invariant & Utilité \\
 \texttt{Elements} & \texttt{clesMetaDonneesUniques} & Pour un élément pas de doublon de clé de métadonnée \\
 \texttt{MetaDonnee} & \texttt{cleValide} & Une métadonnée doit toujours avoir une clé \\
 \texttt{Matiere} & \texttt{nomValide} & Une matière ne peut pas avoir de nom vide \\
-\texttt{Matiere} & \texttt{nomsEpreuvesUniques} & Pas de doublons de nom de d'épreuve pour une même matière  \\
+\texttt{Matiere} & \texttt{nomsEpreuvesUniques} & Pas de doublons de nom d'épreuve pour une même matière  \\
 \texttt{Matiere} & \texttt{nomsGroupesRacinesUniques} & Pas de doublons de nom pour des groupes de même niveau \\
 \texttt{Personne} & \texttt{nomValide} & Une personne a forcément un nom\\
-\texttt{Etudiant} & \texttt{prenomValide} & Un étudiant a forcément un nom \\
+\texttt{Etudiant} & \texttt{prenomValide} & Un étudiant a forcément un prénom \\
 \texttt{Groupe} & \texttt{nomValide} & Un groupe a forcément un nom \\
 \texttt{Groupe} & \texttt{nomsSousGroupesUniques} & Deux sous-groupes d'un même groupe ne peuvent pas porter le même nom \\
-\texttt{Groupe} & \texttt{sousGroupesDisjoints} & Les etudiant ne peuvent pas être présent dans deux sous-groupes \\
+\texttt{Groupe} & \texttt{sousGroupesDisjoints} & Les étudiants ne peuvent pas être présents dans deux sous-groupes \\
 \texttt{Epreuve} & \texttt{nomValide} & Une épreuve doit avoir un nom \\
 \texttt{Epreuve} & \texttt{coefficientPositif} & Une épreuve a forcément un coefficient positif \\
 \bottomrule
@@ -136,7 +136,7 @@ Classe & Invariant & Utilité \\
 \caption{Contraintes OCL du métamodèle Matière}
 \label{tab:ocl-matiere}
 \end{table}
-Pour ce faire et considérant le bug lié à OCL sur eclipse nous avons repris le Java validator en partie réalisé dans le mini projet pour vérifier les règles sémantiques des classes.
+Pour ce faire et considérant le bug lié à OCL sous Eclipse nous avons repris le Java validator en partie réalisé dans le mini projet pour vérifier les règles sémantiques des classes.
 
 \begin{figure}[H]
 \centering
@@ -202,7 +202,7 @@ Classe & Invariant & Utilité \\
 
 \section{Métamodèle Notation (F3)}
 \subsection{Choix de conception}
-Le métamodèle Notation permet d'évaluer un étudiant ou un groupe par un correcteur à partir d'une grille de notation. Un correcteur est un intervenant et la cible est un Elements: elle peut être un étudiant ou un groupe. Une Notation contient une EvaluationCritere par critère évalué. Une EvaluationCritere référence un Critere de la grille et porte une valeur, un commentaire et un booléen notApplicable pour les critères non applicables. Nous avons choisi de représenter la valeur par une chaîne de caractères selon la façon de l'interpréter (booléenne, intervalle, etc.). Enfin, l'attribut origine, de type énuméré Origine (manuelle ou automatique), permet de savoir si l'évaluation a été saisie par le correcteur ou calculée automatiquement.
+Le métamodèle Notation permet d'évaluer un étudiant ou un groupe par un correcteur à partir d'une grille de notation. Un correcteur est un intervenant et la cible est un Elements : elle peut être un étudiant ou un groupe. Une Notation contient une EvaluationCritere par critère évalué. Une EvaluationCritere référence un Critere de la grille et porte une valeur, un commentaire et un booléen notApplicable pour les critères non applicables. Nous avons choisi de représenter la valeur par une chaîne de caractères selon la façon de l'interpréter (booléenne, intervalle, etc.). Enfin, l'attribut origine, de type énuméré Origine (manuelle ou automatique), permet de savoir si l'évaluation a été saisie par le correcteur ou calculée automatiquement.
 
 \subsection{Diagramme Ecore}
 Le diagramme montre la classe Notation, qui contient des EvaluationCritere, et le type énuméré Origine. Les classes Intervenant et Elements viennent du métamodèle Matière, et Grille et Critere du métamodèle Grille : elles sont référencées par Notation et EvaluationCritere, mais elles sont définies dans les autres métamodèles.
@@ -225,7 +225,7 @@ Classe & Invariant & Utilité \\
 \texttt{Notation} & \texttt{criteresDansGrille} & Chaque critère évalué est dans la grille de la notation \\
 \texttt{Notation} & \texttt{criteresEvaluesUneFois} & Un critère est évalué une seule fois  \\
 \texttt{EvaluationCritere} & \texttt{valeurAbsenteSiNonApplicable} & Un critère non applicable n'a pas de valeur \\
-\texttt{EvaluationCritere} & \texttt{valeurPresenteSiApplicable} & Un critère applicable a forcement une valeure \\
+\texttt{EvaluationCritere} & \texttt{valeurPresenteSiApplicable} & Un critère applicable a forcément une valeur \\
 \texttt{EvaluationCritere} & \texttt{naAutorise} & non-applicable valable selon l'échelle \\
 \texttt{EvaluationCritere} & \texttt{origineCoherente} & L'origine est automatique si et seulement si le critère est automatique \\
 \texttt{EvaluationCritere} & \texttt{valeurBooleenne} & Une échelle booléenne a pour valeur \texttt{true} ou \texttt{false} \\
@@ -246,9 +246,9 @@ Nous avons créé le projet du métamodèle Notation à partir de l'assistant d'
 \subsection{Éditeur et exemples}
 Pour tester le métamodèle, nous avons écrit deux exemples de notation du groupe du projet de Langage C, avec la grille du projet : un exemple valide et un exemple invalide.
 
-Dans l'exemple valide (\texttt{Notation-grille-ok.notation}), les trois critères de la grille sont évalué : \texttt{true} pour la compilation (évaluée automatiquement), 3,5 sur une échelle de 0 à 5 pour la lisibilité et \texttt{Bon} pour les tests. Le validateur Java ne détecte aucune erreur sur cet exemple.
+Dans l'exemple valide (\texttt{Notation-grille-ok.notation}), les trois critères de la grille sont évalués : \texttt{true} pour la compilation (évaluée automatiquement), 3,5 sur une échelle de 0 à 5 pour la lisibilité et \texttt{Bon} pour les tests. Le validateur Java ne détecte aucune erreur sur cet exemple.
 
-Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur est incorrecte : \texttt{peut-être} n'est pas une valeur booléenne, 7 n'est pas compris entre 0 et 5, et \texttt{Excellent} n'est le label d'aucun niveau de l'échelle. Le validateur Java détecte ces trois erreurs .
+Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur est incorrecte : \texttt{peut-être} n'est pas une valeur booléenne, 7 n'est pas compris entre 0 et 5, et \texttt{Excellent} n'est le label d'aucun niveau de l'échelle. Le validateur Java détecte ces trois erreurs.
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{f3-02-editeur-notation.png}
@@ -272,7 +272,7 @@ Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur es
 
 \section{Métamodèle Résultats (F4)}
 \subsection{Choix de conception}
-Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un Releve regroupe, par épreuve, les Resultats, les Traitements et les Statistiques. Chaque résultat porte l'absence, un commentaire et une liste de Note. Une Note a une Origine (initiale, ajustement manuel ou traitement) et pointe vers sa precedente : une modification crée une nouvelle note sans écraser l'ancienne. La note initiale référence la Notation, donc le correcteur. Les autres note referencent le Traitement appliqué, défini par une formule et une condition. On a une dépendance vers les paquets Matière et Notation à sens unique
+Pour Resultats, comme pour les autres, la classe hérite de la classe abstraite Elements. Un Releve regroupe, par épreuve, les Resultats, les Traitements et les Statistiques. Chaque résultat porte l'absence, un commentaire et une liste de Note. Une Note a une Origine (initiale, ajustement manuel ou traitement) et pointe vers sa precedente : une modification crée une nouvelle note sans écraser l'ancienne. La note initiale référence la Notation, donc le correcteur. Les autres notes référencent le Traitement appliqué, défini par une formule et une condition. On a une dépendance vers les paquets Matière et Notation à sens unique.
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
@@ -290,12 +290,12 @@ Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un
 Classe & Invariant & Utilité \\
 \midrule
 \texttt{Releve} & \texttt{etudiantsUniques} & Un étudiant n'a qu'un résultat dans un même relevé \\
-\texttt{Releve} & \texttt{etudiantsDeLaMatiere} & les étudiants du relevé appartiennent à la matière de l'épreuve \\ 
-\texttt{ResultatEtudiant} & \texttt{premiereNoteInitiale} & la première note de la liste est toujours la note initiale \\
-\texttt{ResultatEtudiant} & \texttt{uneSeuleNoteInitiale} & un étudiant n'a qu'une seule note initiale \\
-\texttt{ResultatEtudiant} & \texttt{precedenteDansLesNotes} & la note remplacée appartient au même étudiant \\
+\texttt{Releve} & \texttt{etudiantsDeLaMatiere} & Les étudiants du relevé appartiennent à la matière de l'épreuve \\ 
+\texttt{ResultatEtudiant} & \texttt{premiereNoteInitiale} & La première note de la liste est toujours la note initiale \\
+\texttt{ResultatEtudiant} & \texttt{uneSeuleNoteInitiale} & Un étudiant n'a qu'une seule note initiale \\
+\texttt{ResultatEtudiant} & \texttt{precedenteDansLesNotes} & La note remplacée appartient au même étudiant \\
 \texttt{Note} & \texttt{initialeSansPrecedente} & Une note initiale n'a pas de précédente \\
-\texttt{Note} & \texttt{modifieeAvecPrecedente} & Une note ne peut pas etre sa version précédente \\
+\texttt{Note} & \texttt{modifieeAvecPrecedente} & Une note ne peut pas être sa propre version précédente \\
 \texttt{Note} & \texttt{traitementCoherent} & Une note issue d'un traitement référence ce traitement \\
 \texttt{Note} & \texttt{valeurPositive} & Une note est positive \\
 \texttt{Traitement} & \texttt{nomEtFormuleValides} & Le nom d'un traitement et sa formule ne doivent pas être vide \\
@@ -321,15 +321,13 @@ Classe & Invariant & Utilité \\
 
 \section{Métamodèle Vue (F5)}
 \subsection{Choix de conception}
-Le métamodèle Vue permet de visualiser les notes d'un relevé et de les extraire. Comme les autres, la classe Vue hérite de la classe abstraite Elements, et elle référence un Releve du métamodèle Résultats. La dépendance est à sens unique, de Vue vers Résultats et Matière : la Vue ne modifie jamais les notes, elle ne fait que les lire. Une Vue contient quatre types d'objets : des requêtes, des mises en évidence, des graphiques et des formats d'export.
+Le métamodèle Vue permet de visualiser les notes d'un relevé et de les extraire. Comme les autres, la classe Vue hérite de la classe abstraite Elements et référence un Releve du métamodèle Résultats. La dépendance est à sens unique, de Vue vers Résultats et Matière : la Vue ne modifie jamais les notes. Une Vue contient des requêtes, des mises en évidence, des graphiques et des formats d'export.
 
-Pour la table, nous avons choisi de ne pas la stocker dans le modèle : elle est affichée par une représentation Sirius qui liste les ResultatEtudiant du relevé, avec la note initiale, la note finale, toutes les notes, l'absence, le commentaire, les groupes et certaines méta-données (le code de l'étudiant par exemple). Pour la lisibilité, une MiseEnEvidence associe une couleur (type énuméré Couleur) à une requête, ce qui colore l'arrière-plan des lignes concernées.
+Nous avons choisi de ne pas stocker la table dans le modèle : elle est affichée par une représentation Sirius qui liste les ResultatEtudiant du relevé (notes, absence, commentaire, groupes et méta-données). Une MiseEnEvidence associe une couleur (type énuméré Couleur) à une requête pour colorer les lignes concernées.
 
-Pour manipuler la table, nous avons créé la classe abstraite Requete et cinq sous-classes : RequeteSeuil (note au-dessus ou au-dessous d'un seuil, avec un Comparateur), RequeteEcartMoyenne (note plus loin de la moyenne qu'un multiple de l'écart type), RequeteGroupe (étudiants d'un groupe), RequeteAbsence (étudiants ayant un type d'absence donné) et RequeteComposee, qui combine d'autres requêtes avec un OperateurLogique (et, ou). Une requête composée peut donc contenir une autre requête composée. Chaque requête est nommée, ce qui permet de la réutiliser comme filtre d'un graphique, d'un export ou d'une mise en évidence. Les requêtes portent sur la note initiale ou sur la note finale, d'où le type énuméré SourceNote.
+Pour interroger la table, nous avons créé la classe abstraite Requete et cinq sous-classes : RequeteSeuil, RequeteEcartMoyenne, RequeteGroupe, RequeteAbsence et RequeteComposee, qui combine d'autres requêtes avec un OperateurLogique (et, ou). Chaque requête est nommée, ce qui permet de la réutiliser comme filtre. Elle porte sur la note initiale ou finale (type énuméré SourceNote).
 
-Pour les graphes , la classe abstraite Graphique (titre, source de la note, fichier de sortie, filtre optionnel) a deux sous-classes : Histogramme, avec une largeur d'intervalle et un découpage optionnel par catégorie de groupe (TD par exemple), et Secteurs, qui sépare les étudiants selon un seuil de réussite.
-
-Pour l'extraction, un FormatExport décrit le fichier à obtenir : nom du fichier, séparateur, en-tête ou non, filtre optionnel et une liste de ColonneExport. Chaque colonne a un type (TypeColonne : constante, nom, prénom, méta-donnée, groupe, note, absence ou commentaire). Ainsi l'utilisateur·rice définit lui-même le format, par exemple celui attendu par l'outil de gestion de la scolarité. L'attribut normaliser d'une colonne permet d'arrondir la note au quart de point.
+La classe abstraite Graphique a deux sous-classes : Histogramme, avec une largeur d'intervalle et un découpage optionnel par groupe, et Secteurs, qui sépare les étudiants selon un seuil de réussite. Pour l'extraction, un FormatExport décrit le fichier à obtenir (nom, séparateur, en-tête, filtre) et contient des ColonneExport, dont le type est un TypeColonne (constante, nom, prénom, méta-donnée, groupe, note, absence ou commentaire). L'utilisateur définit ainsi lui-même le format, par exemple celui de l'outil de gestion de la scolarité.
 
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
@@ -504,7 +502,7 @@ Nous avons défini cinq métamodèles, Matière, Grille, Notation, Résultats et
 
 Ce projet nous a permis de voir l'intérêt de factoriser les concepts communs (la classe \texttt{Elements} et ses méta-données) et de séparer les métamodèles.
 
-Plusieurs ajouts pourraient prolonger le projet comme une interface graphique complète pour les enseignant·es, qui regrouperait la saisie des notations, la table des notes et les exports, sans passer par les éditeurs d'Eclipse ou encore un outils de comparison inter groupes/années pour suivre les tendances des notes.
+Plusieurs ajouts pourraient prolonger le projet comme une interface graphique complète pour les enseignants, qui regrouperait la saisie des notations, la table des notes et les exports, sans passer par les éditeurs d'Eclipse, ou encore un outil de comparaison entre groupes et entre années pour suivre les tendances des notes.
 
 
 
