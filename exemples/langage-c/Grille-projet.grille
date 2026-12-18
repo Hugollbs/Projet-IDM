@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="ASCII"?>
 <grille:Grille xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:grille="http://fr.n7.evaluation/grille" nom="Grille du projet">
   <epreuve href="LangageC.matiere#//@epreuves.1"/>
-  <rubriques nom="Qualité du rendu">
+  <rubriques nom="Qualit&#xe9; du rendu">
     <criteres nom="Compilation" coefficient="2.0" automatique="true" echelle="//@echelles.0">
       <evaluationAutomatique script="compiler.sh" traceFichier="trace.txt" regleExtraction="exit 0"/>
     </criteres>
-    <criteres nom="Lisibilité" coefficient="1.0" echelle="//@echelles.1"/>
+    <criteres nom="Lisibilit&#xe9;" coefficient="1.0" echelle="//@echelles.1"/>
     <criteres nom="Tests" coefficient="1.0" echelle="//@echelles.2"/>
   </rubriques>
-  <echelles xsi:type="grille:EchelleBooleenne" nom="Réussite"/>
+  <echelles xsi:type="grille:EchelleBooleenne" nom="R&#xe9;ussite"/>
   <echelles xsi:type="grille:EchelleIntervalle" nom="Sur 5" naAutorise="true" max="5.0"/>
   <echelles xsi:type="grille:EchelleEnumeree" nom="Niveaux">
     <niveaux label="Insuffisant"/>
