@@ -1,0 +1,61 @@
+import 'Matiere.ecore'
+
+package matiere
+
+context Elements
+-- Dans un même élément, une clé de méta-donnée ne peut apparaître qu'une fois
+inv clesMetaDonneesUniques:
+    self.metaDonnees->isUnique(cle)
+
+context MetaDonnee
+-- Une méta-donnée doit avoir une clé non vide
+inv cleValide:
+    self.cle <> null and self.cle.size() > 0
+
+context Matiere
+-- Le nom de la matière ne doit pas être vide
+inv nomValide:
+    self.nom <> null and self.nom.size() > 0
+
+-- Deux épreuves d'une même matière ne peuvent pas porter le même nom
+inv nomsEpreuvesUniques:
+    self.epreuves->isUnique(nom)
+
+-- Deux groupes de premier niveau ne peuvent pas porter le même nom
+inv nomsGroupesRacinesUniques:
+    self.groupes->isUnique(nom)
+
+context Personne
+-- Le nom d'une personne ne doit pas être vide
+inv nomValide:
+    self.nom <> null and self.nom.size() > 0
+
+context Etudiant
+-- Le prénom d'un·e étudiant·e ne doit pas être vide
+inv prenomValide:
+    self.prenom <> null and self.prenom.size() > 0
+
+context Groupe
+-- Le nom d'un groupe ne doit pas être vide
+inv nomValide:
+    self.nom <> null and self.nom.size() > 0
+
+-- Deux sous-groupes d'un même groupe ne peuvent pas porter le même nom
+inv nomsSousGroupesUniques:
+    self.sousGroupes->isUnique(nom)
+
+-- Un·e étudiant·e ne peut pas appartenir à deux sous-groupes d'un même groupe
+inv sousGroupesDisjoints:
+    self.sousGroupes->forAll(g1, g2 |
+        g1 <> g2 implies g1.etudiants->intersection(g2.etudiants)->isEmpty())
+
+context Epreuve
+-- Le nom d'une épreuve ne doit pas être vide
+inv nomValide:
+    self.nom <> null and self.nom.size() > 0
+
+-- Le coefficient d'une épreuve doit être strictement positif
+inv coefficientPositif:
+    self.coefficient > 0
+
+endpackage

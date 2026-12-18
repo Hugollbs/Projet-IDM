@@ -16,3 +16,8 @@ target/
 *.synctex.gz
 *.toc
 *.lof
+
+# Divers
+.vscode/
+*.synctex(busy)
+*.lof
