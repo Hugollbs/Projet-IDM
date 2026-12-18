@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 520 380">
+<rect width="520" height="380" fill="white"/>
+<text x="260" y="28" text-anchor="middle" font-size="16" font-family="sans-serif">Réussite au projet (seuil 10)</text>
+<path d="M 200.0 200.0 L 200.0 80.0 A 120.0 120.0 0 1 1 80.0 200.0 Z" fill="#5b9a5b"/>
+<path d="M 200.0 200.0 L 80.0 200.0 A 120.0 120.0 0 0 1 200.0 80.0 Z" fill="#c85a4a"/>
+<rect x="360" y="150" width="14" height="14" fill="#5b9a5b"/><text x="382" y="162" font-size="13">Réussite : 3</text>
+<rect x="360" y="176" width="14" height="14" fill="#c85a4a"/><text x="382" y="188" font-size="13">Échec : 1</text>
+</svg>

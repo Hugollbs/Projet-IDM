@@ -123,14 +123,15 @@ public class GenerateSvg extends AbstractAcceleoGenerator {
      * 
      * @param args
      *            Arguments of the generation.
-     * @generated
+     * @generated NOT
      */
     public static void main(String[] args) {
         try {
             if (args.length < 2) {
                 System.out.println("Arguments not valid : {model, folder}.");
             } else {
-                URI modelURI = URI.createFileURI(args[0]);
+                // chemin absolu pour que les références relatives du .vue (relevé, matière) soient résolues
+                URI modelURI = URI.createFileURI(new File(args[0]).getAbsolutePath());
                 File folder = new File(args[1]);
                 
                 List<String> arguments = new ArrayList<String>();

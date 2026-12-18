@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380">
+<rect width="700" height="380" fill="white"/>
+<text x="350" y="28" text-anchor="middle" font-size="16" font-family="sans-serif">Notes finales par intervalle de 2 points</text>
+<line x1="60" y1="330" x2="580" y2="330" stroke="black"/>
+<line x1="60" y1="40" x2="60" y2="330" stroke="black"/>
+<rect x="62.0" y="50.0" width="48.0" height="280.0" fill="#4a7ab5"/><text x="86.0" y="46.0" text-anchor="middle" font-size="10">1</text><text x="86.0" y="350" text-anchor="middle" font-size="10">0-2</text>
+<rect x="114.0" y="330.0" width="48.0" height="0.0" fill="#4a7ab5"/><text x="138.0" y="350" text-anchor="middle" font-size="10">2-4</text>
+<rect x="166.0" y="330.0" width="48.0" height="0.0" fill="#4a7ab5"/><text x="190.0" y="350" text-anchor="middle" font-size="10">4-6</text>
+<rect x="218.0" y="330.0" width="48.0" height="0.0" fill="#4a7ab5"/><text x="242.0" y="350" text-anchor="middle" font-size="10">6-8</text>
+<rect x="270.0" y="330.0" width="48.0" height="0.0" fill="#4a7ab5"/><text x="294.0" y="350" text-anchor="middle" font-size="10">8-10</text>
+<rect x="322.0" y="330.0" width="48.0" height="0.0" fill="#4a7ab5"/><text x="346.0" y="350" text-anchor="middle" font-size="10">10-12</text>
+<rect x="374.0" y="50.0" width="48.0" height="280.0" fill="#4a7ab5"/><text x="398.0" y="46.0" text-anchor="middle" font-size="10">1</text><text x="398.0" y="350" text-anchor="middle" font-size="10">12-14</text>
+<rect x="426.0" y="50.0" width="48.0" height="280.0" fill="#4a7ab5"/><text x="450.0" y="46.0" text-anchor="middle" font-size="10">1</text><text x="450.0" y="350" text-anchor="middle" font-size="10">14-16</text>
+<rect x="478.0" y="330.0" width="48.0" height="0.0" fill="#4a7ab5"/><text x="502.0" y="350" text-anchor="middle" font-size="10">16-18</text>
+<rect x="530.0" y="50.0" width="48.0" height="280.0" fill="#4a7ab5"/><text x="554.0" y="46.0" text-anchor="middle" font-size="10">1</text><text x="554.0" y="350" text-anchor="middle" font-size="10">18-20</text>
+</svg>
