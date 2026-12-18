@@ -19,4 +19,5 @@ Bundle-ActivationPolicy: lazy
 Export-Package: fr.n7.evaluation.vue,
  fr.n7.evaluation.vue.impl,
  fr.n7.evaluation.vue.util,
- fr.n7.evaluation.vue.moteur
+ fr.n7.evaluation.vue.moteur,
+ fr.n7.evaluation.vue.validation
