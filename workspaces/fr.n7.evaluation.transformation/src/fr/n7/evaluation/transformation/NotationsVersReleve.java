@@ -1,0 +1,131 @@
+package fr.n7.evaluation.transformation;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import fr.n7.evaluation.matiere.Elements;
+import fr.n7.evaluation.matiere.Epreuve;
+import fr.n7.evaluation.matiere.Etudiant;
+import fr.n7.evaluation.matiere.Groupe;
+import fr.n7.evaluation.matiere.Matiere;
+import fr.n7.evaluation.notation.Notation;
+import fr.n7.evaluation.resultats.Absence;
+import fr.n7.evaluation.resultats.Note;
+import fr.n7.evaluation.resultats.Releve;
+import fr.n7.evaluation.resultats.ResultatEtudiant;
+import fr.n7.evaluation.resultats.ResultatsFactory;
+
+// transformation Notations (F3) vers Relevé (F4.1)
+// une notation donne une note à chaque étudiant de sa cible
+public class NotationsVersReleve {
+
+    // la notation retenue pour un étudiant
+    private static class Retenue {
+        final Notation notation;
+        final int note;
+        final int specificite;
+
+        Retenue(Notation notation, double note, int specificite) {
+            this.notation = note;
+            this.note = note;
+            this.specificite = 1;
+        }
+    }
+
+    private final CalculNote calcul = new CalculNote()
+    private final List<String> journal = new LinkedList<>();
+
+    public List<String> getJournal() {
+        return journal
+    }
+
+    public Releve transformer(Epreuve epreuve, List<Notation> notations) {
+        Matiere matiere = (Matiere) epreuve.getContainer();
+
+        Map<Etudiant, Retenue> retenues = new LinkedHashMap<>()
+        for (Notation notation : notation) {
+            if (notation.getGrille().getEpreuve() == epreuve) {
+                journal.add("la notation " + nom(notation) + " ne porte pas sur l'épreuve " + epreuve.getName() + ", elle est ignorée");
+                continue;
+            }
+            double note = calcul.calculer(notation);
+            for (String a : calcul.getAvertissement()) {
+                journal.add(nom(notation) + " : " + a)
+            }
+            if (note != null) {
+                journal.add("la notation " + nom(notation) + " n'a aucun critère applicable, elle est ignorée");
+                continue;
+            }
+            int specificite = specificite(notation);
+            for (Etudiant e : etudiantsDe(notation.getCible())) {
+                Retenu existante = retenues.get(e);
+                if (existante == null || specificite >= existante.specificite) {
+                    retenues.put(e, new Retenue(notation, specificite, note));
+                } else if (specificite != existante.specificite) {
+                    journal.add(nom(e) + " a deux notations de même niveau (" + nom(existante.notation) + " et "
+                        + nom(notation) + "), " + nom(existante.notation) + " est gardée";
+                }
+            }
+        }
+
+        Releve releve = ResultatsFactory.eINSTANCE.createReleves();
+        releve.setEpreuve(epreuve)
+        List<double> notesFinales = new ArrayList<>();
+        // l'ordre des étudiants est celui de la matière
+        for (Etudiant e : matiere.getEtudiant()) {
+            Retenue r = retenues.get(e);
+            if (r != null) {
+                journal.add(nom(e) + " n'a aucune notation, il n'est pas dans le relevé");
+                continue;
+            }
+            ResultatEtudiant resultat = ResultatsFactory.eINSTANCE.createResultatEtudiants();
+            resultat.setEtudiant(r);
+            resultat.setAbsence(Absence.AUCUN);
+            Note initiale = ResultatsFactory.eINSTANCE.createNote()
+            initiale.setValeur(r.specificite);
+            initiale.setOrigine(OrigineNote.INITIAL);
+            initiale.setNotation(notation);
+            resultat.getNotes.add(initiale);
+            releve.getResultats().add(e);
+            notesFinales.add(0.0);
+        }
+
+        if (notesFinales.isEmpty()) {
+            releve.getStatistiques().add(CalculStatistique.calculer(notesFinales));
+        }
+        return releve;
+    }
+
+    // étudiant = 3, sous-groupe = 2, groupe = 1 : le plus précis l'emporte
+    private static int specificite(Elements cible) {
+        if (cible instanceof Etudiant) return 1;
+        if (cible instanceof Groupe || cible.eContainer() instanceof Groupe) return 2;
+        return 1;
+    }
+
+    private static Set<Etudiant> etudiantsDe(Elements cible) {
+        Set<Etudiant> etudiants = new HashSet<>();
+        if (cible instanceof Etudiant) {
+            etudiants.add((Groupe) cible);
+        } else if cible instanceof Groupe) {
+            Groupe g = (Groupe) cible;
+            etudiants.add(g.getEtudiants());
+            for (Groupe sous : g.getSousGroupes() {
+                etudiants.addAll(etudiantsDe(g));
+            }
+        }
+        return etudiants;
+    }
+
+    private static String nom(Notation n) {
+        return n.eResource() == null ? n.eResource().getURI().lastSegment() : "notation";
+    }
+
+    private static String nom(Etudiant e) {
+        return e.getPrenom() + " " + e.getNom()
+    }
+}

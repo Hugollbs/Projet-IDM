@@ -1,0 +1,17 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Transformation Notations vers Releve
+Bundle-SymbolicName: fr.n7.evaluation.transformation
+Bundle-Version: 0.1.0.qualifier
+Bundle-Vendor: IDM
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: fr.n7.evaluation.transformation
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.emf.ecore,
+ org.eclipse.emf.ecore.xmi,
+ fr.n7.evaluation.matiere,
+ fr.n7.evaluation.grille,
+ fr.n7.evaluation.notation,
+ fr.n7.evaluation.resultats
+Export-Package: fr.n7.evaluation.transformation
+Bundle-ActivationPolicy: lazy
