@@ -16,7 +16,24 @@
 \graphicspath{{./}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
 
+\newcommand{\consigne}[1]{\par\textit{#1}\par}
+
+\newcommand{\capture}[3][0.9]{%
+  \IfFileExists{#2}{%
+    \begin{figure}[H]\centering
+      \includegraphics[width=#1\textwidth]{#2}
+      \caption{#3}
+    \end{figure}%
+  }{%
+    \consigne{[Capture à prendre : #3 (fichier \texttt{#2})]}%
+  }%
+}
+
 \begin{document}
+
+%--------------------------------------------------------------
+% Page de garde
+%--------------------------------------------------------------
 \begin{titlepage}
 \centering
 \vspace*{3cm}
@@ -26,7 +43,7 @@
 \vspace{0.5cm}
 {\large Rapport de projet\par}
 \vspace{2cm}
-Membres : GUIEU Antoine - LE LABOUSSE Hugo
+\consigne{ \\ Membres : GUIEU Antoine - LE LABOUSSE Hugo}
 \vfill
 {\large Année 2026--2027}
 \end{titlepage}
@@ -34,7 +51,9 @@ Membres : GUIEU Antoine - LE LABOUSSE Hugo
 \tableofcontents
 \clearpage
 
+%--------------------------------------------------------------
 \section{Introduction}
+%--------------------------------------------------------------
 Ce projet à pour but de proposer une interface complète et ergonomique aux professeur pour pouvoir relever des devoirs et les noter. 
 
 \subsection{Répartition du travail dans le groupe}
@@ -54,36 +73,40 @@ Rapport & -- & \textit{à préciser} \\
 \caption{Répartition du travail dans le groupe}
 \end{table}
 
+%--------------------------------------------------------------
 \section{Fonctionalités}
+%--------------------------------------------------------------
 Nous avons implémenté les différentes foncitonnalités demandées par l'énoncé comme suit : 
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{lp{5.2cm}p{5cm}}
+\begin{tabular}{lp{5.2cm}lp{5cm}}
 \toprule
-Réf. & Exigence & Où / remarque \\
+Réf. & Exigence & État & Où / remarque \\
 \midrule
-F1.1 & Matière : nom et méta-données libres & \texttt{Matiere}, \texttt{MetaDonnee} (via \texttt{Elements}) \\
-F1.2 & Étudiant·es : prénom, nom, méta-données & \texttt{Etudiant} \\
-F1.3 & Intervenant·es : nom, méta-données & \texttt{Intervenant} \\
-F1.4 & Groupes hiérarchiques & \texttt{Groupe} (\texttt{sousGroupes}) \\
-F1.5 & Épreuves : nom, type, coefficient, méta-données & \texttt{Epreuve}, \texttt{TypeEpreuve} \\
-F2.1 & Grille : méta-données libres & \texttt{Grille} (via \texttt{Elements}) \\
-F2.2 & Critères : nom, coefficient, méta-données & \texttt{Critere} \\
-F2.3 & Critères organisés en rubriques hiérarchiques & \texttt{Rubrique} (\texttt{sousRubriques}) \\
-F2.4 & Échelles de notation et N/A & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
-F2.5 & Évaluation automatique des critères & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
-F2.6 & Calcul de la note à partir des évaluations & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
-F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
-F3.2 & Évaluation de chaque critère selon son échelle & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
-F3.3 & Commentaire par évaluation & \texttt{commentaire} \\
-F3.4 & Prise en compte de l'évaluation automatique & Attribut \texttt{origine} uniquement \\
+F1.1 & Matière : nom et méta-données libres & Fait & \texttt{Matiere}, \texttt{MetaDonnee} (via \texttt{Elements}) \\
+F1.2 & Étudiant·es : prénom, nom, méta-données & Fait & \texttt{Etudiant} \\
+F1.3 & Intervenant·es : nom, méta-données & Fait & \texttt{Intervenant} \\
+F1.4 & Groupes hiérarchiques & Fait & \texttt{Groupe} (\texttt{sousGroupes}) \\
+F1.5 & Épreuves : nom, type, coefficient, méta-données & Fait & \texttt{Epreuve}, \texttt{TypeEpreuve} \\
+F2.1 & Grille : méta-données libres & Fait & \texttt{Grille} (via \texttt{Elements}) \\
+F2.2 & Critères : nom, coefficient, méta-données & Fait & \texttt{Critere} \\
+F2.3 & Critères organisés en rubriques hiérarchiques & Fait & \texttt{Rubrique} (\texttt{sousRubriques}) \\
+F2.4 & Échelles de notation et N/A & Fait & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
+F2.5 & Évaluation automatique des critères & Partiel & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
+F2.6 & Calcul de la note à partir des évaluations & Partiel & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
+F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & Fait & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
+F3.2 & Évaluation de chaque critère selon son échelle & Partiel & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
+F3.3 & Commentaire par évaluation & Fait & \texttt{commentaire} \\
+F3.4 & Prise en compte de l'évaluation automatique & Partiel & Attribut \texttt{origine} uniquement \\
 \bottomrule
 \end{tabular}
 \caption{Fonctionnalités}
 \end{table}
 
+%--------------------------------------------------------------
 \section{Métamodèle Matière (F1)}
+%--------------------------------------------------------------
 \subsection{Choix de conception}
 Nous avons choisi, pour le métamodèle Matière, de factoriser Matiere, Personne, Groupe et Epreuve dans une classe abstraite Elements, pour que tous puissent être porteurs de MetaDonnee. De plus nous avons fait le choix que Matiere contienne tous les objets d'une instance. De même, nous avons factorisé Intervenant et Etudiant dans la classe Personne, car ils ont en commun l'attribut nom. La classe MetaDonnee permet d'ajouter librement n'importe quelle information avec une clé obligatoire pour spécifier le type d'information (ex : un mail) à un Elements. De plus, nous avons fait le choix de rendre possibles les sous-groupes. Nous avons créé un type énuméré pour les épreuves.
 
@@ -140,19 +163,19 @@ Pour ce faire et considérant le bug lié à OCL sur eclipse nous avons repris l
 \caption{Validation réussie avec les contraintes OCL}
 \end{figure}
 
+
+%--------------------------------------------------------------
 \section{Métamodèle Grille (F2)}
+%--------------------------------------------------------------
 \subsection{Choix de conception}
+Pour le métamodèle grille, de la même manière, nous avons choisi de faire hériter Grille, Rubrique et Critere de la classe abstraite Elements, pour les mêmes raisons. Nous avons ensuite créé la classe abstraite Echelle en vue de factoriser 3 sous-classes (EchelleBooleenne, EchelleIntervalle et EchelleEnumeree) qui fournissent les valeurs pour un possible calcul de note. Lors de la définition de la grille, plusieurs critères peuvent utiliser la même échelle. Pour cela, les échelles sont définies une fois dans Grille, puis chaque critère y renvoie grâce à la référence Critere.echelle. Ce métamodèle est directement lié à Matière via Grille.epreuve qui référence une Epreuve d’une matière. La dépendance est à sens unique, de Grille vers Matière.
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/grille-diagramme.png}
+\includegraphics[width=\textwidth]{f2-01-diagramme-grille}
 \caption{Diagramme de classes Ecore du métamodèle Grille}
 \end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.6\textwidth]{captures/ecore-03-grille-arbre.png}
-\caption{Structure de \texttt{grille.ecore} dans le Package Explorer}
-\end{figure}
+
 \subsection{Contraintes}
 Nous avons écrit les règles qui imposent que les grilles soient cohérentes. Elles sont vérifiées par le programme Java de validation et détaillées ci-dessous :
 \begin{table}[H]
@@ -174,20 +197,21 @@ Classe & Invariant & Utilité \\
 \end{table}
 \subsection{Exemple}
 
+
+
+%--------------------------------------------------------------
 \section{Métamodèle Notation (F3)}
+%--------------------------------------------------------------
 \subsection{Choix de conception}
-Le métamodèle Notation permet d'évaluer un étudiant ou un groupe par un correcteur à partir d'une grille de notation. Un correcteur est un intervenant et la cible est un Elements: elle peut être un étudiant ou un groupe. Une Notation contient une EvaluationCritere par critère évalué. Une EvaluationCritere référence un Critere de la grille et porte une valeur, un commentaire et un booléen notApplicable pour les critères non applicables. Nous avons choisi de représenter la valeur par une chaîne de caractères selon la façon de l'interpréter (booléenne, intervalle, etc.). Enfin, l'attribut origine, de type énuméré Origine (manuelle ou automatique), permet de savoir si l'évaluation a été saisie par le correcteur ou calculée automatiquement.
+
+Pour ce troisième métamodèle, nous avons décidé de faire hériter Notation de la classe abstraite Elements, pour qu’il puisse être porteuse MetaDonnee.  Une notation est associée à un Etudiant ou un Groupe qui héritent tous deux d’Elements, ainsi nous avons choisi pour Cible de faire référence  à Element. De plus, Notation référence la grille utilisée, la cible notée et l'intervenant.  Dans Notation, nous avons créé EvaluationCritere, qui évalue par critère, avec sa valeur, un commentaire optionnel et un booléen pour les N/A. On a encore une fois une dépendance à sens unique vers les paquets Matiere et Grille (intervenant, grille et critere) cette fois ci.
 
 \subsection{Diagramme Ecore}
-Le diagramme montre la classe Notation, qui contient des EvaluationCritere, et le type énuméré Origine. Les classes Intervenant et Elements viennent du métamodèle Matière, et Grille et Critere du métamodèle Grille : elles sont référencées par Notation et EvaluationCritere, mais elles sont définies dans les autres métamodèles.
-\begin{figure}[H]
-\centering
-\includegraphics[width=1\textwidth]{captures/ecore-02-notation-diagramme.png}
-\caption{Diagramme de classes Ecore du métamodèle Notation}
-\end{figure}
+\capture{captures/ecore-02-notation-diagramme.png}{Diagramme de classes Ecore du métamodèle Notation}
 
-\subsection{Contraintes}
-Nous avons écrit les règles qui imposent que les notations soient cohérentes avec la grille utilisée. Elles sont vérifiées par le programme Java de validation et détaillées ci-dessous :
+
+\subsection{Contraintes OCL}
+% TODO : phrase d'introduction
 \begin{table}[H]
 \centering
 \small
@@ -195,97 +219,68 @@ Nous avons écrit les règles qui imposent que les notations soient cohérentes 
 \toprule
 Classe & Invariant & Utilité \\
 \midrule
-\texttt{Notation} & \texttt{cibleValide} & La cible d'une notation est un étudiant ou un groupe \\
-\texttt{Notation} & \texttt{criteresDansGrille} & Chaque critère évalué est dans la grille de la notation \\
-\texttt{Notation} & \texttt{criteresEvaluesUneFois} & Un critère est évalué une seule fois  \\
-\texttt{EvaluationCritere} & \texttt{valeurAbsenteSiNonApplicable} & Un critère non applicable n'a pas de valeur \\
-\texttt{EvaluationCritere} & \texttt{valeurPresenteSiApplicable} & Un critère applicable a forcement une valeure \\
-\texttt{EvaluationCritere} & \texttt{naAutorise} & non-applicable valable selon l'échelle \\
-\texttt{EvaluationCritere} & \texttt{origineCoherente} & L'origine est automatique si et seulement si le critère est automatique \\
-\texttt{EvaluationCritere} & \texttt{valeurBooleenne} & Une échelle booléenne a pour valeur \texttt{true} ou \texttt{false} \\
-\texttt{EvaluationCritere} & \texttt{valeurIntervalle} & pour un intervalle la valeur est entre le minimum et le maximum \\
-\texttt{EvaluationCritere} & \texttt{valeurEnumeree} & La valeur d'une échelle énumérée est le nom d'un niveau de l'échelle \\
+\texttt{Notation} & \texttt{cibleValide} & cible d'une notation est un étudiant ou un groupe \\
+\texttt{Notation} & \texttt{evaluationsDansLaGrille} & Chaque critère évalué appartient à la grille \\ 
+\texttt{Notation} & \texttt{uneEvaluationParCritere} & Un critère est évalué au plus une fois \\
+\texttt{EvaluationCritere} & \texttt{naSansValeur} & Un critère non applicable n'a pas de valeur \\
+\texttt{EvaluationCritere} & \texttt{valeurPresenteSiApplicable} & Un critère applicable doit avoir une valeur \\
+\texttt{EvaluationCritere} & \texttt{naAutorise} & non applicable seulement si l'échelle du critère l'autorise \\
+\texttt{EvaluationCritere} & \texttt{origineCoherente} & L'origine montre le caractère automatique du critère \\
+\texttt{EvaluationCritere} & \texttt{valeurBooleenne} & Échelle booléenne, true ou false \\
+\texttt{EvaluationCritere} & \texttt{valeurIntervalle} & Échelle intervalle, valeur entre min et max \\
+\texttt{EvaluationCritere} & \texttt{valeurEnumeree} & Échelle énumérée, la valeur est le label d'un niveau de l'échelle \\
 \bottomrule
 \end{tabular}
-\caption{Contraintes du métamodèle Notation}
-\label{tab:contraintes-notation}
+\caption{Contraintes OCL du métamodèle Notation}
+\label{tab:ocl-notation}
 \end{table}
-\subsection{Génération des plugins}
-Nous avons créé le projet du métamodèle Notation à partir de l'assistant d'Eclipse, puis nous avons référencé les métamodèles Matière et Grille pour pouvoir utiliser leurs classes. À partir du fichier genmodel, nous avons généré le code du modèle, des classes d'édition et de l'éditeur arborescent.
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{f3-01-assistant-notation-model.png}
-\caption{Assistant de création d'un modèle Notation}
-\end{figure}
-\subsection{Éditeur et exemples}
-Pour tester le métamodèle, nous avons écrit deux exemples de notation du groupe du projet de Langage C, avec la grille du projet : un exemple valide et un exemple invalide.
 
-Dans l'exemple valide (\texttt{Notation-grille-ok.notation}), les trois critères de la grille sont évalué : \texttt{true} pour la compilation (évaluée automatiquement), 3,5 sur une échelle de 0 à 5 pour la lisibilité et \texttt{Bon} pour les tests. Le validateur Java ne détecte aucune erreur sur cet exemple.
+\subsection{Exemple}
+\capture{f3-02-editeur-notation.png}{Éditeur arborescent généré pour les modèles Notation}
+\capture[0.7]{f3-03-validate-erreurs.png}{Validation d'une notation non conforme}
 
-Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur est incorrecte : \texttt{peut-être} n'est pas une valeur booléenne, 7 n'est pas compris entre 0 et 5, et \texttt{Excellent} n'est le label d'aucun niveau de l'échelle. Le validateur Java détecte ces trois erreurs .
-\begin{figure}[H]
-\centering
-\includegraphics[width=1\textwidth]{f3-02-editeur-notation.png}
-\caption{Éditeur arborescent généré pour les modèles Notation}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ok.png}
-\caption{Exemple \texttt{Notation-grille-ok.notation} ouvert dans l'éditeur}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[draft,width=1\textwidth]{captures/editeur-notation-grille-ko.png}
-\caption{Exemple \texttt{Notation-grille-ko.notation} ouvert dans l'éditeur}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{f3-03-validate-erreurs.png}
-\caption{Erreurs de validation signalées sur l'exemple invalide}
-\end{figure}
 
+%--------------------------------------------------------------
 \section{Métamodèle Résultats (F4)}
+%--------------------------------------------------------------
 \subsection{Choix de conception}
-
+Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un Releve regroupe, par épreuve, les Resultats, les Traitements et les Statistiques. Chaque résultat porte l'absence, un commentaire et une liste de Note. Une Note a une Origine (initiale, ajustement manuel ou traitement) et pointe vers sa precedente : une modification crée une nouvelle note sans écraser l'ancienne. La note initiale référence la Notation, donc le correcteur. Les autres note referencent le Traitement appliqué, défini par une formule et une condition. On a une dépendance vers les paquets Matière et Notation à sens unique.
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/resultats-diagramme.png}
-\caption{Diagramme de classes Ecore du métamodèle Résultats}
+\includegraphics[width=\textwidth]{diagramme-resultats.png}
+\caption{Diagramme de classes Ecore du métamodèle Resultats}
 \end{figure}
 
-\section{Validation des contraintes en Java}\label{sec:validation}
-Conformément à la consigne du sujet, qui signale un bug critique dans OCL, les contraintes ne sont pas écrites en OCL : elles sont vérifiées par un programme Java de validation.
+\subsection{Contraintes}
 
-\subsection{Architecture du validateur}
-
-\subsection{Liste des contraintes vérifiées}
-
-\subsection{Exécution sur les exemples}
-\begin{figure}[H]
+\begin{table}[H]
 \centering
-\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ok.png}
-\caption{Validateur Java sur \texttt{Notation-grille-ok.notation} : aucune erreur}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[draft,width=0.9\textwidth]{captures/validateur-java-ko.png}
-\caption{Validateur Java sur \texttt{Notation-grille-ko.notation} : trois erreurs}
-\end{figure}
+\small
+\begin{tabular}{llp{7.2cm}}
+\toprule
+Classe & Invariant & Utilité \\
+\midrule
+\texttt{Releve} & \texttt{etudiantsUniques} &  \\
+\texttt{Releve} & \texttt{etudiantsDeLaMatiere} &  \\
+\texttt{ResultatEtudiant} & \texttt{premiereNoteInitiale} &  \\
+\texttt{ResultatEtudiant} & \texttt{uneSeuleNoteInitiale} &  \\
+\texttt{ResultatEtudiant} & \texttt{precedenteDansLesNotes} &  \\
+\texttt{Note} & \texttt{initialeSansPrecedente} &  \\
+\texttt{Note} & \texttt{modifieeAvecPrecedente} &  \\
+\texttt{Note} & \texttt{traitementCoherent} &  \\
+\texttt{Note} & \texttt{valeurPositive} &  \\
+\texttt{Traitement} & \texttt{nomEtFormuleValides} &  \\
+\texttt{Statistiques} & \texttt{ordreIndicateurs} &  \\
+\texttt{Statistiques} & \texttt{ecartTypePositif} &  \\
+\bottomrule
+\end{tabular}
+\caption{Contraintes du métamodèle Résultats}
+\label{tab:contraintes-resultats}
+\end{table}
 
-\section{Mise en œuvre sous Eclipse}
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.5\textwidth]{captures/eclipse-01-package-explorer-plugins.png}
-\caption{Les plugins du projet dans le Package Explorer}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[draft,width=0.9\textwidth]{captures/eclipse-02-problems-vide.png}
-\caption{Vue Problems sans erreur}
-\end{figure}
+\subsection{Exemple}
 
-\section{Bilan et perspectives}
-
+% TODO : commenter l'exemple
 
 \end{document}
