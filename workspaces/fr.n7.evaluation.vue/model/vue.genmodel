@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/fr.n7.evaluation.vue/src" modelPluginID="fr.n7.evaluation.vue"
+    modelName="Vue" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="21.0" copyrightFields="false"
+    usedGenPackages="../../fr.n7.evaluation.matiere/model/Matiere.genmodel#//matiere ../../fr.n7.evaluation.resultats/model/resultats.genmodel#//resultats ../../fr.n7.evaluation.notation/model/Notation.genmodel#//notation ../../fr.n7.evaluation.grille/model/grille.genmodel#//grille"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>vue.ecore</foreignModel>
+  <genPackages prefix="Vue" basePackage="fr.n7.evaluation" disposableProviderFactory="true"
+      ecorePackage="vue.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="vue.ecore#//SourceNote">
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//SourceNote/initiale"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//SourceNote/finale"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="vue.ecore#//Comparateur">
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Comparateur/inferieur"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Comparateur/inferieurOuEgal"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Comparateur/egal"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Comparateur/superieurOuEgal"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Comparateur/superieur"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="vue.ecore#//OperateurLogique">
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//OperateurLogique/et"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//OperateurLogique/ou"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="vue.ecore#//Couleur">
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Couleur/rouge"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Couleur/orange"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Couleur/jaune"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Couleur/vert"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Couleur/bleu"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//Couleur/gris"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="vue.ecore#//TypeColonne">
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/constante"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/nom"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/prenom"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/metaDonnee"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/groupe"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/note"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/absence"/>
+      <genEnumLiterals ecoreEnumLiteral="vue.ecore#//TypeColonne/commentaire"/>
+    </genEnums>
+    <genClasses ecoreClass="vue.ecore#//Vue">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Vue/nom"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference vue.ecore#//Vue/releve"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference vue.ecore#//Vue/requetes"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference vue.ecore#//Vue/miseEnEvidence"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference vue.ecore#//Vue/graphiques"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference vue.ecore#//Vue/formatsExport"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="vue.ecore#//Requete">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Requete/nom"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//RequeteSeuil">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteSeuil/source"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteSeuil/comparateur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteSeuil/seuil"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//RequeteEcartMoyenne">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteEcartMoyenne/source"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteEcartMoyenne/multipleEcartType"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//RequeteGroupe">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference vue.ecore#//RequeteGroupe/groupe"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//RequeteAbsence">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteAbsence/absence"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//RequeteComposee">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//RequeteComposee/operateur"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference vue.ecore#//RequeteComposee/operandes"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//MiseEnEvidence">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference vue.ecore#//MiseEnEvidence/requete"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//MiseEnEvidence/couleur"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="vue.ecore#//Graphique">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Graphique/titre"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Graphique/source"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Graphique/fichierSortie"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference vue.ecore#//Graphique/filtre"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//Histogramme">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Histogramme/largeurIntervalle"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Histogramme/categorieDecoupage"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//Secteurs">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//Secteurs/seuilReussite"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//FormatExport">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//FormatExport/nom"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//FormatExport/fichierSortie"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//FormatExport/separateur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//FormatExport/enTete"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//FormatExport/source"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference vue.ecore#//FormatExport/filtre"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference vue.ecore#//FormatExport/colonnes"/>
+    </genClasses>
+    <genClasses ecoreClass="vue.ecore#//ColonneExport">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//ColonneExport/enTete"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//ColonneExport/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//ColonneExport/valeur"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute vue.ecore#//ColonneExport/normaliser"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

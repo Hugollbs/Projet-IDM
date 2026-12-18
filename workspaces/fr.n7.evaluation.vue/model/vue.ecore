@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="vue" nsURI="http://fr.n7.evaluation/vue" nsPrefix="vue">
+  <eClassifiers xsi:type="ecore:EEnum" name="SourceNote">
+    <eLiterals name="initiale"/>
+    <eLiterals name="finale" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Comparateur">
+    <eLiterals name="inferieur"/>
+    <eLiterals name="inferieurOuEgal" value="1"/>
+    <eLiterals name="egal" value="2"/>
+    <eLiterals name="superieurOuEgal" value="3"/>
+    <eLiterals name="superieur" value="4"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="OperateurLogique">
+    <eLiterals name="et"/>
+    <eLiterals name="ou" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Couleur">
+    <eLiterals name="rouge"/>
+    <eLiterals name="orange" value="1"/>
+    <eLiterals name="jaune" value="2"/>
+    <eLiterals name="vert" value="3"/>
+    <eLiterals name="bleu" value="4"/>
+    <eLiterals name="gris" value="5"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="TypeColonne">
+    <eLiterals name="constante"/>
+    <eLiterals name="nom" value="1"/>
+    <eLiterals name="prenom" value="2"/>
+    <eLiterals name="metaDonnee" value="3"/>
+    <eLiterals name="groupe" value="4"/>
+    <eLiterals name="note" value="5"/>
+    <eLiterals name="absence" value="6"/>
+    <eLiterals name="commentaire" value="7"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Vue" eSuperTypes="../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Elements">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="releve" lowerBound="1" eType="ecore:EClass ../../fr.n7.evaluation.resultats/model/resultats.ecore#//Releve"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="requetes" upperBound="-1"
+        eType="#//Requete" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="miseEnEvidence" upperBound="-1"
+        eType="#//MiseEnEvidence" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="graphiques" upperBound="-1"
+        eType="#//Graphique" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="formatsExport" upperBound="-1"
+        eType="#//FormatExport" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Requete" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RequeteSeuil" eSuperTypes="#//Requete">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" lowerBound="1" eType="#//SourceNote"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="comparateur" lowerBound="1"
+        eType="#//Comparateur"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="seuil" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RequeteEcartMoyenne" eSuperTypes="#//Requete">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" lowerBound="1" eType="#//SourceNote"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="multipleEcartType" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" defaultValueLiteral="1.0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RequeteGroupe" eSuperTypes="#//Requete">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="groupe" lowerBound="1"
+        eType="ecore:EClass ../../fr.n7.evaluation.matiere/model/Matiere.ecore#//Groupe"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RequeteAbsence" eSuperTypes="#//Requete">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="absence" lowerBound="1"
+        eType="ecore:EEnum ../../fr.n7.evaluation.resultats/model/resultats.ecore#//Absence"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RequeteComposee" eSuperTypes="#//Requete">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="operateur" lowerBound="1"
+        eType="#//OperateurLogique"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="operandes" lowerBound="2"
+        upperBound="-1" eType="#//Requete"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="MiseEnEvidence">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="requete" lowerBound="1"
+        eType="#//Requete"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="couleur" lowerBound="1"
+        eType="#//Couleur"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Graphique" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="titre" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" lowerBound="1" eType="#//SourceNote"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fichierSortie" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="filtre" eType="#//Requete"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Histogramme" eSuperTypes="#//Graphique">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="largeurIntervalle" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" defaultValueLiteral="2.0"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="categorieDecoupage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Secteurs" eSuperTypes="#//Graphique">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="seuilReussite" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" defaultValueLiteral="10.0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="FormatExport">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="fichierSortie" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="separateur" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" defaultValueLiteral=","/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="enTete" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" defaultValueLiteral="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" lowerBound="1" eType="#//SourceNote"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="filtre" eType="#//Requete"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="colonnes" lowerBound="1"
+        upperBound="-1" eType="#//ColonneExport" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ColonneExport">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="enTete" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" lowerBound="1" eType="#//TypeColonne"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valeur" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="normaliser" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" defaultValueLiteral="false"/>
+  </eClassifiers>
+</ecore:EPackage>

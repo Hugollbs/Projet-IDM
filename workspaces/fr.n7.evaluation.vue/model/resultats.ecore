@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="resultats" nsURI="http://fr.n7.evaluation/resultats" nsPrefix="resultats">
+  <eClassifiers xsi:type="ecore:EEnum" name="OrigineNote">
+    <eLiterals name="initiale"/>
+    <eLiterals name="ajustementManuel" value="1"/>
+    <eLiterals name="traitement" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Absence">
+    <eLiterals name="aucune"/>
+    <eLiterals name="justifiee" value="1"/>
+    <eLiterals name="injustifiee" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Releve" eSuperTypes="Matiere.ecore#//Elements">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="epreuve" lowerBound="1"
+        eType="ecore:EClass Matiere.ecore#//Epreuve"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resultats" upperBound="-1"
+        eType="#//ResultatEtudiant" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="traitements" upperBound="-1"
+        eType="#//Traitement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statistiques" upperBound="-1"
+        eType="#//Statistiques" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ResultatEtudiant">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="etudiant" lowerBound="1"
+        eType="ecore:EClass Matiere.ecore#//Etudiant"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="absence" lowerBound="1"
+        eType="#//Absence"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="commentaire" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="notes" upperBound="-1"
+        eType="#//Note" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Note">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valeur" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="origine" lowerBound="1"
+        eType="#//OrigineNote"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="precedente" eType="#//Note"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="notation" eType="ecore:EClass Notation.ecore#//Notation"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="traitement" eType="#//Traitement"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Traitement" eSuperTypes="Matiere.ecore#//Elements">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="formule" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="condition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Statistiques">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="condition" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minimum" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maximum" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="moyenne" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="mediane" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ecartType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="quartile1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="quartile3" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+</ecore:EPackage>

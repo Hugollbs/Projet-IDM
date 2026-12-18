@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated vue -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="fr.n7.evaluation.vue.presentation.VueModelWizardID"
+            name="%_UI_VueModelWizard_label"
+            class="fr.n7.evaluation.vue.presentation.VueModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/VueModelFile.gif">
+         <description>%_UI_VueModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated vue -->
+      <editor
+            id="fr.n7.evaluation.vue.presentation.VueEditorID"
+            name="%_UI_VueEditor_label"
+            icon="icons/full/obj16/VueModelFile.gif"
+            extensions="vue"
+            class="fr.n7.evaluation.vue.presentation.VueEditor"
+            contributorClass="fr.n7.evaluation.vue.presentation.VueActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>

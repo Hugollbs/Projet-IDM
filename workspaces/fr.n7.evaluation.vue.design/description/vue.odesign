@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description:Group xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/table/description/1.1.0" name="vue" version="15.4.0.202401051836">
+  <userColorsPalettes name="Mises en evidence">
+    <entries xsi:type="description:UserFixedColor" red="255" green="170" blue="170" name="rouge"/>
+    <entries xsi:type="description:UserFixedColor" red="255" green="210" blue="140" name="orange"/>
+    <entries xsi:type="description:UserFixedColor" red="255" green="242" blue="160" name="jaune"/>
+    <entries xsi:type="description:UserFixedColor" red="181" green="229" blue="176" name="vert"/>
+    <entries xsi:type="description:UserFixedColor" red="176" green="204" blue="240" name="bleu"/>
+    <entries xsi:type="description:UserFixedColor" red="217" green="217" blue="217" name="gris"/>
+  </userColorsPalettes>
+  <ownedViewpoints name="Notes" modelFileExtension="vue">
+    <ownedRepresentations xsi:type="description_1:EditionTableDescription" name="TableNote" label="Table de notes" domainClass="vue::Vue">
+      <ownedLineMappings name="LigneEtudiant" domainClass="resultats::ResultatEtudiant" semanticCandidatesExpression="aql:self.releve.resultats" headerLabelExpression="aql:self.etudiant.nom + ' ' + self.etudiant.prenom">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedLineMappings>
+      <ownedColumnMappings name="Groupes" headerLabelExpression="Groupes" featureName="etudiant" labelExpression="aql:lineSemantic.etudiant.eContainer().groupes-&gt;select(g | g.etudiants-&gt;includes(lineSemantic.etudiant))-&gt;collect(g | g.nom)-&gt;sep(', ')" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+      <ownedColumnMappings name="Absence" headerLabelExpression="Absence" featureName="absence" labelExpression="feature:absence" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+      <ownedColumnMappings name="Noteinitiale" headerLabelExpression="Note initiale" featureName="notes" labelExpression="aql:if lineSemantic.notes-&gt;isEmpty() then '' else lineSemantic.notes-&gt;first().valeur.toString() endif" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+      <ownedColumnMappings name="Notefinale" headerLabelExpression="Note finale" featureName="notes" labelExpression="aql:if lineSemantic.notes-&gt;isEmpty() then '' else lineSemantic.notes-&gt;last().valeur.toString() endif" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+      <ownedColumnMappings name="Touteslesnotes" headerLabelExpression="Toutes les notes" featureName="notes" labelExpression="aql:lineSemantic.notes-&gt;collect(n | n.valeur.toString())-&gt;sep(' -&gt; ')" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+      <ownedColumnMappings name="Commentaire" headerLabelExpression="Commentaire" featureName="commentaire" labelExpression="feature:commentaire" canEdit="false">
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'rouge'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.0"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'orange'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.1"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'jaune'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.2"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'vert'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.3"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'bleu'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.4"/>
+        </backgroundConditionalStyle>
+        <backgroundConditionalStyle predicateExpression="aql:self.couleurLigne() = 'gris'">
+          <style backgroundColor="//@userColorsPalettes.0/@entries.5"/>
+        </backgroundConditionalStyle>
+      </ownedColumnMappings>
+    </ownedRepresentations>
+    <ownedJavaExtensions qualifiedClassName="fr.n7.evaluation.vue.design.Services"/>
+  </ownedViewpoints>
+</description:Group>
