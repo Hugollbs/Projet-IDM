@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grille:Grille xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:grille="http://fr.n7.evaluation/grille" nom="Grille du partiel" noteMax="20" epreuve="ProgFonctionnelle.matiere#//@epreuves.0">
+  <metaDonnees cle="version" valeur="1"/>
+  <rubriques nom="Exercices" coefficient="3">
+    <criteres nom="Exercice 1" coefficient="2" echelle="//@echelles.0"/>
+    <criteres nom="Exercice 2" coefficient="2" echelle="//@echelles.0"/>
+  </rubriques>
+  <rubriques nom="Qualité" coefficient="1">
+    <criteres nom="Clarté" coefficient="1" echelle="//@echelles.1"/>
+    <criteres nom="Compilation" coefficient="1" automatique="true" echelle="//@echelles.2">
+      <evaluationAutomatique script="compiler.sh" traceFichier="build.log" regleExtraction="exit 0"/>
+    </criteres>
+  </rubriques>
+  <echelles xsi:type="grille:EchelleEnumeree" nom="Lettres">
+    <niveaux label="A" valeur="4"/>
+    <niveaux label="B" valeur="3"/>
+    <niveaux label="C" valeur="2"/>
+    <niveaux label="D" valeur="1"/>
+    <niveaux label="E" valeur="0"/>
+  </echelles>
+  <echelles xsi:type="grille:EchelleIntervalle" nom="Sur 4" naAutorise="true" min="0" max="4"/>
+  <echelles xsi:type="grille:EchelleBooleenne" nom="Réussite"/>
+</grille:Grille>

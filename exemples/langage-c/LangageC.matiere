@@ -1,16 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <matiere:Matiere xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:matiere="http://fr.n7.evaluation/matiere" nom="LangageC">
-  <etudiants nom="Lesueur" prenom="Antoine"/>
-  <etudiants nom="Coulombel" prenom="Timothée"/>
-  <etudiants nom="Le Neindre " prenom="Adèle"/>
-  <etudiants nom="Lardess" prenom="Ilies "/>
-  <intervenants nom="Hugo"/>
-  <intervenants nom="Antoine"/>
-  <intervenants nom="Marion"/>
-  <groupes nom="AB" categorie="TD" etudiants="//@etudiants.1 //@etudiants.3" intervenants="//@intervenants.0"/>
-  <groupes nom="CD" categorie="TD" etudiants="//@etudiants.2 //@etudiants.0" intervenants="//@intervenants.1"/>
+  <metaDonnees cle="code" valeur="N5EN03C"/>
+  <metaDonnees cle="description" valeur="Langage C, première année"/>
+  <metaDonnees cle="annee" valeur="2026-2027"/>
+  <etudiants nom="Lesueur" prenom="Antoine">
+    <metaDonnees cle="code" valeur="20250001"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="Coulombel" prenom="Timothée">
+    <metaDonnees cle="code" valeur="20250002"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="Le Neindre" prenom="Adèle">
+    <metaDonnees cle="code" valeur="20250003"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="Lardess" prenom="Ilies">
+    <metaDonnees cle="code" valeur="20250004"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <intervenants nom="Hugo">
+    <metaDonnees cle="mail" valeur="interv.un@n7.fr"/>
+    <metaDonnees cle="statut" valeur="local"/>
+  </intervenants>
+  <intervenants nom="Antoine">
+    <metaDonnees cle="mail" valeur="interv.deux@n7.fr"/>
+    <metaDonnees cle="statut" valeur="doctorant"/>
+  </intervenants>
+  <intervenants nom="Marion">
+    <metaDonnees cle="mail" valeur="interv.trois@n7.fr"/>
+    <metaDonnees cle="statut" valeur="exterieur"/>
+  </intervenants>
+  <groupes nom="AB" categorie="TD" etudiants="//@etudiants.1 //@etudiants.3" intervenants="//@intervenants.0">
+    <sousGroupes nom="AB-01" categorie="equipe" etudiants="//@etudiants.1"/>
+    <sousGroupes nom="AB-02" categorie="equipe" etudiants="//@etudiants.3"/>
+  </groupes>
+  <groupes nom="CD" categorie="TD" etudiants="//@etudiants.2 //@etudiants.0" intervenants="//@intervenants.1">
+    <sousGroupes nom="CD-01" categorie="equipe" etudiants="//@etudiants.2 //@etudiants.0"/>
+  </groupes>
   <groupes nom="EF" categorie="TD" intervenants="//@intervenants.0"/>
   <groupes nom="GH" categorie="TD" intervenants="//@intervenants.2"/>
-  <epreuves nom="Partiel" coefficient="0.4"/>
-  <epreuves nom="Projet" type="projet" coefficient="0.6"/>
+  <epreuves nom="Partiel" coefficient="0.4">
+    <metaDonnees cle="session" valeur="initiale"/>
+  </epreuves>
+  <epreuves nom="Projet" type="projet" coefficient="0.6">
+    <metaDonnees cle="session" valeur="initiale"/>
+    <metaDonnees cle="code" valeur="PROJET"/>
+  </epreuves>
 </matiere:Matiere>

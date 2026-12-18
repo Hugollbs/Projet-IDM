@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultats:Releve xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:resultats="http://fr.n7.evaluation/resultats" epreuve="LangageC.matiere#//@epreuves.1">
+  <!-- Erreur : la première note n'est pas la note initiale, et une note est négative -->
+  <resultats etudiant="LangageC.matiere#//@etudiants.1" absence="aucune">
+    <notes valeur="-2.0" origine="traitement" traitement="//@traitements.0"/>
+    <notes valeur="12.0" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+  </resultats>
+  <!-- Erreur : deux résultats pour le même étudiant, deux notes initiales -->
+  <resultats etudiant="LangageC.matiere#//@etudiants.2" absence="aucune">
+    <notes valeur="12.271" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+    <notes valeur="14.0" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+  </resultats>
+  <resultats etudiant="LangageC.matiere#//@etudiants.2" absence="aucune">
+    <!-- Erreur : note modifiée sans note précédente, traitement sans origine traitement -->
+    <notes valeur="10.0" origine="ajustementManuel"/>
+    <notes valeur="11.0" origine="initiale" traitement="//@traitements.0"/>
+  </resultats>
+  <traitements nom="Lissage" formule="note * 20 / 16.541"/>
+  <!-- Erreur : même nom et formule vide -->
+  <traitements nom="Lissage" formule=""/>
+  <statistiques minimum="5" maximum="15" moyenne="10" mediane="12" ecartType="-1" quartile1="8" quartile3="9"/>
+</resultats:Releve>

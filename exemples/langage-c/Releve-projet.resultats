@@ -2,27 +2,27 @@
 <resultats:Releve xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:resultats="http://fr.n7.evaluation/resultats" epreuve="LangageC.matiere#//@epreuves.1">
   <!-- Etudiant 1 : Coulombel (AB) -->
   <resultats etudiant="LangageC.matiere#//@etudiants.1" absence="aucune">
-    <notes valeur="16.541" origine="initiale"/>
+    <notes valeur="16.541" origine="initiale" notation="Notation-grille-ok.notation#/"/>
     <notes valeur="20.0" origine="traitement" precedente="//@resultats.0/@notes.0" traitement="//@traitements.0"/>
     <notes valeur="20.0" origine="traitement" precedente="//@resultats.0/@notes.1" traitement="//@traitements.2"/>
   </resultats>
   <!-- Etudiant 2 : Lesueur (CD), note ajustee ensuite par la peréquation du groupe CD -->
   <resultats etudiant="LangageC.matiere#//@etudiants.0" absence="aucune" commentaire="etudiiant seul">
-    <notes valeur="14.2" origine="initiale"/>
+    <notes valeur="14.2" origine="initiale" notation="Notation-groupe-cd.notation#/"/>
     <notes valeur="17.169" origine="traitement" precedente="//@resultats.1/@notes.0" traitement="//@traitements.0"/>
     <notes valeur="15.669" origine="traitement" precedente="//@resultats.1/@notes.1" traitement="//@traitements.1"/>
     <notes valeur="15.75" origine="traitement" precedente="//@resultats.1/@notes.2" traitement="//@traitements.2"/>
   </resultats>
   <!-- Etudiant 3 : Le Neindre (CD) -->
   <resultats etudiant="LangageC.matiere#//@etudiants.2" absence="aucune">
-    <notes valeur="12.271" origine="initiale"/>
+    <notes valeur="12.271" origine="initiale" notation="Notation-groupe-cd.notation#/"/>
     <notes valeur="14.837" origine="traitement" precedente="//@resultats.2/@notes.0" traitement="//@traitements.0"/>
     <notes valeur="13.337" origine="traitement" precedente="//@resultats.2/@notes.1" traitement="//@traitements.1"/>
     <notes valeur="13.25" origine="traitement" precedente="//@resultats.2/@notes.2" traitement="//@traitements.2"/>
   </resultats>
   <!-- Etudiant 4 : Lardess (AB), absent non justifie -->
   <resultats etudiant="LangageC.matiere#//@etudiants.3" absence="injustifiee" commentaire="Absent à l'oral">
-    <notes valeur="0.0" origine="initiale"/>
+    <notes valeur="0.0" origine="initiale" notation="Notation-grille-ok.notation#/"/>
   </resultats>
   <traitements nom="Lissage" formule="note * 20 / 16.541"/>
   <traitements nom="Harmonisation CD" formule="note - 1.5" condition="groupe = CD"/>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<notation:Notation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:notation="http://fr.n7.evaluation/notation" xmlns:matiere="http://fr.n7.evaluation/matiere" correcteur="LangageC.matiere#//@intervenants.1" cible="matiere:Groupe LangageC.matiere#//@groupes.1" grille="Grille-projet.grille#/">
+  <evaluations critere="Grille-projet.grille#//@rubriques.0/@criteres.0" valeur="true" origine="automatique"/>
+  <evaluations critere="Grille-projet.grille#//@rubriques.0/@criteres.1" valeur="4" origine="manuelle" commentaire="Code clair"/>
+  <evaluations critere="Grille-projet.grille#//@rubriques.0/@criteres.2" valeur="Passable" origine="manuelle"/>
+</notation:Notation>

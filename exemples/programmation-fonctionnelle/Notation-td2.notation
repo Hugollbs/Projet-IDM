@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<notation:Notation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:notation="http://fr.n7.evaluation/notation" xmlns:matiere="http://fr.n7.evaluation/matiere" correcteur="ProgFonctionnelle.matiere#//@intervenants.1" cible="matiere:Groupe ProgFonctionnelle.matiere#//@groupes.1" grille="Grille-partiel.grille#/">
+  <evaluations critere="Grille-partiel.grille#//@rubriques.0/@criteres.0" valeur="C" origine="manuelle"/>
+  <evaluations critere="Grille-partiel.grille#//@rubriques.0/@criteres.1" valeur="D" origine="manuelle"/>
+  <evaluations critere="Grille-partiel.grille#//@rubriques.1/@criteres.0" notApplicable="true" origine="manuelle" commentaire="Copie illisible"/>
+  <evaluations critere="Grille-partiel.grille#//@rubriques.1/@criteres.1" valeur="false" origine="automatique"/>
+</notation:Notation>

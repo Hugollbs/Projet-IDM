@@ -138,7 +138,7 @@ public class VueValidator implements EValidator {
 
 
     private Boolean checkVue(Vue v) {
-        // une doit avoir un nom
+        // une vue doit avoir un nom
         result.recordIfFailed(nonVide(v.getNom()), v,
                 "La vue doit avoir un nom");
         // une vue doit avoir un relevé 

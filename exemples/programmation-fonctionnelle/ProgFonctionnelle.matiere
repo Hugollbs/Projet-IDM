@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<matiere:Matiere xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:matiere="http://fr.n7.evaluation/matiere" nom="ProgrammationFonctionnelle">
+  <metaDonnees cle="code" valeur="N7EN02F"/>
+  <metaDonnees cle="description" valeur="Programmation fonctionnelle, deuxième année"/>
+  <metaDonnees cle="annee" valeur="2026-2027"/>
+  <etudiants nom="PREMIER" prenom="Etudiant.e">
+    <metaDonnees cle="code" valeur="20260001"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="DEUXIEME" prenom="Etudiant.e">
+    <metaDonnees cle="code" valeur="20260002"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="TROISIEME" prenom="Etudiant.e">
+    <metaDonnees cle="code" valeur="20260003"/>
+    <metaDonnees cle="parcours" valeur="ModIA"/>
+  </etudiants>
+  <etudiants nom="QUATRIEME" prenom="Etudiant.e">
+    <metaDonnees cle="code" valeur="20260004"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="CINQUIEME" prenom="Etudiant.e">
+    <metaDonnees cle="code" valeur="20260005"/>
+    <metaDonnees cle="parcours" valeur="SN"/>
+  </etudiants>
+  <etudiants nom="SIXIEME" prenom="Etudiant.e">
+    <metaDonnees cle="code" valeur="20260006"/>
+    <metaDonnees cle="parcours" valeur="ModIA"/>
+  </etudiants>
+  <intervenants nom="Intervenant UN">
+    <metaDonnees cle="mail" valeur="interv.un@n7.fr"/>
+    <metaDonnees cle="statut" valeur="local"/>
+  </intervenants>
+  <intervenants nom="Intervenant DEUX">
+    <metaDonnees cle="mail" valeur="interv.deux@loin.fr"/>
+    <metaDonnees cle="statut" valeur="exterieur"/>
+  </intervenants>
+  <groupes nom="TD1" categorie="TD" etudiants="//@etudiants.0 //@etudiants.1 //@etudiants.2" intervenants="//@intervenants.0">
+    <sousGroupes nom="TD1-01" categorie="equipe" etudiants="//@etudiants.0 //@etudiants.1"/>
+    <sousGroupes nom="TD1-02" categorie="equipe" etudiants="//@etudiants.2"/>
+  </groupes>
+  <groupes nom="TD2" categorie="TD" etudiants="//@etudiants.3 //@etudiants.4 //@etudiants.5" intervenants="//@intervenants.1">
+    <sousGroupes nom="TD2-01" categorie="equipe" etudiants="//@etudiants.3 //@etudiants.4"/>
+    <sousGroupes nom="TD2-02" categorie="equipe" etudiants="//@etudiants.5"/>
+  </groupes>
+  <epreuves nom="Partiel" coefficient="1.0">
+    <metaDonnees cle="session" valeur="initiale"/>
+    <metaDonnees cle="code" valeur="PARTIEL"/>
+  </epreuves>
+</matiere:Matiere>
