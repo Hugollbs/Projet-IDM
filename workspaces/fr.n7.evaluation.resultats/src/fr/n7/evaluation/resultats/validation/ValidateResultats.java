@@ -19,8 +19,8 @@ public class ValidateResultats {
 
     public static void main(String[] args) {
         String[] chemins = args.length > 0 ? args : new String[] {
-            "exemples/langage-c/Resultats-ok.resultats",
-            "exemples/langage-c/Resultats-ko.resultats"
+            "../../exemples/langage-c/Releve-projet.resultats",
+            "../../exemples/langage-c/Resultats-ko.resultats"
         };
 
         MatierePackage.eINSTANCE.eClass();
