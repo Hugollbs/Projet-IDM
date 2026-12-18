@@ -35,7 +35,9 @@ Membres : GUIEU Antoine - LE LABOUSSE Hugo
 \clearpage
 
 \section{Introduction}
-Ce projet à pour but de proposer une interface complète et ergonomique aux professeur pour pouvoir relever des devoirs et les noter. 
+Ce projet à pour but de proposer une interface complète et ergonomique aux professeur pour pouvoir relever des devoirs et les noter. Nous avons pour cela developper une chaine de modélisation qui repose sur différents métamodèles. Nous utiliserons pour cela l'environnement Eclipse avec de nombreux plugins, mais aussi des validateurs Java.
+
+Ce rapport se présente en trois parties, une première sur les différents métamodèles, une deuxième sur la validation des contraintes en Java et, enfin, une troisième sur l'utilisation du projet dans Eclipse.
 
 \subsection{Répartition du travail dans le groupe}
 \begin{table}[H]
@@ -48,7 +50,8 @@ F1 -- Matière & \texttt{fr.n7.evaluation.matiere} & Hugo \\
 F2 -- Grille & \texttt{fr.n7.evaluation.grille} & \textit{Antoine} \\
 F3 -- Notation & \texttt{fr.n7.evaluation.notation} & Hugo \\
 F4 -- Résultats & \texttt{fr.n7.evaluation.resultats} & Antoine \\
-Rapport & -- & \textit{à préciser} \\
+F5 -- Vue & \texttt{fr.n7.evaluation.vue} & Hugo \\
+Rapport & -- & Antoine, Hugo \\
 \bottomrule
 \end{tabular}
 \caption{Répartition du travail dans le groupe}
@@ -78,6 +81,16 @@ F3.1 & Notation liée à un·e étudiant·e ou groupe, méta-données & \texttt{
 F3.2 & Évaluation de chaque critère selon son échelle & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
 F3.3 & Commentaire par évaluation & \texttt{commentaire} \\
 F3.4 & Prise en compte de l'évaluation automatique & Attribut \texttt{origine} uniquement \\
+F4.1 & Mise en commun des étudiants, des groupes et des notations & \texttt{Releve}, \texttt{NotationsVersReleve} \\
+F4.2 & Modification des notes et absences & \texttt{ajustementManuel}, \texttt{Absence} \\
+F4.3 & Traitements par lot avec formules et conditions & \texttt{Traitement}, \texttt{AppliquerTraitements} \\
+F4.4 & Nouvelles notes sans écraser les précédentes, origine tracée & \texttt{Note.precedente}, \texttt{OrigineNote} \\
+F4.5 & Commentaire par association note et étudiant & \texttt{ResultatEtudiant.commentaire} \\
+F4.6 & Statistiques : minimum, maximum, moyenne, médiane, écart type, quartiles & \texttt{Statistiques}, \texttt{CalculStatistiques} \\
+F5.1 & Table des résultats : notes, méta-données, groupes, commentaires & Table Sirius \texttt{TableNote} \\
+F5.2 & Requêtes sur la table : seuil, écart à la moyenne & \texttt{Requete} et ses sous-classes \\
+F5.3 & Histogrammes et diagrammes en secteurs & \texttt{Histogramme}, \texttt{Secteurs}, export SVG \\
+F5.4 & Extraction vers un format de fichier défini par l'utilisateur & \texttt{FormatExport}, export CSV \\
 \bottomrule
 \end{tabular}
 \caption{Fonctionnalités}
@@ -146,12 +159,7 @@ Pour le métamodèle grille, de la même manière, nous avons choisi de faire h�
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/grille-diagramme.png}
-\caption{Diagramme de classes Ecore du métamodèle Grille}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{f2-01-diagramme-grille}
+\includegraphics[width=1\textwidth]{captures/grille-diagramme.png}
 \caption{Diagramme de classes Ecore du métamodèle Grille}
 \end{figure}
 \begin{figure}[H]
@@ -252,17 +260,12 @@ Dans l'exemple invalide (\texttt{Notation-grille-ko.notation}), chaque valeur es
 
 \section{Métamodèle Résultats (F4)}
 \subsection{Choix de conception}
-Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un Releve regroupe, par épreuve, les Resultats, les Traitements et les Statistiques. Chaque résultat porte l'absence, un commentaire et une liste de Note. Une Note a une Origine (initiale, ajustement manuel ou traitement) et pointe vers sa precedente : une modification crée une nouvelle note sans écraser l'ancienne. La note initiale référence la Notation, donc le correcteur. Les autres note referencent le Traitement appliqué, défini par une formule et une condition. On a une dépendance vers les paquets Matière et Notation à sens unique.
+Pour Resultats, comme les autres, il hérite de la classe abstraite Elements. un Releve regroupe, par épreuve, les Resultats, les Traitements et les Statistiques. Chaque résultat porte l'absence, un commentaire et une liste de Note. Une Note a une Origine (initiale, ajustement manuel ou traitement) et pointe vers sa precedente : une modification crée une nouvelle note sans écraser l'ancienne. La note initiale référence la Notation, donc le correcteur. Les autres note referencent le Traitement appliqué, défini par une formule et une condition. On a une dépendance vers les paquets Matière et Notation à sens unique
 \subsection{Diagramme Ecore}
 \begin{figure}[H]
 \centering
-\includegraphics[draft,width=1\textwidth]{captures/resultats-diagramme.png}
+\includegraphics[width=1\textwidth]{captures/resultats-diagramme.png}
 \caption{Diagramme de classes Ecore du métamodèle Résultats}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{diagramme-resultats.png}
-\caption{Diagramme de classes Ecore du métamodèle Resultats}
 \end{figure}
 
 \subsection{Contraintes}
