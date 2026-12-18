@@ -77,18 +77,18 @@ F2.1 & Grille : méta-données libres & \texttt{Grille} (via \texttt{Elements}) 
 F2.2 & Critères : nom, coefficient, méta-données & \texttt{Critere} \\
 F2.3 & Critères organisés en rubriques hiérarchiques & \texttt{Rubrique} (\texttt{sousRubriques}) \\
 F2.4 & Échelles de notation et N/A & Échelles booléenne, énumérée, intervalle ; \texttt{naAutorise} \\
-F2.5 & Évaluation automatique des critères & Décrite dans le modèle (\texttt{EvaluationAutomatique}), pas exécutée \\
-F2.6 & Calcul de la note à partir des évaluations & Valeurs des niveaux, coefficients, \texttt{noteMax} ; pas de calcul \\
+F2.5 & Évaluation automatique des critères & \texttt{EvaluationAutomatique}, exécutée par \texttt{EvaluerRendu} \\
+F2.6 & Calcul de la note à partir des évaluations & Valeurs des niveaux, coefficients, \texttt{noteMax} ; calcul dans \texttt{CalculNote} \\
 F3.1 & Notation liée à un étudiant ou groupe, méta-données & \texttt{Notation} (\texttt{cible}, \texttt{correcteur}) \\
-F3.2 & Évaluation de chaque critère selon son échelle & \texttt{EvaluationCritere} (valeur, N/A) ; pas de lien avec la grille \\
+F3.2 & Évaluation de chaque critère selon son échelle & \texttt{EvaluationCritere} (valeur, N/A) ; vérifiée avec l'échelle de la grille \\
 F3.3 & Commentaire par évaluation & \texttt{commentaire} \\
-F3.4 & Prise en compte de l'évaluation automatique & Attribut \texttt{origine} uniquement \\
+F3.4 & Prise en compte de l'évaluation automatique & \texttt{EvaluerRendu} lance le script et remplit les critères automatiques \\
 F4.1 & Mise en commun des étudiants, des groupes et des notations & \texttt{Releve}, \texttt{NotationsVersReleve} \\
 F4.2 & Modification des notes et absences & \texttt{ajustementManuel}, \texttt{Absence} \\
 F4.3 & Traitements par lot avec formules et conditions & \texttt{Traitement}, \texttt{AppliquerTraitements} \\
 F4.4 & Nouvelles notes sans écraser les précédentes, origine tracée & \texttt{Note.precedente}, \texttt{OrigineNote} \\
 F4.5 & Commentaire par association note et étudiant & \texttt{ResultatEtudiant.commentaire} \\
-F4.6 & Statistiques : minimum, maximum, moyenne, médiane, écart type, quartiles & \texttt{Statistiques}, \texttt{CalculStatistiques} \\
+F4.6 & Statistiques : minimum, maximum, moyenne, médiane, écart type, quartiles & \texttt{Statistiques}, \texttt{CalculStatistiques} ; globales et par groupe \\
 F5.1 & Table des résultats : notes, méta-données, groupes, commentaires & Table Sirius \texttt{TableNote} \\
 F5.2 & Requêtes sur la table : seuil, écart à la moyenne & \texttt{Requete} et ses sous-classes \\
 F5.3 & Histogrammes et diagrammes en secteurs & \texttt{Histogramme}, \texttt{Secteurs}, export SVG \\

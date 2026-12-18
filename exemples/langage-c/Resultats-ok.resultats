@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resultats:Releve xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:resultats="http://fr.n7.evaluation/resultats" epreuve="LangageC.matiere#//@epreuves.1">
+  <resultats etudiant="LangageC.matiere#//@etudiants.1" absence="aucune" commentaire="Points bonus attribués par l'équipe">
+    <notes valeur="16.541" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+    <notes valeur="17.1" origine="ajustementManuel" precedente="//@resultats.0/@notes.0"/>
+    <notes valeur="17.0" origine="traitement" precedente="//@resultats.0/@notes.1" traitement="//@traitements.0"/>
+  </resultats>
+  <resultats etudiant="LangageC.matiere#//@etudiants.0" absence="aucune">
+    <notes valeur="14.2" origine="initiale" notation="Notation-groupe-cd.notation#/"/>
+    <notes valeur="14.25" origine="traitement" precedente="//@resultats.1/@notes.0" traitement="//@traitements.0"/>
+  </resultats>
+  <resultats etudiant="LangageC.matiere#//@etudiants.2" absence="aucune">
+    <notes valeur="12.271" origine="initiale" notation="Notation-groupe-cd.notation#/"/>
+    <notes valeur="12.25" origine="traitement" precedente="//@resultats.2/@notes.0" traitement="//@traitements.0"/>
+  </resultats>
+  <resultats etudiant="LangageC.matiere#//@etudiants.3" absence="justifiee" commentaire="Certificat médical">
+    <notes valeur="0.0" origine="initiale" notation="Notation-grille-ok.notation#/"/>
+  </resultats>
+  <traitements nom="Arrondi au quart" formule="arrondiQuart(note)"/>
+  <statistiques minimum="0.0" maximum="16.541" moyenne="10.753" mediane="13.236" ecartType="6.39" quartile1="6.136" quartile3="15.371"/>
+</resultats:Releve>
